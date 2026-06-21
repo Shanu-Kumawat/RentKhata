@@ -327,10 +327,14 @@ class BillingRepositoryImpl implements BillingRepository {
         changes.add('status: ${oldBill.status.name} → ${bill.status.name}');
       }
       if (oldBill.electricityCurrReading != bill.electricityCurrReading) {
-        changes.add('reading: ${oldBill.electricityCurrReading} → ${bill.electricityCurrReading}');
+        changes.add(
+          'reading: ${oldBill.electricityCurrReading} → ${bill.electricityCurrReading}',
+        );
       }
       if (oldBill.electricityRateAtBilling != bill.electricityRateAtBilling) {
-        changes.add('rate: ${oldBill.electricityRateAtBilling} → ${bill.electricityRateAtBilling}');
+        changes.add(
+          'rate: ${oldBill.electricityRateAtBilling} → ${bill.electricityRateAtBilling}',
+        );
       }
       if (oldBill.notes != bill.notes) {
         changes.add('notes updated');
@@ -372,7 +376,9 @@ class BillingRepositoryImpl implements BillingRepository {
     // Check if bill has payments
     final payments = await _billingDao.getPaymentsForBill(id);
     if (payments.isNotEmpty) {
-      throw StateError('Cannot delete a bill that has recorded payments. Please delete the payments first.');
+      throw StateError(
+        'Cannot delete a bill that has recorded payments. Please delete the payments first.',
+      );
     }
 
     // Cascade delete meter photos
@@ -437,6 +443,11 @@ class BillingRepositoryImpl implements BillingRepository {
     );
 
     if (updated) {
+      final String newNotes = (bill.notes != null && bill.notes!.isNotEmpty)
+          ? '${bill.notes}\n\n$reason'
+          : reason;
+      await _billingDao.updateBillNotes(id, newNotes);
+
       await _billingDao.insertAuditLog(
         entityType: db_audit.AuditEntityType.bill,
         entityId: id,

@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import '../../../application/providers/property_providers.dart';
 import '../../../application/providers/tenant_providers.dart';
 import '../../../application/providers/billing_providers.dart';
+import '../../../application/providers/billing_cycle_providers.dart';
 import '../../../application/providers/repository_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../widgets/share_bottom_sheet.dart';
@@ -22,7 +23,6 @@ import '../../../domain/entities/bill.dart';
 import 'package:rent_khata/l10n/app_localizations.dart';
 import 'package:printing/printing.dart';
 import '../../../services/share_service.dart';
-import '../../../services/billing_cycle_service.dart';
 import '../../../services/ledger_service.dart';
 import '../../../services/pdf_service.dart';
 import '../billing/create_bill_sheet.dart';
@@ -412,43 +412,13 @@ class _RoomDetailContentState extends ConsumerState<_RoomDetailContent> {
       effectiveCycleStart = cycleStart;
       effectiveCycleEnd = cycleEnd;
     } else {
-      // Find the next cycle that doesn't have a rent bill yet
-      final billingRepo = ref.read(billingRepositoryProvider);
-      final allBills = await billingRepo.getBillsForOccupancy(occupancy.id);
-      final rentBills = allBills
-          .where((b) => b.billType == BillType.rent)
-          .toList();
-
-      if (rentBills.isEmpty) {
-        // No rent bills exist - start from the very first billing cycle
-        final firstCycle = BillingCycleService.getCycleByNumber(
-          occupancy.effectiveBillingStartDate,
-          0,
-        );
-        effectiveCycleStart = firstCycle.start;
-        effectiveCycleEnd = firstCycle.end;
-      } else {
-        // Find the latest rent bill and get the next cycle after it
-        rentBills.sort((a, b) {
-          final aEnd =
-              a.periodEndDate ?? DateTime(a.billingYear, a.billingMonth + 1, 0);
-          final bEnd =
-              b.periodEndDate ?? DateTime(b.billingYear, b.billingMonth + 1, 0);
-          return bEnd.compareTo(aEnd);
-        });
-
-        final latestBill = rentBills.first;
-        final lastPeriodEnd =
-            latestBill.periodEndDate ??
-            DateTime(latestBill.billingYear, latestBill.billingMonth + 1, 0);
-
-        final nextCycle = BillingCycleService.getNextCycleAfter(
-          occupancy.effectiveBillingStartDate,
-          lastPeriodEnd,
-        );
-        effectiveCycleStart = nextCycle.start;
-        effectiveCycleEnd = nextCycle.end;
-      }
+      // Find the correct next cycle using the cycle provider
+      final targetBillType = billType ?? BillType.rent;
+      final nextCycle = await ref.read(
+        nextBillingCycleForBillTypeProvider(occupancy.id, targetBillType).future,
+      );
+      effectiveCycleStart = nextCycle.start;
+      effectiveCycleEnd = nextCycle.end;
     }
 
     final globalElectricityRate = await ref.read(currentElectricityRateProvider.future);

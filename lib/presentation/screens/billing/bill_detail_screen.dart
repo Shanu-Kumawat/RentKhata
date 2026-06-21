@@ -533,9 +533,13 @@ class _BillDetailContent extends ConsumerWidget {
     );
 
     if (confirmed == true && context.mounted) {
+      final l10n = AppLocalizations.of(context)!;
+      final formattedReason =
+          '${l10n.voidReasonLabel}: ${reasonController.text}';
+
       final success = await ref
           .read(billingRepositoryProvider)
-          .voidBill(bill.id, reasonController.text);
+          .voidBill(bill.id, formattedReason);
       if (success && context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(AppLocalizations.of(context)!.billMarkedVoid)),

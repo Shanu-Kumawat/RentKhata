@@ -21,11 +21,13 @@ class BillingDao extends DatabaseAccessor<AppDatabase> with _$BillingDaoMixin {
 
   /// Watch all bills
   Stream<List<BillEntity>> watchAllBills() {
-    final query = select(bills).join([
-      leftOuterJoin(payments, payments.billId.equalsExp(bills.id))
-    ]);
+    final query = select(
+      bills,
+    ).join([leftOuterJoin(payments, payments.billId.equalsExp(bills.id))]);
     query.groupBy([bills.id]);
-    return query.watch().map((rows) => rows.map((r) => r.readTable(bills)).toList());
+    return query.watch().map(
+      (rows) => rows.map((r) => r.readTable(bills)).toList(),
+    );
   }
 
   /// Get all bills
@@ -40,13 +42,15 @@ class BillingDao extends DatabaseAccessor<AppDatabase> with _$BillingDaoMixin {
 
   /// Watch bills for an occupancy
   Stream<List<BillEntity>> watchBillsForOccupancy(int occupancyId) {
-    final query = select(bills).join([
-      leftOuterJoin(payments, payments.billId.equalsExp(bills.id))
-    ]);
+    final query = select(
+      bills,
+    ).join([leftOuterJoin(payments, payments.billId.equalsExp(bills.id))]);
     query.where(bills.occupancyId.equals(occupancyId));
     query.orderBy([OrderingTerm.desc(bills.createdAt)]);
     query.groupBy([bills.id]);
-    return query.watch().map((rows) => rows.map((r) => r.readTable(bills)).toList());
+    return query.watch().map(
+      (rows) => rows.map((r) => r.readTable(bills)).toList(),
+    );
   }
 
   /// Get bill by ID
@@ -156,13 +160,15 @@ class BillingDao extends DatabaseAccessor<AppDatabase> with _$BillingDaoMixin {
   Future<List<({BillEntity bill, double pendingAmount})>>
   getUnpaidBills() async {
     // Only fetch bills that are not fully paid or voided
-    final candidateBills = await (select(bills)
-          ..where((b) => b.status.isNotIn([
+    final candidateBills =
+        await (select(bills)..where(
+              (b) => b.status.isNotIn([
                 BillStatus.paid.name,
                 BillStatus.voided.name,
-              ])))
-        .get();
-        
+              ]),
+            ))
+            .get();
+
     final unpaid = <({BillEntity bill, double pendingAmount})>[];
 
     for (final bill in candidateBills) {
@@ -288,6 +294,14 @@ class BillingDao extends DatabaseAccessor<AppDatabase> with _$BillingDaoMixin {
   Future<bool> updateBillStatus(int billId, BillStatus status) async {
     return await (update(bills)..where((b) => b.id.equals(billId))).write(
           BillsCompanion(status: Value(status)),
+        ) >
+        0;
+  }
+
+  /// Update bill notes
+  Future<bool> updateBillNotes(int billId, String notes) async {
+    return await (update(bills)..where((b) => b.id.equals(billId))).write(
+          BillsCompanion(notes: Value(notes)),
         ) >
         0;
   }

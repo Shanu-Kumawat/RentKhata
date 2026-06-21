@@ -5,6 +5,7 @@ import '../../domain/repositories/billing_repository.dart';
 import '../../domain/repositories/tenant_repository.dart';
 import '../../domain/repositories/landlord_repository.dart';
 import '../../application/providers/repository_providers.dart';
+import '../../application/providers/billing_providers.dart';
 
 /// Provider for the Ledger Service
 final ledgerServiceProvider = Provider<LedgerService>((ref) {
@@ -20,6 +21,8 @@ final ledgerStatementProvider = FutureProvider.family<LedgerStatement?, int>((
   ref,
   occupancyId,
 ) async {
+  // Watch bills to auto-refresh the ledger statement when any bill/payment changes
+  ref.watch(billsForOccupancyStreamProvider(occupancyId));
   final service = ref.watch(ledgerServiceProvider);
   return await service.generateStatement(occupancyId);
 });

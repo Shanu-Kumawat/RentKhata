@@ -45,7 +45,7 @@ BillingCycle currentBillingCycle(Ref ref, Occupancy occupancy) {
 @riverpod
 Future<BillingCycle> nextBillingCycleFor(Ref ref, int occupancyId) async {
   final billingRepo = ref.watch(billingRepositoryProvider);
-  
+
   // Watch bills stream to auto-refresh when a bill is added
   // MUST be called synchronously before any await
   ref.watch(billsForOccupancyStreamProvider(occupancyId));
@@ -60,9 +60,11 @@ Future<BillingCycle> nextBillingCycleFor(Ref ref, int occupancyId) async {
 
   // Get all rent bills for this occupancy, excluding voided ones
   final allBills = await billingRepo.getBillsForOccupancy(occupancyId);
-  final rentBills = allBills.where(
-    (b) => b.billType == BillType.rent && b.status != BillStatus.voided
-  ).toList();
+  final rentBills = allBills
+      .where(
+        (b) => b.billType == BillType.rent && b.status != BillStatus.voided,
+      )
+      .toList();
 
   // If no rent bills exist, return cycle 0 (first cycle from move-in)
   if (rentBills.isEmpty) {
@@ -141,9 +143,11 @@ Future<BillingCycle> nextBillingCycleForBillType(
     return BillingCycle(start: now, end: now.add(const Duration(days: 30)));
   }
 
-  // Get all bills of this type for this occupancy
+  // Get all bills of this type for this occupancy, excluding voided ones
   final allBills = await billingRepo.getBillsForOccupancy(occupancyId);
-  final typeBills = allBills.where((b) => b.billType == billType).toList();
+  final typeBills = allBills
+      .where((b) => b.billType == billType && b.status != BillStatus.voided)
+      .toList();
 
   // If no bills of this type exist, return cycle 0 (first cycle from move-in)
   if (typeBills.isEmpty) {
@@ -224,9 +228,11 @@ Future<List<BillingCycle>> allUnbilledCyclesForBillType(
     return [];
   }
 
-  // Get all bills of this type for this occupancy
+  // Get all bills of this type for this occupancy, excluding voided ones
   final allBills = await billingRepo.getBillsForOccupancy(occupancyId);
-  final typeBills = allBills.where((b) => b.billType == billType).toList();
+  final typeBills = allBills
+      .where((b) => b.billType == billType && b.status != BillStatus.voided)
+      .toList();
 
   // Build a set of billed period start dates for quick lookup
   final billedPeriodStarts = <DateTime>{};
@@ -330,14 +336,17 @@ Future<List<BillingAttentionItem>> billingStatusFor(
     // Add an attention item for each unbilled cycle that needs attention
     for (final cycle in unbilledCycles) {
       // Calculate effective due date
-      final effectiveDueDate = cycle.end.add(Duration(days: settings.dueDateOffsetDays));
+      final effectiveDueDate = cycle.end.add(
+        Duration(days: settings.dueDateOffsetDays),
+      );
       final daysUntilDue = effectiveDueDate.difference(today).inDays;
 
       // Determine status
       BillingCycleStatus status;
       if (daysUntilDue < 0) {
         status = BillingCycleStatus.overdue;
-      } else if (daysUntilDue <= config.dueSoonThresholdDays && cycle.end.isBefore(today)) {
+      } else if (daysUntilDue <= config.dueSoonThresholdDays &&
+          cycle.end.isBefore(today)) {
         status = BillingCycleStatus.dueSoon;
       } else if (cycle.end.isBefore(today)) {
         status = BillingCycleStatus.pending;

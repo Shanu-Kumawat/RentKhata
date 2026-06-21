@@ -131,7 +131,9 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
               child: billsAsync.when(
                 data: (bills) {
                   final pendingBills = bills
-                      .where((b) => !b.isFullyPaid)
+                      .where(
+                        (b) => !b.isFullyPaid && b.status != BillStatus.voided,
+                      )
                       .toList();
                   final billDeduction = _calculateTotalBillDeduction(
                     pendingBills,
@@ -284,7 +286,9 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                       TextFormField(
                         controller: _deductionController,
                         decoration: InputDecoration(
-                          labelText: AppLocalizations.of(context)!.manualDeductionAmountLabel,
+                          labelText: AppLocalizations.of(
+                            context,
+                          )!.manualDeductionAmountLabel,
                           prefixIcon: const Icon(Icons.money_off),
                           hintText: '0',
                         ),
@@ -294,7 +298,9 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                       TextFormField(
                         controller: _reasonController,
                         decoration: InputDecoration(
-                          labelText: AppLocalizations.of(context)!.deductionReasonHint,
+                          labelText: AppLocalizations.of(
+                            context,
+                          )!.deductionReasonHint,
                           prefixIcon: const Icon(Icons.comment),
                         ),
                         maxLines: 2,
@@ -416,7 +422,9 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                   );
                 },
                 loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, s) => Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+                error: (e, s) => Center(
+                  child: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+                ),
               ),
             ),
           ],
@@ -541,9 +549,11 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
       );
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('${AppLocalizations.of(context)!.errorPrefix}$e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+          ),
+        );
       }
       setState(() => _isLoading = false);
     }
