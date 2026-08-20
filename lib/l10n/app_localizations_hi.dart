@@ -2944,4 +2944,14 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get cannotDeletePaidBill =>
       'इस बिल में भुगतान दर्ज हैं। इसे हटाने के लिए, कृपया पहले नीचे दिए गए भुगतान इतिहास से भुगतानों को हटाएं।';
+
+  @override
+  String get privacyLabel => 'गोपनीयता';
+
+  @override
+  String get analyticsOptInTitle => 'अनाम उपयोग डेटा साझा करें';
+
+  @override
+  String get analyticsOptInSubtitle =>
+      'ऐप को बेहतर बनाने में मदद करता है। कोई वित्तीय डेटा एकत्र नहीं किया जाता।';
 }

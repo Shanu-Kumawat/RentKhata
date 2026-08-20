@@ -5448,6 +5448,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This bill has payments. To delete it, please delete the payments from the Payment History below first.'**
   String get cannotDeletePaidBill;
+
+  /// No description provided for @privacyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyLabel;
+
+  /// No description provided for @analyticsOptInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share anonymous usage data'**
+  String get analyticsOptInTitle;
+
+  /// No description provided for @analyticsOptInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps improve the app. No financial data is collected.'**
+  String get analyticsOptInSubtitle;
 }
 
 class _AppLocalizationsDelegate

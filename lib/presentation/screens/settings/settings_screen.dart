@@ -14,6 +14,7 @@ import '../../../services/image_service.dart';
 import '../../../application/providers/dashboard_providers.dart';
 import '../../../application/providers/theme_settings_provider.dart';
 import '../../../application/providers/locale_provider.dart';
+import '../../../application/providers/analytics_consent_provider.dart';
 import '../../../core/theme/app_colors.dart';
 import 'edit_profile_screen.dart';
 import 'electricity_rates_screen.dart';
@@ -32,6 +33,7 @@ class SettingsScreen extends ConsumerWidget {
     final landlordAsync = ref.watch(landlordProvider);
     final appTheme = ref.watch(themeSettingsProvider);
     final currentLocale = ref.watch(localeNotifierProvider);
+    final analyticsEnabled = ref.watch(analyticsConsentProvider);
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -209,6 +211,34 @@ class SettingsScreen extends ConsumerWidget {
 
           _AnimatedSettingsSection(
             index: 6,
+            title: l10n.privacyLabel,
+            children: [
+              BouncingScaleWrapper(
+                child: SwitchListTile(
+                  secondary: Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.secondaryContainer,
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Icon(
+                      Icons.shield_outlined,
+                      color: Theme.of(context).colorScheme.onSecondaryContainer,
+                    ),
+                  ),
+                  title: Text(l10n.analyticsOptInTitle),
+                  subtitle: Text(l10n.analyticsOptInSubtitle),
+                  value: analyticsEnabled,
+                  onChanged: (value) => ref
+                      .read(analyticsConsentProvider.notifier)
+                      .setEnabled(value),
+                ),
+              ),
+            ],
+          ),
+
+          _AnimatedSettingsSection(
+            index: 7,
             title: l10n.aboutLabel,
             children: [
               _SettingsTile(

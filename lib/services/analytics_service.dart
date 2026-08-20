@@ -5,6 +5,26 @@ import 'package:flutter/foundation.dart';
 
 /// A wrapper around Firebase Analytics to log meaningful custom events.
 class AnalyticsService {
+  /// Whether analytics and crash reporting are enabled. Defaults to true
+  /// (opt-out model); users can disable this in Settings.
+  static bool enabled = true;
+
+  /// Applies the collection state to the Firebase SDKs and updates the
+  /// in-memory gate used by [_safeLog].
+  static Future<void> setEnabled(bool value) async {
+    enabled = value;
+    try {
+      if (Firebase.apps.isEmpty) return;
+      await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(value);
+      await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(
+        value,
+      );
+    } catch (error, stackTrace) {
+      debugPrint('Failed to apply analytics collection state: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
   FirebaseAnalytics? get _analytics {
     if (Firebase.apps.isEmpty) return null;
     return FirebaseAnalytics.instance;
@@ -14,6 +34,7 @@ class AnalyticsService {
     String label,
     Future<void> Function(FirebaseAnalytics) action,
   ) async {
+    if (!enabled) return;
     try {
       final analytics = _analytics;
       if (analytics == null) return;

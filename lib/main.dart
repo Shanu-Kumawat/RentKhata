@@ -7,11 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 
 import 'app.dart';
 import 'services/local_notification_service.dart';
 import 'services/image_service.dart';
+import 'services/analytics_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,6 +22,12 @@ void main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+  });
+
+  // Apply the stored analytics/opt-out preference (default: enabled).
+  await _runStartupStep(() async {
+    final prefs = await SharedPreferences.getInstance();
+    await AnalyticsService.setEnabled(prefs.getBool('analytics_enabled') ?? true);
   });
 
   if (firebaseReady) {

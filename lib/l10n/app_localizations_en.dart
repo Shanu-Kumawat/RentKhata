@@ -2933,4 +2933,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cannotDeletePaidBill =>
       'This bill has payments. To delete it, please delete the payments from the Payment History below first.';
+
+  @override
+  String get privacyLabel => 'Privacy';
+
+  @override
+  String get analyticsOptInTitle => 'Share anonymous usage data';
+
+  @override
+  String get analyticsOptInSubtitle =>
+      'Helps improve the app. No financial data is collected.';
 }
