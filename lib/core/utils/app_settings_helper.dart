@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Helper to navigate to system settings.
 class AppSettingsHelper {
-  static const _channel = MethodChannel('com.rentkhata.rent_khata/settings');
+  static const _channel = MethodChannel('com.valgravia.rentkhata/settings');
 
   /// Open app settings on the device.
   static Future<void> openSettings() async {

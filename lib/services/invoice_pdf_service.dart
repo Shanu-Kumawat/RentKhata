@@ -59,7 +59,9 @@ class InvoicePdfService {
     // Load meter photo if available
     pw.MemoryImage? meterImage;
     if (bill.meterPhotoPath != null) {
-      final absolutePath = ImageService.resolveImagePathSync(bill.meterPhotoPath!);
+      final absolutePath = ImageService.resolveImagePathSync(
+        bill.meterPhotoPath!,
+      );
       final file = File(absolutePath);
       if (await file.exists()) {
         final imageBytes = await file.readAsBytes();
@@ -71,7 +73,9 @@ class InvoicePdfService {
     final theme = await PdfTemplate.loadTheme();
 
     Uint8List? qrBytes;
-    if (landlordUpiId != null && landlordUpiId.isNotEmpty && bill.pendingAmount > 0) {
+    if (landlordUpiId != null &&
+        landlordUpiId.isNotEmpty &&
+        bill.pendingAmount > 0) {
       qrBytes = await UpiQrService.generateQrImageBytes(
         upiId: landlordUpiId,
         payeeName: landlordName,
@@ -102,7 +106,7 @@ class InvoicePdfService {
                 landlordAddress: landlordAddress,
                 logoBytes: logoBytes,
               ),
-              
+
               pw.SizedBox(height: 40),
 
               // 2. HERO: BALANCE DUE
@@ -153,7 +157,8 @@ class InvoicePdfService {
                           ),
                           pw.SizedBox(height: 8),
                           pw.Text(
-                            bill.tenantName ?? (l10n?.unknownTenant ?? 'Unknown Tenant'),
+                            bill.tenantName ??
+                                (l10n?.unknownTenant ?? 'Unknown Tenant'),
                             style: pw.TextStyle(
                               fontSize: 14,
                               fontWeight: pw.FontWeight.bold,
@@ -303,7 +308,12 @@ class InvoicePdfService {
                             crossAxisAlignment: pw.CrossAxisAlignment.start,
                             children: [
                               pw.Text(
-                                l10n != null ? getBillTypeLabel(l10n, bill.billType).toUpperCase() : bill.billType.name.toUpperCase(),
+                                l10n != null
+                                    ? getBillTypeLabel(
+                                        l10n,
+                                        bill.billType,
+                                      ).toUpperCase()
+                                    : bill.billType.name.toUpperCase(),
                                 style: const pw.TextStyle(
                                   fontSize: 12,
                                   color: PdfColors.black,
@@ -315,17 +325,32 @@ class InvoicePdfService {
                                 pw.Padding(
                                   padding: const pw.EdgeInsets.only(top: 4),
                                   child: pw.Column(
-                                    crossAxisAlignment: pw.CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        pw.CrossAxisAlignment.start,
                                     children: [
                                       pw.Text(
-                                        l10n?.invoiceReadings(bill.electricityPrevReading!.toStringAsFixed(0), bill.electricityCurrReading!.toStringAsFixed(0)) ?? 'Readings: ${bill.electricityPrevReading!.toStringAsFixed(0)} - ${bill.electricityCurrReading!.toStringAsFixed(0)}',
+                                        l10n?.invoiceReadings(
+                                              bill.electricityPrevReading!
+                                                  .toStringAsFixed(0),
+                                              bill.electricityCurrReading!
+                                                  .toStringAsFixed(0),
+                                            ) ??
+                                            'Readings: ${bill.electricityPrevReading!.toStringAsFixed(0)} - ${bill.electricityCurrReading!.toStringAsFixed(0)}',
                                         style: const pw.TextStyle(
                                           fontSize: 10,
                                           color: PdfColors.grey700,
                                         ),
                                       ),
                                       pw.Text(
-                                        l10n?.invoiceConsumption((bill.electricityCurrReading! - bill.electricityPrevReading!).toStringAsFixed(0), (bill.electricityRateAtBilling ?? 0).toString()) ?? 'Consumption: ${(bill.electricityCurrReading! - bill.electricityPrevReading!).toStringAsFixed(0)} units @ Rs. ${bill.electricityRateAtBilling ?? 0}',
+                                        l10n?.invoiceConsumption(
+                                              (bill.electricityCurrReading! -
+                                                      bill.electricityPrevReading!)
+                                                  .toStringAsFixed(0),
+                                              (bill.electricityRateAtBilling ??
+                                                      0)
+                                                  .toString(),
+                                            ) ??
+                                            'Consumption: ${(bill.electricityCurrReading! - bill.electricityPrevReading!).toStringAsFixed(0)} units @ Rs. ${bill.electricityRateAtBilling ?? 0}',
                                         style: const pw.TextStyle(
                                           fontSize: 10,
                                           color: PdfColors.grey700,
@@ -389,8 +414,6 @@ class InvoicePdfService {
                   ),
                 ],
               ),
-
-
 
               // 7. PAYMENT HISTORY
               if (paymentHistory.isNotEmpty) ...[
@@ -526,7 +549,11 @@ class InvoicePdfService {
                                 ),
                               ),
                             ),
-                            pw.Divider(color: dividerColor, height: 1, thickness: 1),
+                            pw.Divider(
+                              color: dividerColor,
+                              height: 1,
+                              thickness: 1,
+                            ),
                             pw.Container(
                               padding: const pw.EdgeInsets.all(16),
                               child: pw.Row(
@@ -545,7 +572,8 @@ class InvoicePdfService {
                                           height: 20,
                                           decoration: pw.BoxDecoration(
                                             color: PdfColors.white,
-                                            borderRadius: pw.BorderRadius.circular(4),
+                                            borderRadius:
+                                                pw.BorderRadius.circular(4),
                                           ),
                                           child: pw.Center(
                                             child: pw.ClipRRect(
@@ -564,7 +592,8 @@ class InvoicePdfService {
                                   if (qrBytes != null) pw.SizedBox(width: 20),
                                   pw.Expanded(
                                     child: pw.Column(
-                                      crossAxisAlignment: pw.CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          pw.CrossAxisAlignment.start,
                                       children: [
                                         pw.Text(
                                           l10n?.pdfUpiId ?? 'UPI ID',
@@ -622,8 +651,10 @@ class InvoicePdfService {
                           pw.SizedBox(height: 6),
                           pw.Text(
                             [
-                              l10n?.pdfTerm1 ?? '1. Please pay the bill before the due date to avoid late fees.',
-                              l10n?.pdfTerm2 ?? '2. This is a computer-generated invoice and no signature is required unless specified.',
+                              l10n?.pdfTerm1 ??
+                                  '1. Please pay the bill before the due date to avoid late fees.',
+                              l10n?.pdfTerm2 ??
+                                  '2. This is a computer-generated invoice and no signature is required unless specified.',
                             ].join('\n'),
                             style: pw.TextStyle(
                               fontSize: 8,
@@ -718,7 +749,8 @@ class InvoicePdfService {
                 pw.Header(
                   level: 1,
                   child: pw.Text(
-                    l10n?.invoiceAttachmentMeterProof ?? 'ATTACHMENT: METER READING PROOF',
+                    l10n?.invoiceAttachmentMeterProof ??
+                        'ATTACHMENT: METER READING PROOF',
                     style: pw.TextStyle(
                       color: accentColor,
                       fontSize: 14,
@@ -729,7 +761,8 @@ class InvoicePdfService {
                 ),
                 pw.SizedBox(height: 10),
                 pw.Text(
-                  l10n?.invoiceReference(bill.id.toString().padLeft(6, '0')) ?? 'Invoice Reference: # INV-${bill.id.toString().padLeft(6, '0')}',
+                  l10n?.invoiceReference(bill.id.toString().padLeft(6, '0')) ??
+                      'Invoice Reference: # INV-${bill.id.toString().padLeft(6, '0')}',
                   style: const pw.TextStyle(
                     fontSize: 10,
                     color: PdfColors.grey700,
@@ -822,7 +855,7 @@ class InvoicePdfService {
                 logoBytes: logoBytes,
                 isSmallPage: true,
               ),
-              
+
               pw.SizedBox(height: 20),
 
               // 2. HERO: AMOUNT RECEIVED
@@ -876,11 +909,20 @@ class InvoicePdfService {
               // 3. CONSOLIDATED DETAILS CARD
               pw.Container(
                 width: double.infinity,
-                padding: const pw.EdgeInsets.symmetric(vertical: 20, horizontal: 8),
+                padding: const pw.EdgeInsets.symmetric(
+                  vertical: 20,
+                  horizontal: 8,
+                ),
                 decoration: pw.BoxDecoration(
                   border: pw.Border(
-                    top: pw.BorderSide(color: PdfTemplate.dividerColor, width: 0.5),
-                    bottom: pw.BorderSide(color: PdfTemplate.dividerColor, width: 0.5),
+                    top: pw.BorderSide(
+                      color: PdfTemplate.dividerColor,
+                      width: 0.5,
+                    ),
+                    bottom: pw.BorderSide(
+                      color: PdfTemplate.dividerColor,
+                      width: 0.5,
+                    ),
                   ),
                 ),
                 child: pw.Column(
@@ -894,11 +936,29 @@ class InvoicePdfService {
                           child: pw.Column(
                             crossAxisAlignment: pw.CrossAxisAlignment.start,
                             children: [
-                              pw.Text(l10n?.pdfReceivedFrom ?? 'RECEIVED FROM', style: pw.TextStyle(color: PdfColors.grey500, fontSize: 8, fontWeight: pw.FontWeight.bold, letterSpacing: 1.0)),
+                              pw.Text(
+                                l10n?.pdfReceivedFrom ?? 'RECEIVED FROM',
+                                style: pw.TextStyle(
+                                  color: PdfColors.grey500,
+                                  fontSize: 8,
+                                  fontWeight: pw.FontWeight.bold,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
                               pw.SizedBox(height: 4),
-                              pw.Text(bill.tenantName ?? 'Tenant', style: pw.TextStyle(fontSize: 12)),
+                              pw.Text(
+                                bill.tenantName ?? 'Tenant',
+                                style: pw.TextStyle(fontSize: 12),
+                              ),
                               if (bill.roomNumber != null)
-                                pw.Text(l10n?.roomNumber(bill.roomNumber!) ?? 'Room ${bill.roomNumber}', style: pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
+                                pw.Text(
+                                  l10n?.roomNumber(bill.roomNumber!) ??
+                                      'Room ${bill.roomNumber}',
+                                  style: pw.TextStyle(
+                                    fontSize: 10,
+                                    color: PdfColors.grey700,
+                                  ),
+                                ),
                             ],
                           ),
                         ),
@@ -906,9 +966,20 @@ class InvoicePdfService {
                           child: pw.Column(
                             crossAxisAlignment: pw.CrossAxisAlignment.end,
                             children: [
-                              pw.Text(l10n?.pdfDate ?? 'DATE', style: pw.TextStyle(color: PdfColors.grey500, fontSize: 8, fontWeight: pw.FontWeight.bold, letterSpacing: 1.0)),
+                              pw.Text(
+                                l10n?.pdfDate ?? 'DATE',
+                                style: pw.TextStyle(
+                                  color: PdfColors.grey500,
+                                  fontSize: 8,
+                                  fontWeight: pw.FontWeight.bold,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
                               pw.SizedBox(height: 4),
-                              pw.Text(_formatDate(payment.paymentDate), style: pw.TextStyle(fontSize: 12)),
+                              pw.Text(
+                                _formatDate(payment.paymentDate),
+                                style: pw.TextStyle(fontSize: 12),
+                              ),
                             ],
                           ),
                         ),
@@ -924,9 +995,20 @@ class InvoicePdfService {
                           child: pw.Column(
                             crossAxisAlignment: pw.CrossAxisAlignment.start,
                             children: [
-                              pw.Text(l10n?.pdfDescription ?? 'PAYMENT FOR', style: pw.TextStyle(color: PdfColors.grey500, fontSize: 8, fontWeight: pw.FontWeight.bold, letterSpacing: 1.0)),
+                              pw.Text(
+                                l10n?.pdfDescription ?? 'PAYMENT FOR',
+                                style: pw.TextStyle(
+                                  color: PdfColors.grey500,
+                                  fontSize: 8,
+                                  fontWeight: pw.FontWeight.bold,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
                               pw.SizedBox(height: 4),
-                              pw.Text('${bill.billType.name.toUpperCase()} - ${bill.billingPeriod}', style: pw.TextStyle(fontSize: 12)),
+                              pw.Text(
+                                '${bill.billType.name.toUpperCase()} - ${bill.billingPeriod}',
+                                style: pw.TextStyle(fontSize: 12),
+                              ),
                             ],
                           ),
                         ),
@@ -934,9 +1016,20 @@ class InvoicePdfService {
                           child: pw.Column(
                             crossAxisAlignment: pw.CrossAxisAlignment.end,
                             children: [
-                              pw.Text(l10n?.pdfMode ?? 'MODE', style: pw.TextStyle(color: PdfColors.grey500, fontSize: 8, fontWeight: pw.FontWeight.bold, letterSpacing: 1.0)),
+                              pw.Text(
+                                l10n?.pdfMode ?? 'MODE',
+                                style: pw.TextStyle(
+                                  color: PdfColors.grey500,
+                                  fontSize: 8,
+                                  fontWeight: pw.FontWeight.bold,
+                                  letterSpacing: 1.0,
+                                ),
+                              ),
                               pw.SizedBox(height: 4),
-                              pw.Text(payment.paymentMode.name.toUpperCase(), style: pw.TextStyle(fontSize: 12)),
+                              pw.Text(
+                                payment.paymentMode.name.toUpperCase(),
+                                style: pw.TextStyle(fontSize: 12),
+                              ),
                             ],
                           ),
                         ),
@@ -949,9 +1042,23 @@ class InvoicePdfService {
                         child: pw.Column(
                           crossAxisAlignment: pw.CrossAxisAlignment.start,
                           children: [
-                            pw.Text((l10n?.notes ?? 'NOTES').toUpperCase(), style: pw.TextStyle(color: PdfColors.grey500, fontSize: 8, fontWeight: pw.FontWeight.bold, letterSpacing: 1.0)),
+                            pw.Text(
+                              (l10n?.notes ?? 'NOTES').toUpperCase(),
+                              style: pw.TextStyle(
+                                color: PdfColors.grey500,
+                                fontSize: 8,
+                                fontWeight: pw.FontWeight.bold,
+                                letterSpacing: 1.0,
+                              ),
+                            ),
                             pw.SizedBox(height: 4),
-                            pw.Text(payment.notes!, style: pw.TextStyle(fontSize: 10, color: PdfColors.grey800)),
+                            pw.Text(
+                              payment.notes!,
+                              style: pw.TextStyle(
+                                fontSize: 10,
+                                color: PdfColors.grey800,
+                              ),
+                            ),
                           ],
                         ),
                       ),

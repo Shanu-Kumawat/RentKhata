@@ -4,7 +4,7 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.9.2
+  sdk: ^3.10.0
 
 dependencies:
   flutter:
@@ -39,14 +39,14 @@ dependencies:
   # QR & Sharing
   qr_flutter: ^4.1.0
   url_launcher: ^6.3.1
-  share_plus: ^10.1.4
+  share_plus: ^13.3.0
 
   # PDF Generation
-  pdf: ^3.11.1
-  printing: ^5.13.3
+  pdf: ^3.13.0
+  printing: ^5.15.0
 
   # Backup
-  archive: ^4.0.4
+  archive: ^4.0.9
 
   # Utilities
   intl: ^0.20.2
@@ -55,17 +55,21 @@ dependencies:
   local_auth: ^2.3.0
 
   # Notifications
-  flutter_local_notifications: ^18.0.1
-  timezone: ^0.10.0
+  flutter_local_notifications: ^22.3.0
+  timezone: ^0.11.1
   shared_preferences: ^2.5.5
-  open_file: ^3.5.11
-  file_picker: ^10.3.10
+  open_file: ^4.0.0
+  file_picker: ^12.0.0
   flutter_animate: ^4.5.2
-  package_info_plus: ^9.0.1
+  package_info_plus: ^10.2.1
   firebase_core: ^4.11.0
   firebase_crashlytics: ^5.2.4
   firebase_analytics: ^12.4.3
-  in_app_review: ^2.0.12
+  in_app_review:
+    git:
+      url: https://github.com/Shanu-Kumawat/in_app_review
+      ref: agp9-builtin-kotlin
+      path: in_app_review
   confetti: ^0.8.0
 
 dev_dependencies:

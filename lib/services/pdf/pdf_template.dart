@@ -8,17 +8,29 @@ import '../../../core/theme/app_colors.dart';
 /// Centralized template utility for unified PDF generation.
 class PdfTemplate {
   // Theme Colors sourced from AppColors
-  static final primaryColor = PdfColor.fromInt(AppColors.primaryLight.toARGB32()); // Brand Blue (#3580FF)
-  static final accentColor = PdfColor.fromInt(AppColors.onSurfaceVariant.toARGB32()); // Slate Grey
-  static final dividerColor = PdfColor.fromInt(AppColors.surfaceVariant.toARGB32()); // Light Grey
-  static final successColor = PdfColor.fromInt(AppColors.success.toARGB32()); // Green
+  static final primaryColor = PdfColor.fromInt(
+    AppColors.primaryLight.toARGB32(),
+  ); // Brand Blue (#3580FF)
+  static final accentColor = PdfColor.fromInt(
+    AppColors.onSurfaceVariant.toARGB32(),
+  ); // Slate Grey
+  static final dividerColor = PdfColor.fromInt(
+    AppColors.surfaceVariant.toARGB32(),
+  ); // Light Grey
+  static final successColor = PdfColor.fromInt(
+    AppColors.success.toARGB32(),
+  ); // Green
   static final errorColor = PdfColor.fromInt(AppColors.error.toARGB32()); // Red
 
   /// Loads the standard theme with bundled offline fonts
   static Future<pw.ThemeData> loadTheme() async {
-    final regularData = await rootBundle.load('assets/google_fonts/Inter-Regular.ttf');
-    final boldData = await rootBundle.load('assets/google_fonts/Inter-Bold.ttf');
-    
+    final regularData = await rootBundle.load(
+      'assets/google_fonts/Inter-Regular.ttf',
+    );
+    final boldData = await rootBundle.load(
+      'assets/google_fonts/Inter-Bold.ttf',
+    );
+
     final fontRegular = pw.Font.ttf(regularData);
     final fontBold = pw.Font.ttf(boldData);
 
@@ -50,7 +62,6 @@ class PdfTemplate {
     String? landlordPhone,
     String? landlordAddress,
   }) {
-
     return pw.Container(
       width: double.infinity,
       color: primaryColor,
@@ -77,23 +88,17 @@ class PdfTemplate {
                 if (landlordPhone != null && landlordPhone.isNotEmpty)
                   pw.Text(
                     landlordPhone,
-                    style: pw.TextStyle(
-                      fontSize: 10,
-                      color: PdfColors.grey300,
-                    ),
+                    style: pw.TextStyle(fontSize: 10, color: PdfColors.grey300),
                   ),
                 if (landlordAddress != null && landlordAddress.isNotEmpty)
                   pw.Text(
                     landlordAddress,
-                    style: pw.TextStyle(
-                      fontSize: 10,
-                      color: PdfColors.grey300,
-                    ),
+                    style: pw.TextStyle(fontSize: 10, color: PdfColors.grey300),
                   ),
               ],
             ),
           ),
-          
+
           // Right Side: Document Title & Logo
           pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.end,
@@ -192,7 +197,7 @@ class PdfTemplate {
               ),
             ],
           ),
-          
+
           // Right Side: Document Title
           pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.end,
@@ -209,10 +214,7 @@ class PdfTemplate {
               pw.SizedBox(height: 4),
               pw.Text(
                 subtitle,
-                style: pw.TextStyle(
-                  fontSize: 10,
-                  color: PdfColors.grey600,
-                ),
+                style: pw.TextStyle(fontSize: 10, color: PdfColors.grey600),
               ),
             ],
           ),
@@ -231,10 +233,7 @@ class PdfTemplate {
         children: [
           pw.Text(
             'Generated via ',
-            style: const pw.TextStyle(
-              color: PdfColors.grey600,
-              fontSize: 9,
-            ),
+            style: const pw.TextStyle(color: PdfColors.grey600, fontSize: 9),
           ),
           pw.Text(
             'RentKhata',

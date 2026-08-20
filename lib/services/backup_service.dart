@@ -43,7 +43,7 @@ class BackupService {
 
     // Do not close database during backup to prevent breaking active Riverpod providers.
     // SQLite allows copying the file safely while open in most cases.
-    
+
     try {
       // Read database file
       final dbFile = File(dbPath);
@@ -89,12 +89,14 @@ class BackupService {
   }
 
   /// Save backup externally
-  Future<bool> saveBackupExternally({String dialogTitle = 'Save Backup'}) async {
+  Future<bool> saveBackupExternally({
+    String dialogTitle = 'Save Backup',
+  }) async {
     final backupFile = await createBackup();
     final fileName = p.basename(backupFile.path);
     final bytes = await backupFile.readAsBytes();
 
-    final result = await FilePicker.platform.saveFile(
+    final result = await FilePicker.saveFile(
       dialogTitle: dialogTitle,
       fileName: fileName,
       type: FileType.custom,

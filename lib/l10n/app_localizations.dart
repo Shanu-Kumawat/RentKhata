@@ -728,6 +728,18 @@ abstract class AppLocalizations {
   /// **'Collected'**
   String get collected;
 
+  /// No description provided for @collectedThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'collected this month'**
+  String get collectedThisMonth;
+
+  /// No description provided for @roomsPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'rooms paid'**
+  String get roomsPaid;
+
   /// No description provided for @urgent.
   ///
   /// In en, this message translates to:
@@ -3424,7 +3436,7 @@ abstract class AppLocalizations {
   /// No description provided for @templatePlaceholders.
   ///
   /// In en, this message translates to:
-  /// **'Template Placeholders'**
+  /// **'Available variables: tenant_name, bill_type, period, amount, room_number, electricity_details, previous_reading, current_reading, units, rate, due_date'**
   String get templatePlaceholders;
 
   /// No description provided for @templateResetSuccess.

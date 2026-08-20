@@ -930,9 +930,12 @@ class _FullscreenImageViewer extends StatelessWidget {
       final file = File(resolvedPath);
       if (await file.exists()) {
         // Use share_plus to share the image file
-        await Share.shareXFiles([
-          XFile(resolvedPath),
-        ], text: 'Aadhaar Card - $title');
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(resolvedPath)],
+            text: 'Aadhaar Card - $title',
+          ),
+        );
       } else {
         if (context.mounted) {
           ScaffoldMessenger.of(

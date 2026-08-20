@@ -10,7 +10,10 @@ class AnalyticsService {
     return FirebaseAnalytics.instance;
   }
 
-  Future<void> _safeLog(String label, Future<void> Function(FirebaseAnalytics) action) async {
+  Future<void> _safeLog(
+    String label,
+    Future<void> Function(FirebaseAnalytics) action,
+  ) async {
     try {
       final analytics = _analytics;
       if (analytics == null) return;
@@ -48,7 +51,10 @@ class AnalyticsService {
   }
 
   /// Call this when a payment is recorded
-  Future<void> logPaymentRecorded({required double amount, required String method}) async {
+  Future<void> logPaymentRecorded({
+    required double amount,
+    required String method,
+  }) async {
     await _safeLog('payment_recorded', (analytics) {
       return analytics.logEvent(
         name: 'payment_recorded',
@@ -100,7 +106,9 @@ class AnalyticsService {
   }
 
   /// Call this when the user clicks 'I have a suggestion' (Negative review trapped)
-  Future<void> logReviewPromptSuggestionClicked({required String context}) async {
+  Future<void> logReviewPromptSuggestionClicked({
+    required String context,
+  }) async {
     await _safeLog('review_prompt_suggestion_clicked', (analytics) {
       return analytics.logEvent(
         name: 'review_prompt_suggestion_clicked',

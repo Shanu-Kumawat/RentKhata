@@ -10,6 +10,7 @@ import '../domain/repositories/billing_repository.dart';
 import 'package:rent_khata/l10n/app_localizations.dart';
 import 'upi_qr_service.dart';
 import 'template_service.dart';
+import 'image_service.dart';
 
 /// Service for sharing content via WhatsApp and other apps.
 class ShareService {
@@ -24,32 +25,46 @@ class ShareService {
     String? subject,
   }) async {
     final xFiles = files.map((f) => XFile(f.path)).toList();
-    await Share.shareXFiles(xFiles, text: text, subject: subject);
+    await SharePlus.instance.share(
+      ShareParams(files: xFiles, text: text, subject: subject),
+    );
   }
 
   /// Share a generated PDF Statement.
-  Future<void> sharePdfStatement(File pdfFile, {String? tenantName, AppLocalizations? l10n}) async {
+  Future<void> sharePdfStatement(
+    File pdfFile, {
+    String? tenantName,
+    AppLocalizations? l10n,
+  }) async {
     final name = tenantName ?? 'Tenant';
     await shareFiles(
       files: [pdfFile],
-      text: l10n?.shareStatementBody(name) ?? 'Dear $name,\n\nPlease find your generated Khata Statement attached.',
+      text:
+          l10n?.shareStatementBody(name) ??
+          'Dear $name,\n\nPlease find your generated Khata Statement attached.',
       subject: l10n?.shareStatementSubject ?? 'Khata Statement',
     );
   }
 
   /// Share a generated PDF Settlement Receipt.
-  Future<void> shareSettlementPdf(File pdfFile, {String? tenantName, AppLocalizations? l10n}) async {
+  Future<void> shareSettlementPdf(
+    File pdfFile, {
+    String? tenantName,
+    AppLocalizations? l10n,
+  }) async {
     final name = tenantName ?? 'Tenant';
     await shareFiles(
       files: [pdfFile],
-      text: l10n?.shareSettlementBody(name) ?? 'Dear $name,\n\nYour Move-Out Settlement is complete. Please find the detailed Settlement Receipt attached.',
+      text:
+          l10n?.shareSettlementBody(name) ??
+          'Dear $name,\n\nYour Move-Out Settlement is complete. Please find the detailed Settlement Receipt attached.',
       subject: l10n?.shareSettlementSubject ?? 'Move-Out Settlement Receipt',
     );
   }
 
   /// Share text only.
   Future<void> shareText({required String text, String? subject}) async {
-    await Share.share(text, subject: subject);
+    await SharePlus.instance.share(ShareParams(text: text, subject: subject));
   }
 
   /// Share invoice using native share dialog.
@@ -94,20 +109,28 @@ class ShareService {
 
     // If meter photo exists, share it with text using native share
     if (bill.meterPhotoPath != null && bill.meterPhotoPath!.isNotEmpty) {
-      final file = File(bill.meterPhotoPath!);
+      final file = File(ImageService.resolveImagePathSync(bill.meterPhotoPath!));
       if (await file.exists()) {
         await shareFiles(
           files: [file],
           text: message,
-          subject: l10n?.shareInvoiceSubject(bill.billNumber ?? bill.billingPeriod) ?? 'Invoice - ${bill.billNumber ?? bill.billingPeriod}',
+          subject:
+              l10n?.shareInvoiceSubject(
+                bill.billNumber ?? bill.billingPeriod,
+              ) ??
+              'Invoice - ${bill.billNumber ?? bill.billingPeriod}',
         );
         return;
       }
     }
 
-    await Share.share(
-      message,
-      subject: l10n?.shareInvoiceSubject(bill.billNumber ?? bill.billingPeriod) ?? 'Invoice - ${bill.billNumber ?? bill.billingPeriod}',
+    await SharePlus.instance.share(
+      ShareParams(
+        text: message,
+        subject:
+            l10n?.shareInvoiceSubject(bill.billNumber ?? bill.billingPeriod) ??
+            'Invoice - ${bill.billNumber ?? bill.billingPeriod}',
+      ),
     );
   }
 
@@ -147,9 +170,13 @@ class ShareService {
       );
     }
 
-    await Share.share(
-      message,
-      subject: l10n?.shareReceiptSubject(bill.billNumber ?? bill.billingPeriod) ?? 'Payment Receipt - ${bill.billNumber ?? bill.billingPeriod}',
+    await SharePlus.instance.share(
+      ShareParams(
+        text: message,
+        subject:
+            l10n?.shareReceiptSubject(bill.billNumber ?? bill.billingPeriod) ??
+            'Payment Receipt - ${bill.billNumber ?? bill.billingPeriod}',
+      ),
     );
   }
 
@@ -173,14 +200,21 @@ class ShareService {
     buffer.writeln();
     buffer.writeln(l10n?.shareInvoiceHeader ?? '📋 *INVOICE*');
     if (bill.billNumber != null) {
-      buffer.writeln(l10n?.shareInvoiceNumber(bill.billNumber!) ?? 'Invoice #: ${bill.billNumber}');
+      buffer.writeln(
+        l10n?.shareInvoiceNumber(bill.billNumber!) ??
+            'Invoice #: ${bill.billNumber}',
+      );
     }
     buffer.writeln();
     buffer.writeln(l10n?.shareBillDetails ?? '*Bill Details:*');
     buffer.writeln(l10n?.shareType(billTypeLabel) ?? 'Type: $billTypeLabel');
-    buffer.writeln(l10n?.sharePeriod(bill.billingPeriod) ?? 'Period: ${bill.billingPeriod}');
+    buffer.writeln(
+      l10n?.sharePeriod(bill.billingPeriod) ?? 'Period: ${bill.billingPeriod}',
+    );
     if (bill.roomNumber != null) {
-      buffer.writeln(l10n?.shareRoom(bill.roomNumber!) ?? 'Room: ${bill.roomNumber}');
+      buffer.writeln(
+        l10n?.shareRoom(bill.roomNumber!) ?? 'Room: ${bill.roomNumber}',
+      );
     }
     buffer.writeln();
 
@@ -191,25 +225,40 @@ class ShareService {
       final units = bill.electricityCurrReading! - bill.electricityPrevReading!;
       buffer.writeln(l10n?.shareMeterReadings ?? '*Meter Readings:*');
       buffer.writeln(
-        l10n?.sharePrevious(bill.electricityPrevReading!.toStringAsFixed(0)) ?? 'Previous: ${bill.electricityPrevReading!.toStringAsFixed(0)} units',
+        l10n?.sharePrevious(bill.electricityPrevReading!.toStringAsFixed(0)) ??
+            'Previous: ${bill.electricityPrevReading!.toStringAsFixed(0)} units',
       );
       buffer.writeln(
-        l10n?.shareCurrent(bill.electricityCurrReading!.toStringAsFixed(0)) ?? 'Current: ${bill.electricityCurrReading!.toStringAsFixed(0)} units',
+        l10n?.shareCurrent(bill.electricityCurrReading!.toStringAsFixed(0)) ??
+            'Current: ${bill.electricityCurrReading!.toStringAsFixed(0)} units',
       );
-      buffer.writeln(l10n?.shareUnitsUsed(units.toStringAsFixed(0)) ?? 'Units Used: ${units.toStringAsFixed(0)} units');
+      buffer.writeln(
+        l10n?.shareUnitsUsed(units.toStringAsFixed(0)) ??
+            'Units Used: ${units.toStringAsFixed(0)} units',
+      );
       if (bill.electricityRateAtBilling != null) {
         buffer.writeln(
-          l10n?.shareRate(bill.electricityRateAtBilling!.toStringAsFixed(2)) ?? 'Rate: ₹${bill.electricityRateAtBilling!.toStringAsFixed(2)}/unit',
+          l10n?.shareRate(bill.electricityRateAtBilling!.toStringAsFixed(2)) ??
+              'Rate: ₹${bill.electricityRateAtBilling!.toStringAsFixed(2)}/unit',
         );
       }
       buffer.writeln();
     }
 
     buffer.writeln(l10n?.shareAmountHeader ?? '*Amount:*');
-    buffer.writeln(l10n?.shareTotal(bill.amount.toStringAsFixed(0)) ?? 'Total: ₹${bill.amount.toStringAsFixed(0)}');
+    buffer.writeln(
+      l10n?.shareTotal(bill.amount.toStringAsFixed(0)) ??
+          'Total: ₹${bill.amount.toStringAsFixed(0)}',
+    );
     if (bill.paidAmount > 0) {
-      buffer.writeln(l10n?.sharePaid(bill.paidAmount.toStringAsFixed(0)) ?? 'Paid: ₹${bill.paidAmount.toStringAsFixed(0)}');
-      buffer.writeln(l10n?.sharePending(bill.pendingAmount.toStringAsFixed(0)) ?? '*Pending: ₹${bill.pendingAmount.toStringAsFixed(0)}*');
+      buffer.writeln(
+        l10n?.sharePaid(bill.paidAmount.toStringAsFixed(0)) ??
+            'Paid: ₹${bill.paidAmount.toStringAsFixed(0)}',
+      );
+      buffer.writeln(
+        l10n?.sharePending(bill.pendingAmount.toStringAsFixed(0)) ??
+            '*Pending: ₹${bill.pendingAmount.toStringAsFixed(0)}*',
+      );
     }
     buffer.writeln(l10n?.shareDueDate(dueDateStr) ?? 'Due Date: $dueDateStr');
     buffer.writeln();
@@ -253,22 +302,42 @@ class ShareService {
     buffer.writeln(l10n?.sharePaymentReceived ?? '✅ *PAYMENT RECEIVED*');
     buffer.writeln();
     buffer.writeln(l10n?.sharePaymentDetails ?? '*Payment Details:*');
-    buffer.writeln(l10n?.shareAmount(payment.amount.toStringAsFixed(0)) ?? 'Amount: ₹${payment.amount.toStringAsFixed(0)}');
-    buffer.writeln(l10n?.shareMode(_getPaymentModeLabel(payment.paymentMode)) ?? 'Mode: ${_getPaymentModeLabel(payment.paymentMode)}');
+    buffer.writeln(
+      l10n?.shareAmount(payment.amount.toStringAsFixed(0)) ??
+          'Amount: ₹${payment.amount.toStringAsFixed(0)}',
+    );
+    buffer.writeln(
+      l10n?.shareMode(_getPaymentModeLabel(payment.paymentMode)) ??
+          'Mode: ${_getPaymentModeLabel(payment.paymentMode)}',
+    );
     buffer.writeln(l10n?.shareDate(paymentDateStr) ?? 'Date: $paymentDateStr');
     buffer.writeln();
     buffer.writeln(l10n?.shareBillDetails ?? '*Bill Details:*');
     buffer.writeln(l10n?.shareType(billTypeLabel) ?? 'Type: $billTypeLabel');
-    buffer.writeln(l10n?.sharePeriod(bill.billingPeriod) ?? 'Period: ${bill.billingPeriod}');
+    buffer.writeln(
+      l10n?.sharePeriod(bill.billingPeriod) ?? 'Period: ${bill.billingPeriod}',
+    );
     if (bill.billNumber != null) {
-      buffer.writeln(l10n?.shareInvoiceNumber(bill.billNumber!) ?? 'Invoice #: ${bill.billNumber}');
+      buffer.writeln(
+        l10n?.shareInvoiceNumber(bill.billNumber!) ??
+            'Invoice #: ${bill.billNumber}',
+      );
     }
     buffer.writeln();
     buffer.writeln(l10n?.shareBillStatus ?? '*Bill Status:*');
-    buffer.writeln(l10n?.shareTotalBill(bill.amount.toStringAsFixed(0)) ?? 'Total Bill: ₹${bill.amount.toStringAsFixed(0)}');
-    buffer.writeln(l10n?.shareTotalPaid(bill.paidAmount.toStringAsFixed(0)) ?? 'Total Paid: ₹${bill.paidAmount.toStringAsFixed(0)}');
+    buffer.writeln(
+      l10n?.shareTotalBill(bill.amount.toStringAsFixed(0)) ??
+          'Total Bill: ₹${bill.amount.toStringAsFixed(0)}',
+    );
+    buffer.writeln(
+      l10n?.shareTotalPaid(bill.paidAmount.toStringAsFixed(0)) ??
+          'Total Paid: ₹${bill.paidAmount.toStringAsFixed(0)}',
+    );
     if (bill.pendingAmount > 0) {
-      buffer.writeln(l10n?.shareRemaining(bill.pendingAmount.toStringAsFixed(0)) ?? '*Remaining: ₹${bill.pendingAmount.toStringAsFixed(0)}*');
+      buffer.writeln(
+        l10n?.shareRemaining(bill.pendingAmount.toStringAsFixed(0)) ??
+            '*Remaining: ₹${bill.pendingAmount.toStringAsFixed(0)}*',
+      );
     } else {
       buffer.writeln(l10n?.shareStatusFullyPaid ?? '*Status: FULLY PAID ✅*');
     }
@@ -278,8 +347,6 @@ class ShareService {
 
     return buffer.toString().trim();
   }
-
-
 
   /// Generate payment receipt message (legacy method).
   static String paymentReceiptMessage({
@@ -360,6 +427,51 @@ $landlordName
         .replaceAll('{property_name}', bill.propertyName ?? '')
         .replaceAll('{propertyName}', bill.propertyName ?? '');
 
+    // Replace electricity specific placeholders if available
+    if (bill.billType == BillType.electricity &&
+        bill.electricityPrevReading != null &&
+        bill.electricityCurrReading != null) {
+      final units = bill.electricityCurrReading! - bill.electricityPrevReading!;
+      final buffer = StringBuffer();
+      buffer.writeln('\n⚡ *Meter Readings:*');
+      buffer.writeln(
+        'Previous: ${bill.electricityPrevReading!.toStringAsFixed(0)}',
+      );
+      buffer.writeln(
+        'Current: ${bill.electricityCurrReading!.toStringAsFixed(0)}',
+      );
+      buffer.writeln('Units Used: ${units.toStringAsFixed(0)}');
+      if (bill.electricityRateAtBilling != null) {
+        buffer.writeln(
+          'Rate: ₹${bill.electricityRateAtBilling!.toStringAsFixed(2)}/unit',
+        );
+      }
+
+      result = result
+          .replaceAll('{electricity_details}', buffer.toString())
+          .replaceAll(
+            '{previous_reading}',
+            bill.electricityPrevReading!.toStringAsFixed(0),
+          )
+          .replaceAll(
+            '{current_reading}',
+            bill.electricityCurrReading!.toStringAsFixed(0),
+          )
+          .replaceAll('{units}', units.toStringAsFixed(0))
+          .replaceAll(
+            '{rate}',
+            bill.electricityRateAtBilling?.toStringAsFixed(2) ?? '',
+          );
+    } else {
+      // If not electricity, replace with empty string
+      result = result
+          .replaceAll('{electricity_details}', '')
+          .replaceAll('{previous_reading}', '')
+          .replaceAll('{current_reading}', '')
+          .replaceAll('{units}', '')
+          .replaceAll('{rate}', '');
+    }
+
     // Add UPI link if available
     if (landlordUpi != null &&
         landlordUpi.isNotEmpty &&
@@ -385,7 +497,7 @@ $landlordName
   }) {
     final paymentDateStr =
         '${payment.paymentDate.day}/${payment.paymentDate.month}/${payment.paymentDate.year}';
-        
+
     return template
         .replaceAll('{tenant_name}', bill.tenantName ?? 'Tenant')
         .replaceAll('{tenantName}', bill.tenantName ?? 'Tenant')
@@ -398,6 +510,9 @@ $landlordName
         .replaceAll('{bill_number}', bill.billNumber ?? '')
         .replaceAll('{billNumber}', bill.billNumber ?? '')
         .replaceAll('{payment_date}', paymentDateStr)
-        .replaceAll('{payment_mode}', _getPaymentModeLabel(payment.paymentMode));
+        .replaceAll(
+          '{payment_mode}',
+          _getPaymentModeLabel(payment.paymentMode),
+        );
   }
 }

@@ -147,6 +147,8 @@
   "outstanding": "Outstanding",
   "overdue": "Overdue",
   "collected": "Collected",
+  "collectedThisMonth": "collected this month",
+  "roomsPaid": "rooms paid",
   "urgent": "{count} urgent",
   "@urgent": {
     "placeholders": {
@@ -967,7 +969,7 @@
   "setupFingerprintFirst": "Setup Fingerprint First",
   "template": "Template",
   "templateAlreadyDefault": "Template Already Default",
-  "templatePlaceholders": "Template Placeholders",
+  "templatePlaceholders": "Available variables: tenant_name, bill_type, period, amount, room_number, electricity_details, previous_reading, current_reading, units, rate, due_date",
   "templateResetSuccess": "Template Reset Success",
   "templateSavedSuccess": "Template Saved Success",
   "templateUsedWhenSharing": "Template used when sharing {type}",

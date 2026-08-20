@@ -163,7 +163,7 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
         final bytes = await widget.pdfFile.readAsBytes();
         
         // Let user choose directory & filename via native picker (SAF on Android, Files app on iOS)
-        final outputPath = await FilePicker.platform.saveFile(
+        final outputUri = await FilePicker.saveFile(
           dialogTitle: l10n.save,
           fileName: defaultName,
           type: FileType.custom,
@@ -171,17 +171,18 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
           bytes: bytes,
         );
 
-        if (outputPath != null) {
-          // FilePicker writes the bytes to outputPath natively because we provided the `bytes` param.
-          // outputPath might be a SAF URI string like `/document/primary:APKPure/Invoice.pdf`
-          
-          String folderName = l10n.downloadsFolder;
-          String displayPath = outputPath;
+        if (outputUri != null) {
+          // FilePicker writes the bytes to outputUri natively because we provided the `bytes` param.
+          // outputUri might be a SAF URI like `content://.../document/primary:Download/Invoice.pdf`
+          final outputString = outputUri.toString();
 
-          if (Platform.isAndroid && outputPath.contains('primary:')) {
-            final split = outputPath.split('primary:');
+          String folderName = l10n.downloadsFolder;
+          String displayPath = outputString;
+
+          if (Platform.isAndroid && outputString.contains('primary:')) {
+            final split = outputString.split('primary:');
             displayPath = split.last;
-            
+
             final dirPath = p.dirname(displayPath);
             if (dirPath != '.') {
               folderName = _folderLabelFromName(p.basename(dirPath), l10n.downloadsFolder);
@@ -189,7 +190,7 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
               folderName = 'Storage';
             }
           } else {
-            final targetFile = File(outputPath);
+            final targetFile = File(outputUri.toFilePath());
             folderName = _folderLabelFromName(p.basename(targetFile.parent.path), l10n.downloadsFolder);
             displayPath = _getDisplayPath(targetFile.path);
           }

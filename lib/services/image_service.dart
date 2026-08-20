@@ -59,7 +59,10 @@ class ImageService {
 
   /// Saves a raw file (like a PDF or pre-picked image) to the app's persistent
   /// storage directory so it is safely backed up. Returns the relative filename.
-  Future<String?> saveFileToAppDirectory(File file, {bool isImage = true}) async {
+  Future<String?> saveFileToAppDirectory(
+    File file, {
+    bool isImage = true,
+  }) async {
     return await _saveToAppDirectory(file, isImage: isImage);
   }
 
@@ -72,12 +75,14 @@ class ImageService {
       if (!await imagesDir.exists()) {
         await imagesDir.create(recursive: true);
       }
-      
-      final ext = p.extension(file.path).isEmpty ? (isImage ? '.jpg' : '') : p.extension(file.path);
+
+      final ext = p.extension(file.path).isEmpty
+          ? (isImage ? '.jpg' : '')
+          : p.extension(file.path);
       final prefix = isImage ? 'img_' : 'doc_';
       final fileName = '$prefix${DateTime.now().millisecondsSinceEpoch}$ext';
       final targetPath = p.join(imagesDir.path, fileName);
-      
+
       final savedFile = await file.copy(targetPath);
       return p.basename(savedFile.path); // Return ONLY the filename for DB
     } catch (e) {

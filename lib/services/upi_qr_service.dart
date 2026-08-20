@@ -34,7 +34,9 @@ class UpiQrService {
       },
     );
 
-    return uri.toString();
+    // Dart's Uri encodes spaces as '+' in query parameters, but many UPI apps
+    // prefer '%20' and will display literal '+' signs to the user.
+    return uri.toString().replaceAll('+', '%20');
   }
 
   /// Generate UPI QR code as a widget.

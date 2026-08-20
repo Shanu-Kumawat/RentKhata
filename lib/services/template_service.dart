@@ -21,7 +21,7 @@ This is a gentle reminder regarding your {bill_type} payment.
 📋 *BILL DETAILS*
 Invoice #: {bill_number}
 Period: {period}
-Room: {room_number}
+Room: {room_number}{electricity_details}
 
 *Amount Due: ₹{amount}*
 Due Date: {due_date}

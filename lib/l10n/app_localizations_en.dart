@@ -342,6 +342,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collected => 'Collected';
 
   @override
+  String get collectedThisMonth => 'collected this month';
+
+  @override
+  String get roomsPaid => 'rooms paid';
+
+  @override
   String urgent(int count) {
     return '$count urgent';
   }
@@ -1810,7 +1816,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get templateAlreadyDefault => 'Template Already Default';
 
   @override
-  String get templatePlaceholders => 'Template Placeholders';
+  String get templatePlaceholders =>
+      'Available variables: tenant_name, bill_type, period, amount, room_number, electricity_details, previous_reading, current_reading, units, rate, due_date';
 
   @override
   String get templateResetSuccess => 'Template Reset Success';

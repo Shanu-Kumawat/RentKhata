@@ -57,7 +57,9 @@ ${transactionNote != null ? 'Note: $transactionNote\n' : ''}
 Pay using UPI: $_upiUri
 ''';
 
-    Share.share(message, subject: 'Rent Payment - $payeeName');
+    SharePlus.instance.share(
+      ShareParams(text: message, subject: 'Rent Payment - $payeeName'),
+    );
   }
 
   @override

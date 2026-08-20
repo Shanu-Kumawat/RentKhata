@@ -12,7 +12,7 @@ class ReviewService {
   /// Check if it's time to show the custom review prompt
   Future<bool> shouldShowReviewPrompt() async {
     final prefs = await SharedPreferences.getInstance();
-    
+
     final hasClickedRate = prefs.getBool(_keyHasClickedRate) ?? false;
     if (hasClickedRate) return false;
 
@@ -27,7 +27,9 @@ class ReviewService {
 
     // Progressive backoff logic
     final lastPromptDate = DateTime.parse(lastPromptDateStr);
-    final daysSinceLastPrompt = DateTime.now().difference(lastPromptDate).inDays;
+    final daysSinceLastPrompt = DateTime.now()
+        .difference(lastPromptDate)
+        .inDays;
 
     if (declineCount == 1) {
       return daysSinceLastPrompt >= 7;
@@ -68,8 +70,8 @@ class ReviewService {
   Future<void> triggerAppStoreReview() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyHasClickedRate, true);
-    
+
     // Instead of native popup, forcefully open store listing
-    await _inAppReview.openStoreListing(); 
+    await _inAppReview.openStoreListing();
   }
 }

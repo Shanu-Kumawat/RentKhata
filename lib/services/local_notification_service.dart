@@ -82,7 +82,7 @@ class LocalNotificationService {
     const initSettings = InitializationSettings(android: androidSettings);
 
     await _plugin.initialize(
-      initSettings,
+      settings: initSettings,
       onDidReceiveNotificationResponse: _onNotificationTapped,
     );
 
@@ -172,7 +172,13 @@ class LocalNotificationService {
 
     const details = NotificationDetails(android: androidDetails);
 
-    await _plugin.show(id, title, body, details, payload: payload);
+    await _plugin.show(
+      id: id,
+      title: title,
+      body: body,
+      notificationDetails: details,
+      payload: payload,
+    );
   }
 
   /// Schedule a notification for a specific time
@@ -203,14 +209,12 @@ class LocalNotificationService {
         : 'debug_time:${scheduledTime.toIso8601String()}';
 
     await _plugin.zonedSchedule(
-      id,
-      title,
-      body,
-      tz.TZDateTime.from(scheduledTime, tz.local),
-      details,
+      id: id,
+      title: title,
+      body: body,
+      scheduledDate: tz.TZDateTime.from(scheduledTime, tz.local),
+      notificationDetails: details,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: repeatDaily ? DateTimeComponents.time : null,
       payload: enrichedPayload,
     );
@@ -270,8 +274,8 @@ class LocalNotificationService {
 
   /// Cancel notification for a specific bill
   Future<void> cancelBillNotifications(int billId) async {
-    await _plugin.cancel(_dueReminderId(billId));
-    await _plugin.cancel(_overdueReminderId(billId, 1));
+    await _plugin.cancel(id: _dueReminderId(billId));
+    await _plugin.cancel(id: _overdueReminderId(billId, 1));
   }
 
   /// Cancel all notifications
@@ -359,7 +363,7 @@ class LocalNotificationService {
 
   /// Cancel cycle end reminder for an occupancy
   Future<void> cancelCycleReminder(int occupancyId) async {
-    await _plugin.cancel(_cycleReminderId(occupancyId));
+    await _plugin.cancel(id: _cycleReminderId(occupancyId));
   }
 
   /// Schedule reminders for all occupancies with cycles ending soon
@@ -468,16 +472,18 @@ class LocalNotificationService {
 
     final alertDate = agreementEndDate.add(Duration(days: graceDays));
     final now = DateTime.now();
-    
-    final scheduledTime = now.isBefore(alertDate) 
-        ? _atHour(alertDate, notificationHour) 
+
+    final scheduledTime = now.isBefore(alertDate)
+        ? _atHour(alertDate, notificationHour)
         : _nextAtHour(notificationHour);
 
     final daysExpired = now.difference(agreementEndDate).inDays;
     // Fix text if it's not expired yet
     final expiredLabel = now.isBefore(agreementEndDate)
         ? 'has expired'
-        : (daysExpired <= 1 ? 'expired yesterday' : 'expired $daysExpired days ago');
+        : (daysExpired <= 1
+              ? 'expired yesterday'
+              : 'expired $daysExpired days ago');
 
     await scheduleNotification(
       id: _agreementExpiredReminderId(occupancyId),
@@ -630,7 +636,7 @@ class LocalNotificationService {
     for (final daysOverdue in allowedDays) {
       String title;
       String bodyPrefix;
-      
+
       if (daysOverdue == 1) {
         title = '📋 Payment Due - $roomNumber';
         bodyPrefix = 'is now overdue';
@@ -684,10 +690,10 @@ class LocalNotificationService {
 
   /// Cancel all escalation reminders for a bill (when paid)
   Future<void> cancelOverdueEscalation(int billId) async {
-    await _plugin.cancel(_overdueReminderId(billId, 1));
-    await _plugin.cancel(_overdueReminderId(billId, 3));
-    await _plugin.cancel(_overdueReminderId(billId, 7));
-    await _plugin.cancel(_overdueReminderId(billId, 14));
+    await _plugin.cancel(id: _overdueReminderId(billId, 1));
+    await _plugin.cancel(id: _overdueReminderId(billId, 3));
+    await _plugin.cancel(id: _overdueReminderId(billId, 7));
+    await _plugin.cancel(id: _overdueReminderId(billId, 14));
   }
 
   // ========== Summary Notifications ==========

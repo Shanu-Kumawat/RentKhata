@@ -219,14 +219,16 @@ class BillingCycleService {
       final cycleEnd = nextCycleStart.subtract(const Duration(days: 1));
       final cycle = BillingCycle(start: cycleStart, end: cycleEnd);
 
-      if (normalizedTarget.isBefore(cycleStart) || cycle.contains(normalizedTarget)) {
+      if (normalizedTarget.isBefore(cycleStart) ||
+          cycle.contains(normalizedTarget)) {
         return cycleIndex;
       }
 
       cycleStart = nextCycleStart;
       cycleIndex++;
 
-      if (cycleIndex > 1200) { // 100 years safety
+      if (cycleIndex > 1200) {
+        // 100 years safety
         return cycleIndex;
       }
     }

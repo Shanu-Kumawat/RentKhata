@@ -48,10 +48,9 @@ class PdfService {
 
     // Save PDF to temp directory
     final output = await getTemporaryDirectory();
-    final sanitizedTenantName = statement.tenantName.replaceAll(
-      RegExp(r'\W+'),
-      '_',
-    );
+    final sanitizedTenantName = statement.tenantName
+        .replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')
+        .replaceAll(' ', '_');
     final file = File('${output.path}/Ledger_$sanitizedTenantName.pdf');
     await file.writeAsBytes(await pdf.save(), flush: true);
     return file;
@@ -252,10 +251,9 @@ class PdfService {
     );
 
     final output = await getTemporaryDirectory();
-    final sanitizedTenantName = statement.tenantName.replaceAll(
-      RegExp(r'\W+'),
-      '_',
-    );
+    final sanitizedTenantName = statement.tenantName
+        .replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')
+        .replaceAll(' ', '_');
     final file = File('${output.path}/Settlement_$sanitizedTenantName.pdf');
     await file.writeAsBytes(await pdf.save(), flush: true);
     return file;
@@ -386,14 +384,19 @@ class PdfService {
           decoration: pw.BoxDecoration(
             border: pw.Border(
               top: pw.BorderSide(color: PdfTemplate.dividerColor, width: 0.5),
-              bottom: pw.BorderSide(color: PdfTemplate.dividerColor, width: 0.5),
+              bottom: pw.BorderSide(
+                color: PdfTemplate.dividerColor,
+                width: 0.5,
+              ),
             ),
           ),
           child: pw.Row(
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                isRefund ? l10n.finalRefundAmount.toUpperCase() : l10n.amountTenantOwes.toUpperCase(),
+                isRefund
+                    ? l10n.finalRefundAmount.toUpperCase()
+                    : l10n.amountTenantOwes.toUpperCase(),
                 style: pw.TextStyle(
                   fontSize: 10,
                   fontWeight: pw.FontWeight.bold,

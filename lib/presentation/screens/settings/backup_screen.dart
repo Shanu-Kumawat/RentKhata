@@ -107,13 +107,13 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   Future<void> _restoreFromExternalFile() async {
     final l10n = AppLocalizations.of(context)!;
     try {
-      FilePickerResult? result = await FilePicker.platform.pickFiles(
+      final result = await FilePicker.pickFile(
         type: FileType.custom,
         allowedExtensions: ['zip'],
       );
 
-      if (result != null && result.files.single.path != null) {
-        File file = File(result.files.single.path!);
+      if (result != null && result.path != null) {
+        File file = File(result.path!);
 
         if (!mounted) return;
         final confirmed = await showDialog<bool>(

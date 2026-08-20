@@ -343,6 +343,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get collected => 'एकत्रित';
 
   @override
+  String get collectedThisMonth => 'इस महीने एकत्रित';
+
+  @override
+  String get roomsPaid => 'कमरे भुगतान किए गए';
+
+  @override
   String urgent(int count) {
     return '$count तत्काल';
   }

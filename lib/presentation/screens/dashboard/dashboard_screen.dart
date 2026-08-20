@@ -16,9 +16,10 @@ import '../../../application/providers/tenant_providers.dart';
 import '../../../application/providers/property_providers.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'widgets/attention_bottom_sheet.dart';
-import 'widgets/unpaid_bills_bottom_sheet.dart';
 import 'widgets/expiring_agreements_bottom_sheet.dart';
+import 'widgets/monthly_summary_card.dart';
 import 'widgets/premium_animated_orb.dart';
+import 'widgets/unpaid_bills_bottom_sheet.dart';
 import '../onboarding/widgets/premium_permission_sheet.dart';
 import '../../../core/theme/app_colors.dart';
 
@@ -78,6 +79,13 @@ class DashboardScreen extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // 0. Monthly Summary (Fix 3)
+              StaggeredFadeIn(
+                delay: const Duration(milliseconds: 0),
+                child: const MonthlySummaryCard(),
+              ),
+              const SizedBox(height: 24),
+
               // 1. Top Section: Action Center (Priority Zone)
               StaggeredFadeIn(
                 delay: Duration(milliseconds: 0),
