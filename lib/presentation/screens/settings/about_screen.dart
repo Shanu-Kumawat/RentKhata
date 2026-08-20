@@ -118,6 +118,14 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
               const SizedBox(height: 12),
               _buildLinkTile(
                 context,
+                icon: Icons.support_agent,
+                title: l10n.helpAndSupport,
+                subtitle: l10n.supportEmail,
+                onTap: () => _launchUrl('mailto:support@valgravia.com'),
+              ),
+              const SizedBox(height: 12),
+              _buildLinkTile(
+                context,
                 icon: Icons.code,
                 title: l10n.openSourceLicenses,
                 onTap: () {
@@ -147,6 +155,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
     BuildContext context, {
     required IconData icon,
     required String title,
+    String? subtitle,
     required VoidCallback onTap,
   }) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -163,11 +172,25 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
               Icon(icon, color: colorScheme.primary),
               const SizedBox(width: 16),
               Expanded(
-                child: Text(
-                  title,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 2),
+                      Text(
+                        subtitle,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
               Icon(

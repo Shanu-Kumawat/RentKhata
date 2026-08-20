@@ -66,7 +66,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicy => 'Privacy Policy';
 
   @override
-  String get helpAndSupport => 'Help & Support';
+  String get helpAndSupport => 'Help / Support';
 
   @override
   String get openSourceLicenses => 'Open Source Licenses';
@@ -2943,4 +2943,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get analyticsOptInSubtitle =>
       'Helps improve the app. No financial data is collected.';
+
+  @override
+  String get supportEmail => 'support@valgravia.com';
+
+  @override
+  String get dataLossWarning =>
+      'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first.';
 }

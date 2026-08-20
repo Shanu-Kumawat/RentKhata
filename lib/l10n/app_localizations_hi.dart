@@ -66,7 +66,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get privacyPolicy => 'गोपनीयता नीति';
 
   @override
-  String get helpAndSupport => 'सहायता और समर्थन';
+  String get helpAndSupport => 'सहायता / समर्थन';
 
   @override
   String get openSourceLicenses => 'ओपन सोर्स लाइसेंस';
@@ -2954,4 +2954,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get analyticsOptInSubtitle =>
       'ऐप को बेहतर बनाने में मदद करता है। कोई वित्तीय डेटा एकत्र नहीं किया जाता।';
+
+  @override
+  String get supportEmail => 'support@valgravia.com';
+
+  @override
+  String get dataLossWarning =>
+      'आपका डेटा केवल इसी डिवाइस पर संग्रहीत है। ऐप अनइंस्टॉल करने या उसका डेटा साफ़ करने से आपका हिसाब-किताब हमेशा के लिए डिलीट हो जाता है — पहले बैकअप एक्सपोर्ट करें।';
 }

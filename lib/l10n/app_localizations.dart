@@ -209,7 +209,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpAndSupport.
   ///
   /// In en, this message translates to:
-  /// **'Help & Support'**
+  /// **'Help / Support'**
   String get helpAndSupport;
 
   /// No description provided for @openSourceLicenses.
@@ -5466,6 +5466,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Helps improve the app. No financial data is collected.'**
   String get analyticsOptInSubtitle;
+
+  /// No description provided for @supportEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'support@valgravia.com'**
+  String get supportEmail;
+
+  /// No description provided for @dataLossWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first.'**
+  String get dataLossWarning;
 }
 
 class _AppLocalizationsDelegate

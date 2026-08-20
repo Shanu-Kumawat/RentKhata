@@ -1579,5 +1579,8 @@
   "cannotDeletePaidBill": "This bill has payments. To delete it, please delete the payments from the Payment History below first.",
   "privacyLabel": "Privacy",
   "analyticsOptInTitle": "Share anonymous usage data",
-  "analyticsOptInSubtitle": "Helps improve the app. No financial data is collected."
+  "analyticsOptInSubtitle": "Helps improve the app. No financial data is collected.",
+  "helpAndSupport": "Help / Support",
+  "supportEmail": "support@valgravia.com",
+  "dataLossWarning": "Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first."
 }
