@@ -796,7 +796,7 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
 
       if (mounted) {
         // Log custom analytics event
-        ref.read(analyticsServiceProvider).logBillGenerated(amount: double.parse(_amountController.text));
+        ref.read(analyticsServiceProvider).logBillGenerated();
 
         // Update Review Service Action Count
         final reviewService = ref.read(reviewServiceProvider);

@@ -101,7 +101,7 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
 
       if (mounted) {
         // Log custom analytics event
-        ref.read(analyticsServiceProvider).logPaymentRecorded(amount: amount, method: _paymentMode.name);
+        ref.read(analyticsServiceProvider).logPaymentRecorded();
 
         // Update Review Service Action Count
         final reviewService = ref.read(reviewServiceProvider);

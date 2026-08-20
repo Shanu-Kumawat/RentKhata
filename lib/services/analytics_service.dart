@@ -41,25 +41,16 @@ class AnalyticsService {
   }
 
   /// Call this when a new bill is successfully generated
-  Future<void> logBillGenerated({required double amount}) async {
+  Future<void> logBillGenerated() async {
     await _safeLog('bill_generated', (analytics) {
-      return analytics.logEvent(
-        name: 'bill_generated',
-        parameters: {'amount': amount},
-      );
+      return analytics.logEvent(name: 'bill_generated');
     });
   }
 
   /// Call this when a payment is recorded
-  Future<void> logPaymentRecorded({
-    required double amount,
-    required String method,
-  }) async {
+  Future<void> logPaymentRecorded() async {
     await _safeLog('payment_recorded', (analytics) {
-      return analytics.logEvent(
-        name: 'payment_recorded',
-        parameters: {'amount': amount, 'method': method},
-      );
+      return analytics.logEvent(name: 'payment_recorded');
     });
   }
 

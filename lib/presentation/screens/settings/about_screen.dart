@@ -106,14 +106,14 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
                 context,
                 icon: Icons.privacy_tip_outlined,
                 title: l10n.privacyPolicy,
-                onTap: () => _launchUrl('https://yourwebsite.com/privacy'),
+                onTap: () => _launchUrl('https://rentkhata.valgravia.com/#privacy'),
               ),
               const SizedBox(height: 12),
               _buildLinkTile(
                 context,
                 icon: Icons.description_outlined,
                 title: l10n.termsOfService,
-                onTap: () => _launchUrl('https://yourwebsite.com/terms'),
+                onTap: () => _launchUrl('https://rentkhata.valgravia.com/#terms'),
               ),
               const SizedBox(height: 12),
               _buildLinkTile(

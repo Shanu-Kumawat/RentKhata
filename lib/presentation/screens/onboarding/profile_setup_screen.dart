@@ -299,7 +299,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
-                            final uri = Uri.parse('https://yourwebsite.com/terms');
+                            final uri = Uri.parse('https://rentkhata.valgravia.com/#terms');
                             try {
                               await launchUrl(uri, mode: LaunchMode.externalApplication);
                             } catch (e) {
@@ -321,7 +321,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                         ),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () async {
-                            final uri = Uri.parse('https://yourwebsite.com/privacy');
+                            final uri = Uri.parse('https://rentkhata.valgravia.com/#privacy');
                             try {
                               await launchUrl(uri, mode: LaunchMode.externalApplication);
                             } catch (e) {

@@ -208,13 +208,22 @@ class LocalNotificationService {
         ? '$payload|debug_time:${scheduledTime.toIso8601String()}'
         : 'debug_time:${scheduledTime.toIso8601String()}';
 
+    final androidPlugin = _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
+    final canScheduleExact = androidPlugin == null ||
+        await androidPlugin.canScheduleExactNotifications() == true;
+
     await _plugin.zonedSchedule(
       id: id,
       title: title,
       body: body,
       scheduledDate: tz.TZDateTime.from(scheduledTime, tz.local),
       notificationDetails: details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: canScheduleExact
+          ? AndroidScheduleMode.exactAllowWhileIdle
+          : AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: repeatDaily ? DateTimeComponents.time : null,
       payload: enrichedPayload,
     );
