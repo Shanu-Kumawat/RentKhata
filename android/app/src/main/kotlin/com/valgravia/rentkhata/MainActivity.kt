@@ -1,4 +1,4 @@
-package com.rentkhata.rent_khata
+package com.valgravia.rentkhata
 
 import android.content.Intent
 import android.net.Uri
@@ -8,7 +8,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
-    private val CHANNEL = "com.rentkhata.rent_khata/settings"
+    private val CHANNEL = "com.valgravia.rentkhata/settings"
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
