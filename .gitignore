@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Firebase config is local-only (see google-services.json.example)
+android/app/google-services.json
+
+# Signing material
+*.jks
+*.keystore
