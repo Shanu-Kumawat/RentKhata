@@ -7,7 +7,7 @@ import 'package:intl/intl.dart';
 String formatCurrency(double amount) {
   final formatter = NumberFormat.currency(
     locale: 'en_IN',
-    symbol: '₹',
+    symbol: '₹ ',
     decimalDigits: 0,
   );
   return formatter.format(amount);
@@ -17,7 +17,7 @@ String formatCurrency(double amount) {
 String formatRate(double rate) {
   final formatter = NumberFormat.currency(
     locale: 'en_IN',
-    symbol: '₹',
+    symbol: '₹ ',
     decimalDigits: rate == rate.truncateToDouble() ? 0 : 2,
   );
   return formatter.format(rate);
@@ -27,7 +27,7 @@ String formatRate(double rate) {
 String formatCurrencyWithDecimals(double amount) {
   final formatter = NumberFormat.currency(
     locale: 'en_IN',
-    symbol: '₹',
+    symbol: '₹ ',
     decimalDigits: 2,
   );
   return formatter.format(amount);

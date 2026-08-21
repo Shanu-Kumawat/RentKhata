@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:rent_khata/core/utils/currency_formatter.dart';
@@ -80,13 +81,19 @@ class MonthlySummaryCard extends ConsumerWidget {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      CircularProgressIndicator(
-                        value: ratio,
-                        strokeWidth: 6,
-                        strokeCap: StrokeCap.round,
-                        color: theme.colorScheme.primary,
-                        backgroundColor:
-                            theme.colorScheme.onSurface.withValues(alpha: 0.08),
+                      TweenAnimationBuilder<double>(
+                        tween: Tween(begin: 0, end: ratio),
+                        duration: const Duration(milliseconds: 900),
+                        curve: Curves.easeOutCubic,
+                        builder: (context, animatedRatio, _) =>
+                            CircularProgressIndicator(
+                          value: animatedRatio,
+                          strokeWidth: 6,
+                          strokeCap: StrokeCap.round,
+                          color: theme.colorScheme.primary,
+                          backgroundColor: theme.colorScheme.onSurface
+                              .withValues(alpha: 0.08),
+                        ),
                       ),
                       Center(
                         child: Text(
@@ -111,7 +118,10 @@ class MonthlySummaryCard extends ConsumerWidget {
                   ),
                 ),
               ],
-            ),
+            )
+            .animate()
+            .fadeIn(duration: 400.ms)
+            .slideY(begin: 0.15, end: 0, duration: 400.ms, curve: Curves.easeOutCubic),
             const SizedBox(width: 20),
             Expanded(
               child: Column(
@@ -125,16 +135,33 @@ class MonthlySummaryCard extends ConsumerWidget {
                       letterSpacing: 1.2,
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
-                  ),
+                  )
+                  .animate()
+                  .fadeIn(duration: 350.ms)
+                  .slideY(begin: 0.3, end: 0, duration: 350.ms, curve: Curves.easeOutCubic),
                   const SizedBox(height: 4),
-                  Text(
-                    formatCurrency(financials.collected),
-                    style: TextStyle(
-                      fontSize: 26,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.5,
-                      color: theme.colorScheme.onSurface,
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(begin: 0, end: financials.collected),
+                    duration: const Duration(milliseconds: 900),
+                    curve: Curves.easeOutCubic,
+                    builder: (context, value, _) => Text(
+                      formatCurrency(value),
+                      style: TextStyle(
+                        fontSize: 26,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.5,
+                        color: theme.colorScheme.onSurface,
+                      ),
                     ),
+                  )
+                  .animate()
+                  .fadeIn(delay: 80.ms, duration: 400.ms)
+                  .slideY(
+                    begin: 0.25,
+                    end: 0,
+                    delay: 80.ms,
+                    duration: 400.ms,
+                    curve: Curves.easeOutCubic,
                   ),
                   const SizedBox(height: 2),
                   Text(
@@ -143,16 +170,22 @@ class MonthlySummaryCard extends ConsumerWidget {
                       fontSize: 13,
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
-                  ),
+                  )
+                  .animate()
+                  .fadeIn(delay: 140.ms, duration: 400.ms),
                   const SizedBox(height: 8),
                   Row(
                     children: [
-                      Text(
-                        '${formatCurrency(financials.pending)} ${l10n.pending.toLowerCase()}',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: theme.colorScheme.onSurfaceVariant,
+                      Expanded(
+                        child: Text(
+                          '${formatCurrency(financials.pending)} ${l10n.pending.toLowerCase()}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
                         ),
                       ),
                       if (financials.overdueCount > 0) ...[
@@ -176,6 +209,15 @@ class MonthlySummaryCard extends ConsumerWidget {
                         ),
                       ],
                     ],
+                  )
+                  .animate()
+                  .fadeIn(delay: 200.ms, duration: 400.ms)
+                  .slideY(
+                    begin: 0.2,
+                    end: 0,
+                    delay: 200.ms,
+                    duration: 400.ms,
+                    curve: Curves.easeOutCubic,
                   ),
                 ],
               ),
