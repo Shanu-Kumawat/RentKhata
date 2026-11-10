@@ -6,7 +6,7 @@ part of 'bill.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$BillImpl _$$BillImplFromJson(Map<String, dynamic> json) => _$BillImpl(
+_Bill _$BillFromJson(Map<String, dynamic> json) => _Bill(
   id: (json['id'] as num).toInt(),
   occupancyId: (json['occupancyId'] as num).toInt(),
   billType: $enumDecode(_$BillTypeEnumMap, json['billType']),
@@ -41,32 +41,31 @@ _$BillImpl _$$BillImplFromJson(Map<String, dynamic> json) => _$BillImpl(
   propertyName: json['propertyName'] as String?,
 );
 
-Map<String, dynamic> _$$BillImplToJson(_$BillImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
-      'occupancyId': instance.occupancyId,
-      'billType': _$BillTypeEnumMap[instance.billType]!,
-      'billingMonth': instance.billingMonth,
-      'billingYear': instance.billingYear,
-      'amount': instance.amount,
-      'billNumber': instance.billNumber,
-      'status': _$BillStatusEnumMap[instance.status]!,
-      'electricityPrevReading': instance.electricityPrevReading,
-      'electricityCurrReading': instance.electricityCurrReading,
-      'electricityRateAtBilling': instance.electricityRateAtBilling,
-      'electricityCharges': instance.electricityCharges,
-      'meterPhotoPath': instance.meterPhotoPath,
-      'notes': instance.notes,
-      'createdAt': instance.createdAt.toIso8601String(),
-      'dueDate': instance.dueDate?.toIso8601String(),
-      'periodStartDate': instance.periodStartDate?.toIso8601String(),
-      'periodEndDate': instance.periodEndDate?.toIso8601String(),
-      'paidAmount': instance.paidAmount,
-      'pendingAmount': instance.pendingAmount,
-      'roomNumber': instance.roomNumber,
-      'tenantName': instance.tenantName,
-      'propertyName': instance.propertyName,
-    };
+Map<String, dynamic> _$BillToJson(_Bill instance) => <String, dynamic>{
+  'id': instance.id,
+  'occupancyId': instance.occupancyId,
+  'billType': _$BillTypeEnumMap[instance.billType]!,
+  'billingMonth': instance.billingMonth,
+  'billingYear': instance.billingYear,
+  'amount': instance.amount,
+  'billNumber': instance.billNumber,
+  'status': _$BillStatusEnumMap[instance.status]!,
+  'electricityPrevReading': instance.electricityPrevReading,
+  'electricityCurrReading': instance.electricityCurrReading,
+  'electricityRateAtBilling': instance.electricityRateAtBilling,
+  'electricityCharges': instance.electricityCharges,
+  'meterPhotoPath': instance.meterPhotoPath,
+  'notes': instance.notes,
+  'createdAt': instance.createdAt.toIso8601String(),
+  'dueDate': instance.dueDate?.toIso8601String(),
+  'periodStartDate': instance.periodStartDate?.toIso8601String(),
+  'periodEndDate': instance.periodEndDate?.toIso8601String(),
+  'paidAmount': instance.paidAmount,
+  'pendingAmount': instance.pendingAmount,
+  'roomNumber': instance.roomNumber,
+  'tenantName': instance.tenantName,
+  'propertyName': instance.propertyName,
+};
 
 const _$BillTypeEnumMap = {
   BillType.rent: 'rent',

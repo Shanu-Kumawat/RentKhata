@@ -6,8 +6,8 @@ part of 'family_member.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$FamilyMemberImpl _$$FamilyMemberImplFromJson(Map<String, dynamic> json) =>
-    _$FamilyMemberImpl(
+_FamilyMember _$FamilyMemberFromJson(Map<String, dynamic> json) =>
+    _FamilyMember(
       id: (json['id'] as num).toInt(),
       tenantId: (json['tenantId'] as num).toInt(),
       name: json['name'] as String,
@@ -22,7 +22,7 @@ _$FamilyMemberImpl _$$FamilyMemberImplFromJson(Map<String, dynamic> json) =>
       createdAt: DateTime.parse(json['createdAt'] as String),
     );
 
-Map<String, dynamic> _$$FamilyMemberImplToJson(_$FamilyMemberImpl instance) =>
+Map<String, dynamic> _$FamilyMemberToJson(_FamilyMember instance) =>
     <String, dynamic>{
       'id': instance.id,
       'tenantId': instance.tenantId,

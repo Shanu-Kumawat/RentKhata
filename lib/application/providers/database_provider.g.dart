@@ -6,100 +6,234 @@ part of 'database_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$appDatabaseHash() => r'448adad5717e7b1c0b3ca3ca7e03d0b2116237af';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides the main database instance.
+
+@ProviderFor(appDatabase)
+final appDatabaseProvider = AppDatabaseProvider._();
 
 /// Provides the main database instance.
-///
-/// Copied from [appDatabase].
-@ProviderFor(appDatabase)
-final appDatabaseProvider = Provider<AppDatabase>.internal(
-  appDatabase,
-  name: r'appDatabaseProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$appDatabaseHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef AppDatabaseRef = ProviderRef<AppDatabase>;
-String _$landlordDaoHash() => r'3d1729b11c13863deec9217dfd8cd6b50e247b2a';
+final class AppDatabaseProvider
+    extends $FunctionalProvider<AppDatabase, AppDatabase, AppDatabase>
+    with $Provider<AppDatabase> {
+  /// Provides the main database instance.
+  AppDatabaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appDatabaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appDatabaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<AppDatabase> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AppDatabase create(Ref ref) {
+    return appDatabase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AppDatabase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppDatabase>(value),
+    );
+  }
+}
+
+String _$appDatabaseHash() => r'448adad5717e7b1c0b3ca3ca7e03d0b2116237af';
 
 /// Provides the LandlordDao.
-///
-/// Copied from [landlordDao].
-@ProviderFor(landlordDao)
-final landlordDaoProvider = AutoDisposeProvider<LandlordDao>.internal(
-  landlordDao,
-  name: r'landlordDaoProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$landlordDaoHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LandlordDaoRef = AutoDisposeProviderRef<LandlordDao>;
-String _$propertyDaoHash() => r'1976185007e00a0f2edcde80b645ed1c4bf99088';
+@ProviderFor(landlordDao)
+final landlordDaoProvider = LandlordDaoProvider._();
+
+/// Provides the LandlordDao.
+
+final class LandlordDaoProvider
+    extends $FunctionalProvider<LandlordDao, LandlordDao, LandlordDao>
+    with $Provider<LandlordDao> {
+  /// Provides the LandlordDao.
+  LandlordDaoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'landlordDaoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$landlordDaoHash();
+
+  @$internal
+  @override
+  $ProviderElement<LandlordDao> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  LandlordDao create(Ref ref) {
+    return landlordDao(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LandlordDao value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LandlordDao>(value),
+    );
+  }
+}
+
+String _$landlordDaoHash() => r'3d1729b11c13863deec9217dfd8cd6b50e247b2a';
 
 /// Provides the PropertyDao.
-///
-/// Copied from [propertyDao].
-@ProviderFor(propertyDao)
-final propertyDaoProvider = AutoDisposeProvider<PropertyDao>.internal(
-  propertyDao,
-  name: r'propertyDaoProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$propertyDaoHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef PropertyDaoRef = AutoDisposeProviderRef<PropertyDao>;
-String _$tenantDaoHash() => r'fa0ab84eed8b51c512f327f4a1b46c6606b1a095';
+@ProviderFor(propertyDao)
+final propertyDaoProvider = PropertyDaoProvider._();
+
+/// Provides the PropertyDao.
+
+final class PropertyDaoProvider
+    extends $FunctionalProvider<PropertyDao, PropertyDao, PropertyDao>
+    with $Provider<PropertyDao> {
+  /// Provides the PropertyDao.
+  PropertyDaoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'propertyDaoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$propertyDaoHash();
+
+  @$internal
+  @override
+  $ProviderElement<PropertyDao> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  PropertyDao create(Ref ref) {
+    return propertyDao(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(PropertyDao value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<PropertyDao>(value),
+    );
+  }
+}
+
+String _$propertyDaoHash() => r'1976185007e00a0f2edcde80b645ed1c4bf99088';
 
 /// Provides the TenantDao.
-///
-/// Copied from [tenantDao].
-@ProviderFor(tenantDao)
-final tenantDaoProvider = AutoDisposeProvider<TenantDao>.internal(
-  tenantDao,
-  name: r'tenantDaoProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$tenantDaoHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef TenantDaoRef = AutoDisposeProviderRef<TenantDao>;
-String _$billingDaoHash() => r'53982fde99705ece7045d883adf84695da9fb858';
+@ProviderFor(tenantDao)
+final tenantDaoProvider = TenantDaoProvider._();
+
+/// Provides the TenantDao.
+
+final class TenantDaoProvider
+    extends $FunctionalProvider<TenantDao, TenantDao, TenantDao>
+    with $Provider<TenantDao> {
+  /// Provides the TenantDao.
+  TenantDaoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'tenantDaoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$tenantDaoHash();
+
+  @$internal
+  @override
+  $ProviderElement<TenantDao> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TenantDao create(Ref ref) {
+    return tenantDao(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TenantDao value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TenantDao>(value),
+    );
+  }
+}
+
+String _$tenantDaoHash() => r'fa0ab84eed8b51c512f327f4a1b46c6606b1a095';
 
 /// Provides the BillingDao.
-///
-/// Copied from [billingDao].
-@ProviderFor(billingDao)
-final billingDaoProvider = AutoDisposeProvider<BillingDao>.internal(
-  billingDao,
-  name: r'billingDaoProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$billingDaoHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BillingDaoRef = AutoDisposeProviderRef<BillingDao>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+@ProviderFor(billingDao)
+final billingDaoProvider = BillingDaoProvider._();
+
+/// Provides the BillingDao.
+
+final class BillingDaoProvider
+    extends $FunctionalProvider<BillingDao, BillingDao, BillingDao>
+    with $Provider<BillingDao> {
+  /// Provides the BillingDao.
+  BillingDaoProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'billingDaoProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$billingDaoHash();
+
+  @$internal
+  @override
+  $ProviderElement<BillingDao> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  BillingDao create(Ref ref) {
+    return billingDao(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(BillingDao value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<BillingDao>(value),
+    );
+  }
+}
+
+String _$billingDaoHash() => r'53982fde99705ece7045d883adf84695da9fb858';

@@ -1,7 +1,6 @@
 /// Billing cycle providers for date-to-date based billing logic.
 library;
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/billing_status.dart';
 import '../../domain/entities/occupancy.dart';

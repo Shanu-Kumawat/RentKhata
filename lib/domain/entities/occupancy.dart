@@ -11,7 +11,7 @@ enum DepositStatus { pending, received, partiallyReturned, returned }
 
 /// Represents a tenant's occupancy of a room.
 @freezed
-class Occupancy with _$Occupancy {
+abstract class Occupancy with _$Occupancy {
   const Occupancy._();
 
   const factory Occupancy({

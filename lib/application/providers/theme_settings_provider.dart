@@ -6,6 +6,8 @@ library;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:rent_khata/core/theme/app_colors.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Available app themes.
@@ -42,18 +44,18 @@ extension AppThemeExtension on AppTheme {
 
   /// Icon for the theme.
   IconData get icon => switch (this) {
-    AppTheme.system => Icons.brightness_auto,
-    AppTheme.light => Icons.light_mode,
-    AppTheme.midnightBlue => Icons.dark_mode,
-    AppTheme.classicGold => Icons.auto_awesome,
+    AppTheme.system => PhosphorIcons.gear,
+    AppTheme.light => PhosphorIcons.sun,
+    AppTheme.midnightBlue => PhosphorIcons.moon,
+    AppTheme.classicGold => PhosphorIcons.sparkle,
   };
 
-  /// Preview color for the theme.
+  /// Preview color for the theme linked dynamically to AppColors palette tokens.
   Color get previewColor => switch (this) {
     AppTheme.system => Colors.grey,
-    AppTheme.light => const Color(0xFF756EF3),
-    AppTheme.midnightBlue => const Color(0xFF3580FF),
-    AppTheme.classicGold => const Color(0xFFC5A059),
+    AppTheme.light => AppColors.light.primary,
+    AppTheme.midnightBlue => AppColors.dark.primary,
+    AppTheme.classicGold => AppColors.darkGold.primary,
   };
 
   /// Whether this is a dark theme.

@@ -6,23 +6,22 @@ part of 'deposit_transaction.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$DepositTransactionImpl _$$DepositTransactionImplFromJson(
-  Map<String, dynamic> json,
-) => _$DepositTransactionImpl(
-  id: (json['id'] as num).toInt(),
-  occupancyId: (json['occupancyId'] as num).toInt(),
-  transactionType: $enumDecode(
-    _$DepositTransactionTypeEnumMap,
-    json['transactionType'],
-  ),
-  amount: (json['amount'] as num).toDouble(),
-  transactionDate: DateTime.parse(json['transactionDate'] as String),
-  notes: json['notes'] as String?,
-  createdAt: DateTime.parse(json['createdAt'] as String),
-);
+_DepositTransaction _$DepositTransactionFromJson(Map<String, dynamic> json) =>
+    _DepositTransaction(
+      id: (json['id'] as num).toInt(),
+      occupancyId: (json['occupancyId'] as num).toInt(),
+      transactionType: $enumDecode(
+        _$DepositTransactionTypeEnumMap,
+        json['transactionType'],
+      ),
+      amount: (json['amount'] as num).toDouble(),
+      transactionDate: DateTime.parse(json['transactionDate'] as String),
+      notes: json['notes'] as String?,
+      createdAt: DateTime.parse(json['createdAt'] as String),
+    );
 
-Map<String, dynamic> _$$DepositTransactionImplToJson(
-  _$DepositTransactionImpl instance,
+Map<String, dynamic> _$DepositTransactionToJson(
+  _DepositTransaction instance,
 ) => <String, dynamic>{
   'id': instance.id,
   'occupancyId': instance.occupancyId,

@@ -17,8 +17,8 @@ dependencies:
   google_fonts: ^8.1.0
 
   # State Management
-  flutter_riverpod: ^2.6.1
-  riverpod_annotation: ^2.6.1
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
 
   # Navigation
   go_router: ^14.8.1
@@ -30,8 +30,8 @@ dependencies:
   path: ^1.9.1
 
   # Data Serialization
-  freezed_annotation: ^2.4.4
-  json_annotation: ^4.9.0
+  freezed_annotation: ^3.1.0
+  json_annotation: ^4.12.0
 
   # Image handling
   image_picker: ^1.1.2
@@ -61,6 +61,7 @@ dependencies:
   open_file: ^4.0.0
   file_picker: ^12.0.0
   flutter_animate: ^4.5.2
+  reel_text: ^0.4.4
   package_info_plus: ^10.2.1
   firebase_core: ^4.11.0
   firebase_crashlytics: ^5.2.4
@@ -71,6 +72,8 @@ dependencies:
       ref: agp9-builtin-kotlin
       path: in_app_review
   confetti: ^0.8.0
+  phosphoricons_flutter: ^1.0.0
+  morphnext: ^0.6.0
 
 dev_dependencies:
   flutter_test:
@@ -78,9 +81,9 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 
   # Code Generation
-  build_runner: ^2.4.14
-  riverpod_generator: ^2.6.3
-  freezed: ^2.5.7
+  build_runner: ^2.17.1
+  riverpod_generator: ^4.0.10
+  freezed: ^4.0.3
   json_serializable: ^6.9.4
   drift_dev: ^2.23.1
   flutter_launcher_icons: ^0.14.4

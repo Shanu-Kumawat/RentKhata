@@ -2,7 +2,6 @@
 library;
 
 import 'package:rent_khata/l10n/app_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/landlord.dart';
 import 'repository_providers.dart';
@@ -200,15 +199,20 @@ enum RoomStatusType {
 
 class RoomStatusItem {
   final int roomId;
+  final int propertyId;
   final String roomNumber;
   final String tenantName;
   final String propertyName;
+  final double rentAmount;
   final RoomStatusType status;
+
   const RoomStatusItem({
     required this.roomId,
+    this.propertyId = 0,
     required this.roomNumber,
     required this.tenantName,
     required this.propertyName,
+    this.rentAmount = 0.0,
     required this.status,
   });
 
@@ -233,15 +237,13 @@ class RoomStatusItem {
 Future<List<RoomStatusItem>> roomStatusList(Ref ref) async {
   // Watch streams to auto-refresh
   ref.watch(propertiesStreamProvider());
-  // Watch unpaid bills to update status when bills change
-  // Note: unpaidBillsProvider is auto-refreshing periodically via its own implementation or when we invalidate it
   final unpaidBills = await ref.watch(unpaidBillsProvider.future);
   final rooms = await ref.watch(allRoomsStreamProvider().future);
 
   // Filter only occupied rooms for "Live Status"
   final activeRooms = rooms.where((r) => r.isOccupied).toList();
 
-  // Sort by room number alphanumerically roughly
+  // Sort by room number alphanumerically
   activeRooms.sort((a, b) => a.roomNumber.compareTo(b.roomNumber));
 
   return activeRooms.map((room) {
@@ -269,9 +271,11 @@ Future<List<RoomStatusItem>> roomStatusList(Ref ref) async {
 
     return RoomStatusItem(
       roomId: room.id,
+      propertyId: room.propertyId,
       roomNumber: room.roomNumber,
       tenantName: room.currentTenantName ?? 'Unknown',
       propertyName: room.propertyName ?? 'Unknown',
+      rentAmount: room.baseRent,
       status: status,
     );
   }).toList();

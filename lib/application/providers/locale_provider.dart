@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-class LocaleNotifier extends StateNotifier<Locale> {
+class LocaleNotifier extends Notifier<Locale> {
   static const _localeKey = 'app_locale';
 
-  LocaleNotifier() : super(const Locale('en')) {
+  @override
+  Locale build() {
     _loadLocale();
+    return const Locale('en');
   }
 
   Future<void> _loadLocale() async {
@@ -29,8 +31,6 @@ class LocaleNotifier extends StateNotifier<Locale> {
   }
 }
 
-final localeNotifierProvider = StateNotifierProvider<LocaleNotifier, Locale>((
-  ref,
-) {
-  return LocaleNotifier();
-});
+final localeNotifierProvider = NotifierProvider<LocaleNotifier, Locale>(
+  LocaleNotifier.new,
+);

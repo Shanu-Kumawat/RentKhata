@@ -10789,7 +10789,7 @@ class $DocumentsTable extends Documents
   @override
   Document map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Document.new(
+    return Document(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
@@ -12177,7 +12177,16 @@ class $$LandlordsTableTableManager
                 updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$LandlordsTable, LandlordEntity>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $LandlordsTable,
+                    LandlordEntity
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -12228,7 +12237,7 @@ final class $$PropertiesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.rooms,
-    aliasName: $_aliasNameGenerator(db.properties.id, db.rooms.propertyId),
+    aliasName: 'properties__id__rooms__property_id',
   );
 
   $$RoomsTableProcessedTableManager get roomsRefs {
@@ -12246,7 +12255,7 @@ final class $$PropertiesTableReferences
   static MultiTypedResultKey<$ExpensesTable, List<ExpenseEntity>>
   _expensesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.expenses,
-    aliasName: $_aliasNameGenerator(db.properties.id, db.expenses.propertyId),
+    aliasName: 'properties__id__expenses__property_id',
   );
 
   $$ExpensesTableProcessedTableManager get expensesRefs {
@@ -12533,7 +12542,7 @@ class $$PropertiesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$PropertiesTable, PropertyEntity>(table),
                   $$PropertiesTableReferences(db, table, e),
                 ),
               )
@@ -12549,25 +12558,27 @@ class $$PropertiesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (roomsRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       PropertyEntity,
                       $PropertiesTable,
-                      RoomEntity
+                      RoomEntity,
+                      $RoomsTable
                     >(
                       currentTable: table,
                       referencedTable: $$PropertiesTableReferences
                           ._roomsRefsTable(db),
                       managerFromTypedResult: (p0) =>
                           $$PropertiesTableReferences(db, table, p0).roomsRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.propertyId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'property_id',
                       typedResults: items,
                     ),
                   if (expensesRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       PropertyEntity,
                       $PropertiesTable,
-                      ExpenseEntity
+                      ExpenseEntity,
+                      $ExpensesTable
                     >(
                       currentTable: table,
                       referencedTable: $$PropertiesTableReferences
@@ -12578,8 +12589,8 @@ class $$PropertiesTableTableManager
                             table,
                             p0,
                           ).expensesRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where((e) => e.propertyId == item.id),
+                      currentColumn: 'id',
+                      referencedColumn: 'property_id',
                       typedResults: items,
                     ),
                 ];
@@ -12631,8 +12642,8 @@ final class $$RoomsTableReferences
     extends BaseReferences<_$AppDatabase, $RoomsTable, RoomEntity> {
   $$RoomsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $PropertiesTable _propertyIdTable(_$AppDatabase db) => db.properties
-      .createAlias($_aliasNameGenerator(db.rooms.propertyId, db.properties.id));
+  static $PropertiesTable _propertyIdTable(_$AppDatabase db) =>
+      db.properties.createAlias('rooms__property_id__properties__id');
 
   $$PropertiesTableProcessedTableManager get propertyId {
     final $_column = $_itemColumn<int>('property_id')!;
@@ -12651,7 +12662,7 @@ final class $$RoomsTableReferences
   static MultiTypedResultKey<$OccupanciesTable, List<OccupancyEntity>>
   _occupanciesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.occupancies,
-    aliasName: $_aliasNameGenerator(db.rooms.id, db.occupancies.roomId),
+    aliasName: 'rooms__id__occupancies__room_id',
   );
 
   $$OccupanciesTableProcessedTableManager get occupanciesRefs {
@@ -12672,7 +12683,7 @@ final class $$RoomsTableReferences
   >
   _autoBillSettingsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.autoBillSettings,
-    aliasName: $_aliasNameGenerator(db.rooms.id, db.autoBillSettings.roomId),
+    aliasName: 'rooms__id__auto_bill_settings__room_id',
   );
 
   $$AutoBillSettingsTableProcessedTableManager get autoBillSettingsRefs {
@@ -12692,7 +12703,7 @@ final class $$RoomsTableReferences
   static MultiTypedResultKey<$ExpensesTable, List<ExpenseEntity>>
   _expensesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.expenses,
-    aliasName: $_aliasNameGenerator(db.rooms.id, db.expenses.roomId),
+    aliasName: 'rooms__id__expenses__room_id',
   );
 
   $$ExpensesTableProcessedTableManager get expensesRefs {
@@ -13128,8 +13139,10 @@ class $$RoomsTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $$RoomsTableReferences(db, table, e)),
+                (e) => (
+                  e.readTable<$RoomsTable, RoomEntity>(table),
+                  $$RoomsTableReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback:
@@ -13181,10 +13194,11 @@ class $$RoomsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (occupanciesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           RoomEntity,
                           $RoomsTable,
-                          OccupancyEntity
+                          OccupancyEntity,
+                          $OccupanciesTable
                         >(
                           currentTable: table,
                           referencedTable: $$RoomsTableReferences
@@ -13195,17 +13209,16 @@ class $$RoomsTableTableManager
                                 table,
                                 p0,
                               ).occupanciesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.roomId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'room_id',
                           typedResults: items,
                         ),
                       if (autoBillSettingsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           RoomEntity,
                           $RoomsTable,
-                          AutoBillSettingEntity
+                          AutoBillSettingEntity,
+                          $AutoBillSettingsTable
                         >(
                           currentTable: table,
                           referencedTable: $$RoomsTableReferences
@@ -13216,17 +13229,16 @@ class $$RoomsTableTableManager
                                 table,
                                 p0,
                               ).autoBillSettingsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.roomId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'room_id',
                           typedResults: items,
                         ),
                       if (expensesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           RoomEntity,
                           $RoomsTable,
-                          ExpenseEntity
+                          ExpenseEntity,
+                          $ExpensesTable
                         >(
                           currentTable: table,
                           referencedTable: $$RoomsTableReferences
@@ -13237,10 +13249,8 @@ class $$RoomsTableTableManager
                                 table,
                                 p0,
                               ).expensesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.roomId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'room_id',
                           typedResults: items,
                         ),
                     ];
@@ -13332,7 +13342,7 @@ final class $$TenantsTableReferences
   static MultiTypedResultKey<$CustomFieldsTable, List<CustomFieldEntity>>
   _customFieldsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.customFields,
-    aliasName: $_aliasNameGenerator(db.tenants.id, db.customFields.tenantId),
+    aliasName: 'tenants__id__custom_fields__tenant_id',
   );
 
   $$CustomFieldsTableProcessedTableManager get customFieldsRefs {
@@ -13350,7 +13360,7 @@ final class $$TenantsTableReferences
   static MultiTypedResultKey<$OccupanciesTable, List<OccupancyEntity>>
   _occupanciesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.occupancies,
-    aliasName: $_aliasNameGenerator(db.tenants.id, db.occupancies.tenantId),
+    aliasName: 'tenants__id__occupancies__tenant_id',
   );
 
   $$OccupanciesTableProcessedTableManager get occupanciesRefs {
@@ -13368,7 +13378,7 @@ final class $$TenantsTableReferences
   static MultiTypedResultKey<$DocumentsTable, List<Document>>
   _documentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.documents,
-    aliasName: $_aliasNameGenerator(db.tenants.id, db.documents.tenantId),
+    aliasName: 'tenants__id__documents__tenant_id',
   );
 
   $$DocumentsTableProcessedTableManager get documentsRefs {
@@ -14047,7 +14057,7 @@ class $$TenantsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$TenantsTable, TenantEntity>(table),
                   $$TenantsTableReferences(db, table, e),
                 ),
               )
@@ -14069,10 +14079,11 @@ class $$TenantsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (customFieldsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           TenantEntity,
                           $TenantsTable,
-                          CustomFieldEntity
+                          CustomFieldEntity,
+                          $CustomFieldsTable
                         >(
                           currentTable: table,
                           referencedTable: $$TenantsTableReferences
@@ -14083,17 +14094,16 @@ class $$TenantsTableTableManager
                                 table,
                                 p0,
                               ).customFieldsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.tenantId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'tenant_id',
                           typedResults: items,
                         ),
                       if (occupanciesRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           TenantEntity,
                           $TenantsTable,
-                          OccupancyEntity
+                          OccupancyEntity,
+                          $OccupanciesTable
                         >(
                           currentTable: table,
                           referencedTable: $$TenantsTableReferences
@@ -14104,17 +14114,16 @@ class $$TenantsTableTableManager
                                 table,
                                 p0,
                               ).occupanciesRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.tenantId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'tenant_id',
                           typedResults: items,
                         ),
                       if (documentsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           TenantEntity,
                           $TenantsTable,
-                          Document
+                          Document,
+                          $DocumentsTable
                         >(
                           currentTable: table,
                           referencedTable: $$TenantsTableReferences
@@ -14125,10 +14134,8 @@ class $$TenantsTableTableManager
                                 table,
                                 p0,
                               ).documentsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.tenantId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'tenant_id',
                           typedResults: items,
                         ),
                     ];
@@ -14178,9 +14185,7 @@ final class $$CustomFieldsTableReferences
   $$CustomFieldsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $TenantsTable _tenantIdTable(_$AppDatabase db) =>
-      db.tenants.createAlias(
-        $_aliasNameGenerator(db.customFields.tenantId, db.tenants.id),
-      );
+      db.tenants.createAlias('custom_fields__tenant_id__tenants__id');
 
   $$TenantsTableProcessedTableManager get tenantId {
     final $_column = $_itemColumn<int>('tenant_id')!;
@@ -14390,7 +14395,7 @@ class $$CustomFieldsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$CustomFieldsTable, CustomFieldEntity>(table),
                   $$CustomFieldsTableReferences(db, table, e),
                 ),
               )
@@ -14501,9 +14506,8 @@ final class $$OccupanciesTableReferences
     extends BaseReferences<_$AppDatabase, $OccupanciesTable, OccupancyEntity> {
   $$OccupanciesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $RoomsTable _roomIdTable(_$AppDatabase db) => db.rooms.createAlias(
-    $_aliasNameGenerator(db.occupancies.roomId, db.rooms.id),
-  );
+  static $RoomsTable _roomIdTable(_$AppDatabase db) =>
+      db.rooms.createAlias('occupancies__room_id__rooms__id');
 
   $$RoomsTableProcessedTableManager get roomId {
     final $_column = $_itemColumn<int>('room_id')!;
@@ -14520,9 +14524,7 @@ final class $$OccupanciesTableReferences
   }
 
   static $TenantsTable _tenantIdTable(_$AppDatabase db) =>
-      db.tenants.createAlias(
-        $_aliasNameGenerator(db.occupancies.tenantId, db.tenants.id),
-      );
+      db.tenants.createAlias('occupancies__tenant_id__tenants__id');
 
   $$TenantsTableProcessedTableManager get tenantId {
     final $_column = $_itemColumn<int>('tenant_id')!;
@@ -14542,7 +14544,7 @@ final class $$OccupanciesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.bills,
-    aliasName: $_aliasNameGenerator(db.occupancies.id, db.bills.occupancyId),
+    aliasName: 'occupancies__id__bills__occupancy_id',
   );
 
   $$BillsTableProcessedTableManager get billsRefs {
@@ -14560,10 +14562,7 @@ final class $$OccupanciesTableReferences
   static MultiTypedResultKey<$FamilyMembersTable, List<FamilyMemberEntity>>
   _familyMembersRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.familyMembers,
-    aliasName: $_aliasNameGenerator(
-      db.occupancies.id,
-      db.familyMembers.occupancyId,
-    ),
+    aliasName: 'occupancies__id__family_members__occupancy_id',
   );
 
   $$FamilyMembersTableProcessedTableManager get familyMembersRefs {
@@ -14585,10 +14584,7 @@ final class $$OccupanciesTableReferences
   _depositTransactionsRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.depositTransactions,
-        aliasName: $_aliasNameGenerator(
-          db.occupancies.id,
-          db.depositTransactions.occupancyId,
-        ),
+        aliasName: 'occupancies__id__deposit_transactions__occupancy_id',
       );
 
   $$DepositTransactionsTableProcessedTableManager get depositTransactionsRefs {
@@ -15276,7 +15272,7 @@ class $$OccupanciesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$OccupanciesTable, OccupancyEntity>(table),
                   $$OccupanciesTableReferences(db, table, e),
                 ),
               )
@@ -15348,10 +15344,11 @@ class $$OccupanciesTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (billsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           OccupancyEntity,
                           $OccupanciesTable,
-                          BillEntity
+                          BillEntity,
+                          $BillsTable
                         >(
                           currentTable: table,
                           referencedTable: $$OccupanciesTableReferences
@@ -15362,17 +15359,16 @@ class $$OccupanciesTableTableManager
                                 table,
                                 p0,
                               ).billsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.occupancyId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'occupancy_id',
                           typedResults: items,
                         ),
                       if (familyMembersRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           OccupancyEntity,
                           $OccupanciesTable,
-                          FamilyMemberEntity
+                          FamilyMemberEntity,
+                          $FamilyMembersTable
                         >(
                           currentTable: table,
                           referencedTable: $$OccupanciesTableReferences
@@ -15383,17 +15379,16 @@ class $$OccupanciesTableTableManager
                                 table,
                                 p0,
                               ).familyMembersRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.occupancyId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'occupancy_id',
                           typedResults: items,
                         ),
                       if (depositTransactionsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           OccupancyEntity,
                           $OccupanciesTable,
-                          DepositTransactionEntity
+                          DepositTransactionEntity,
+                          $DepositTransactionsTable
                         >(
                           currentTable: table,
                           referencedTable: $$OccupanciesTableReferences
@@ -15404,10 +15399,8 @@ class $$OccupanciesTableTableManager
                                 table,
                                 p0,
                               ).depositTransactionsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.occupancyId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'occupancy_id',
                           typedResults: items,
                         ),
                     ];
@@ -15486,9 +15479,7 @@ final class $$BillsTableReferences
   $$BillsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $OccupanciesTable _occupancyIdTable(_$AppDatabase db) =>
-      db.occupancies.createAlias(
-        $_aliasNameGenerator(db.bills.occupancyId, db.occupancies.id),
-      );
+      db.occupancies.createAlias('bills__occupancy_id__occupancies__id');
 
   $$OccupanciesTableProcessedTableManager get occupancyId {
     final $_column = $_itemColumn<int>('occupancy_id')!;
@@ -15507,7 +15498,7 @@ final class $$BillsTableReferences
   static MultiTypedResultKey<$PaymentsTable, List<PaymentEntity>>
   _paymentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.payments,
-    aliasName: $_aliasNameGenerator(db.bills.id, db.payments.billId),
+    aliasName: 'bills__id__payments__bill_id',
   );
 
   $$PaymentsTableProcessedTableManager get paymentsRefs {
@@ -15525,7 +15516,7 @@ final class $$BillsTableReferences
   static MultiTypedResultKey<$MeterPhotosTable, List<MeterPhotoEntity>>
   _meterPhotosRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.meterPhotos,
-    aliasName: $_aliasNameGenerator(db.bills.id, db.meterPhotos.billId),
+    aliasName: 'bills__id__meter_photos__bill_id',
   );
 
   $$MeterPhotosTableProcessedTableManager get meterPhotosRefs {
@@ -16094,8 +16085,10 @@ class $$BillsTableTableManager
               ),
           withReferenceMapper: (p0) => p0
               .map(
-                (e) =>
-                    (e.readTable(table), $$BillsTableReferences(db, table, e)),
+                (e) => (
+                  e.readTable<$BillsTable, BillEntity>(table),
+                  $$BillsTableReferences(db, table, e),
+                ),
               )
               .toList(),
           prefetchHooksCallback:
@@ -16145,10 +16138,11 @@ class $$BillsTableTableManager
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (paymentsRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           BillEntity,
                           $BillsTable,
-                          PaymentEntity
+                          PaymentEntity,
+                          $PaymentsTable
                         >(
                           currentTable: table,
                           referencedTable: $$BillsTableReferences
@@ -16159,17 +16153,16 @@ class $$BillsTableTableManager
                                 table,
                                 p0,
                               ).paymentsRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.billId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'bill_id',
                           typedResults: items,
                         ),
                       if (meterPhotosRefs)
-                        await $_getPrefetchedData<
+                        await $_getPrefetchedDataByColumns<
                           BillEntity,
                           $BillsTable,
-                          MeterPhotoEntity
+                          MeterPhotoEntity,
+                          $MeterPhotosTable
                         >(
                           currentTable: table,
                           referencedTable: $$BillsTableReferences
@@ -16180,10 +16173,8 @@ class $$BillsTableTableManager
                                 table,
                                 p0,
                               ).meterPhotosRefs,
-                          referencedItemsForCurrentItem:
-                              (item, referencedItems) => referencedItems.where(
-                                (e) => e.billId == item.id,
-                              ),
+                          currentColumn: 'id',
+                          referencedColumn: 'bill_id',
                           typedResults: items,
                         ),
                     ];
@@ -16241,9 +16232,8 @@ final class $$PaymentsTableReferences
     extends BaseReferences<_$AppDatabase, $PaymentsTable, PaymentEntity> {
   $$PaymentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $BillsTable _billIdTable(_$AppDatabase db) => db.bills.createAlias(
-    $_aliasNameGenerator(db.payments.billId, db.bills.id),
-  );
+  static $BillsTable _billIdTable(_$AppDatabase db) =>
+      db.bills.createAlias('payments__bill_id__bills__id');
 
   $$BillsTableProcessedTableManager get billId {
     final $_column = $_itemColumn<int>('bill_id')!;
@@ -16544,7 +16534,7 @@ class $$PaymentsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$PaymentsTable, PaymentEntity>(table),
                   $$PaymentsTableReferences(db, table, e),
                 ),
               )
@@ -16750,7 +16740,18 @@ class $$ElectricityRatesTableTableManager
                 effectiveFrom: effectiveFrom,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$ElectricityRatesTable, ElectricityRateEntity>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $ElectricityRatesTable,
+                    ElectricityRateEntity
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -16812,10 +16813,8 @@ final class $$FamilyMembersTableReferences
     super.$_typedResult,
   );
 
-  static $OccupanciesTable _occupancyIdTable(_$AppDatabase db) =>
-      db.occupancies.createAlias(
-        $_aliasNameGenerator(db.familyMembers.occupancyId, db.occupancies.id),
-      );
+  static $OccupanciesTable _occupancyIdTable(_$AppDatabase db) => db.occupancies
+      .createAlias('family_members__occupancy_id__occupancies__id');
 
   $$OccupanciesTableProcessedTableManager get occupancyId {
     final $_column = $_itemColumn<int>('occupancy_id')!;
@@ -17114,7 +17113,7 @@ class $$FamilyMembersTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$FamilyMembersTable, FamilyMemberEntity>(table),
                   $$FamilyMembersTableReferences(db, table, e),
                 ),
               )
@@ -17212,13 +17211,8 @@ final class $$DepositTransactionsTableReferences
     super.$_typedResult,
   );
 
-  static $OccupanciesTable _occupancyIdTable(_$AppDatabase db) =>
-      db.occupancies.createAlias(
-        $_aliasNameGenerator(
-          db.depositTransactions.occupancyId,
-          db.occupancies.id,
-        ),
-      );
+  static $OccupanciesTable _occupancyIdTable(_$AppDatabase db) => db.occupancies
+      .createAlias('deposit_transactions__occupancy_id__occupancies__id');
 
   $$OccupanciesTableProcessedTableManager get occupancyId {
     final $_column = $_itemColumn<int>('occupancy_id')!;
@@ -17496,7 +17490,10 @@ class $$DepositTransactionsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $DepositTransactionsTable,
+                    DepositTransactionEntity
+                  >(table),
                   $$DepositTransactionsTableReferences(db, table, e),
                 ),
               )
@@ -17583,9 +17580,8 @@ final class $$MeterPhotosTableReferences
     extends BaseReferences<_$AppDatabase, $MeterPhotosTable, MeterPhotoEntity> {
   $$MeterPhotosTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $BillsTable _billIdTable(_$AppDatabase db) => db.bills.createAlias(
-    $_aliasNameGenerator(db.meterPhotos.billId, db.bills.id),
-  );
+  static $BillsTable _billIdTable(_$AppDatabase db) =>
+      db.bills.createAlias('meter_photos__bill_id__bills__id');
 
   $$BillsTableProcessedTableManager get billId {
     final $_column = $_itemColumn<int>('bill_id')!;
@@ -17812,7 +17808,7 @@ class $$MeterPhotosTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$MeterPhotosTable, MeterPhotoEntity>(table),
                   $$MeterPhotosTableReferences(db, table, e),
                 ),
               )
@@ -17912,9 +17908,8 @@ final class $$AutoBillSettingsTableReferences
     super.$_typedResult,
   );
 
-  static $RoomsTable _roomIdTable(_$AppDatabase db) => db.rooms.createAlias(
-    $_aliasNameGenerator(db.autoBillSettings.roomId, db.rooms.id),
-  );
+  static $RoomsTable _roomIdTable(_$AppDatabase db) =>
+      db.rooms.createAlias('auto_bill_settings__room_id__rooms__id');
 
   $$RoomsTableProcessedTableManager get roomId {
     final $_column = $_itemColumn<int>('room_id')!;
@@ -18202,7 +18197,9 @@ class $$AutoBillSettingsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$AutoBillSettingsTable, AutoBillSettingEntity>(
+                    table,
+                  ),
                   $$AutoBillSettingsTableReferences(db, table, e),
                 ),
               )
@@ -18500,7 +18497,19 @@ class $$NotificationSettingsTableTableManager
                 notificationHour: notificationHour,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<
+                    $NotificationSettingsTable,
+                    NotificationSettingEntity
+                  >(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $NotificationSettingsTable,
+                    NotificationSettingEntity
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -18779,7 +18788,16 @@ class $$AuditLogsTableTableManager
                 createdAt: createdAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$AuditLogsTable, AuditLogEntity>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AuditLogsTable,
+                    AuditLogEntity
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -19002,7 +19020,18 @@ class $$MessageTemplatesTableTableManager
                 createdAt: createdAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$MessageTemplatesTable, MessageTemplateEntity>(
+                    table,
+                  ),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $MessageTemplatesTable,
+                    MessageTemplateEntity
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -19336,7 +19365,16 @@ class $$BillSettingsTableTableManager
                 updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$BillSettingsTable, BillSettingsEntity>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BillSettingsTable,
+                    BillSettingsEntity
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -19383,8 +19421,8 @@ final class $$DocumentsTableReferences
     extends BaseReferences<_$AppDatabase, $DocumentsTable, Document> {
   $$DocumentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $TenantsTable _tenantIdTable(_$AppDatabase db) => db.tenants
-      .createAlias($_aliasNameGenerator(db.documents.tenantId, db.tenants.id));
+  static $TenantsTable _tenantIdTable(_$AppDatabase db) =>
+      db.tenants.createAlias('documents__tenant_id__tenants__id');
 
   $$TenantsTableProcessedTableManager get tenantId {
     final $_column = $_itemColumn<int>('tenant_id')!;
@@ -19626,7 +19664,7 @@ class $$DocumentsTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$DocumentsTable, Document>(table),
                   $$DocumentsTableReferences(db, table, e),
                 ),
               )
@@ -19892,7 +19930,16 @@ class $$BiometricSettingsTableTableManager
                 updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$BiometricSettingsTable, BiometricSetting>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $BiometricSettingsTable,
+                    BiometricSetting
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -19948,9 +19995,7 @@ final class $$ExpensesTableReferences
   $$ExpensesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $PropertiesTable _propertyIdTable(_$AppDatabase db) =>
-      db.properties.createAlias(
-        $_aliasNameGenerator(db.expenses.propertyId, db.properties.id),
-      );
+      db.properties.createAlias('expenses__property_id__properties__id');
 
   $$PropertiesTableProcessedTableManager? get propertyId {
     final $_column = $_itemColumn<int>('property_id');
@@ -19966,9 +20011,8 @@ final class $$ExpensesTableReferences
     );
   }
 
-  static $RoomsTable _roomIdTable(_$AppDatabase db) => db.rooms.createAlias(
-    $_aliasNameGenerator(db.expenses.roomId, db.rooms.id),
-  );
+  static $RoomsTable _roomIdTable(_$AppDatabase db) =>
+      db.rooms.createAlias('expenses__room_id__rooms__id');
 
   $$RoomsTableProcessedTableManager? get roomId {
     final $_column = $_itemColumn<int>('room_id');
@@ -20302,7 +20346,7 @@ class $$ExpensesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$ExpensesTable, ExpenseEntity>(table),
                   $$ExpensesTableReferences(db, table, e),
                 ),
               )

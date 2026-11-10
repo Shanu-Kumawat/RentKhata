@@ -8,7 +8,7 @@ part 'property.g.dart';
 
 /// Represents a rental property.
 @freezed
-class Property with _$Property {
+abstract class Property with _$Property {
   const factory Property({
     required int id,
     required String name,

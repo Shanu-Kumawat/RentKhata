@@ -6,1742 +6,1374 @@ part of 'billing_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$billSettingsHash() => r'c2ff8f7a30d84ea01f6cdb7b0ad059be75807446';
-
-/// Get bill settings from database.
-/// Returns cached settings, auto-refreshes from stream.
-///
-/// Copied from [billSettings].
-@ProviderFor(billSettings)
-final billSettingsProvider =
-    AutoDisposeFutureProvider<BillSettingsEntity>.internal(
-      billSettings,
-      name: r'billSettingsProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$billSettingsHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BillSettingsRef = AutoDisposeFutureProviderRef<BillSettingsEntity>;
-String _$billSettingsStreamHash() =>
-    r'1ac773edb02561a62b2fa6d7330b640b1ace84ae';
-
-/// Stream bill settings for auto-refresh.
-///
-/// Copied from [billSettingsStream].
-@ProviderFor(billSettingsStream)
-final billSettingsStreamProvider =
-    AutoDisposeStreamProvider<BillSettingsEntity?>.internal(
-      billSettingsStream,
-      name: r'billSettingsStreamProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$billSettingsStreamHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BillSettingsStreamRef =
-    AutoDisposeStreamProviderRef<BillSettingsEntity?>;
-String _$shouldUseDateToDateHash() =>
-    r'8424c3350c3591a723ee13417b272c50511d57d8';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// Check if a bill type should use date-to-date cycles.
-///
-/// Copied from [shouldUseDateToDate].
+
 @ProviderFor(shouldUseDateToDate)
-const shouldUseDateToDateProvider = ShouldUseDateToDateFamily();
+final shouldUseDateToDateProvider = ShouldUseDateToDateFamily._();
 
 /// Check if a bill type should use date-to-date cycles.
-///
-/// Copied from [shouldUseDateToDate].
-class ShouldUseDateToDateFamily extends Family<AsyncValue<bool>> {
-  /// Check if a bill type should use date-to-date cycles.
-  ///
-  /// Copied from [shouldUseDateToDate].
-  const ShouldUseDateToDateFamily();
 
+final class ShouldUseDateToDateProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
   /// Check if a bill type should use date-to-date cycles.
-  ///
-  /// Copied from [shouldUseDateToDate].
-  ShouldUseDateToDateProvider call(BillType billType) {
-    return ShouldUseDateToDateProvider(billType);
+  ShouldUseDateToDateProvider._({
+    required ShouldUseDateToDateFamily super.from,
+    required BillType super.argument,
+  }) : super(
+         retry: null,
+         name: r'shouldUseDateToDateProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$shouldUseDateToDateHash();
+
+  @override
+  String toString() {
+    return r'shouldUseDateToDateProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  ShouldUseDateToDateProvider getProviderOverride(
-    covariant ShouldUseDateToDateProvider provider,
-  ) {
-    return call(provider.billType);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'shouldUseDateToDateProvider';
-}
-
-/// Check if a bill type should use date-to-date cycles.
-///
-/// Copied from [shouldUseDateToDate].
-class ShouldUseDateToDateProvider extends AutoDisposeFutureProvider<bool> {
-  /// Check if a bill type should use date-to-date cycles.
-  ///
-  /// Copied from [shouldUseDateToDate].
-  ShouldUseDateToDateProvider(BillType billType)
-    : this._internal(
-        (ref) => shouldUseDateToDate(ref as ShouldUseDateToDateRef, billType),
-        from: shouldUseDateToDateProvider,
-        name: r'shouldUseDateToDateProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$shouldUseDateToDateHash,
-        dependencies: ShouldUseDateToDateFamily._dependencies,
-        allTransitiveDependencies:
-            ShouldUseDateToDateFamily._allTransitiveDependencies,
-        billType: billType,
-      );
-
-  ShouldUseDateToDateProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.billType,
-  }) : super.internal();
-
-  final BillType billType;
-
-  @override
-  Override overrideWith(
-    FutureOr<bool> Function(ShouldUseDateToDateRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: ShouldUseDateToDateProvider._internal(
-        (ref) => create(ref as ShouldUseDateToDateRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        billType: billType,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<bool> createElement() {
-    return _ShouldUseDateToDateProviderElement(this);
+  FutureOr<bool> create(Ref ref) {
+    final argument = this.argument as BillType;
+    return shouldUseDateToDate(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is ShouldUseDateToDateProvider && other.billType == billType;
+    return other is ShouldUseDateToDateProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, billType.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin ShouldUseDateToDateRef on AutoDisposeFutureProviderRef<bool> {
-  /// The parameter `billType` of this provider.
-  BillType get billType;
-}
+String _$shouldUseDateToDateHash() =>
+    r'8424c3350c3591a723ee13417b272c50511d57d8';
 
-class _ShouldUseDateToDateProviderElement
-    extends AutoDisposeFutureProviderElement<bool>
-    with ShouldUseDateToDateRef {
-  _ShouldUseDateToDateProviderElement(super.provider);
+/// Check if a bill type should use date-to-date cycles.
+
+final class ShouldUseDateToDateFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<bool>, BillType> {
+  ShouldUseDateToDateFamily._()
+    : super(
+        retry: null,
+        name: r'shouldUseDateToDateProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Check if a bill type should use date-to-date cycles.
+
+  ShouldUseDateToDateProvider call(BillType billType) =>
+      ShouldUseDateToDateProvider._(argument: billType, from: this);
 
   @override
-  BillType get billType => (origin as ShouldUseDateToDateProvider).billType;
+  String toString() => r'shouldUseDateToDateProvider';
+}
+
+@ProviderFor(billsStream)
+final billsStreamProvider = BillsStreamProvider._();
+
+final class BillsStreamProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Bill>>,
+          List<Bill>,
+          Stream<List<Bill>>
+        >
+    with $FutureModifier<List<Bill>>, $StreamProvider<List<Bill>> {
+  BillsStreamProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'billsStreamProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$billsStreamHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Bill>> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Bill>> create(Ref ref) {
+    return billsStream(ref);
+  }
 }
 
 String _$billsStreamHash() => r'f82256080fbcbfa67f306c94eb75318a60b3bb8a';
 
-/// See also [billsStream].
-@ProviderFor(billsStream)
-final billsStreamProvider = AutoDisposeStreamProvider<List<Bill>>.internal(
-  billsStream,
-  name: r'billsStreamProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$billsStreamHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+/// Get all bills.
+/// Auto-refreshes when the stream emits.
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BillsStreamRef = AutoDisposeStreamProviderRef<List<Bill>>;
-String _$billsHash() => r'b4a18ba14a83c89c3e0c26f7a2d86b0c9ce6aa7e';
+@ProviderFor(bills)
+final billsProvider = BillsProvider._();
 
 /// Get all bills.
 /// Auto-refreshes when the stream emits.
-///
-/// Copied from [bills].
-@ProviderFor(bills)
-final billsProvider = AutoDisposeFutureProvider<List<Bill>>.internal(
-  bills,
-  name: r'billsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$billsHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BillsRef = AutoDisposeFutureProviderRef<List<Bill>>;
-String _$billsForOccupancyHash() => r'bebfef601f937e7cb63a09d64ae58278b675f4cd';
-
-/// Get bills for an occupancy.
-/// Auto-refreshes by watching the stream.
-///
-/// Copied from [billsForOccupancy].
-@ProviderFor(billsForOccupancy)
-const billsForOccupancyProvider = BillsForOccupancyFamily();
-
-/// Get bills for an occupancy.
-/// Auto-refreshes by watching the stream.
-///
-/// Copied from [billsForOccupancy].
-class BillsForOccupancyFamily extends Family<AsyncValue<List<Bill>>> {
-  /// Get bills for an occupancy.
-  /// Auto-refreshes by watching the stream.
-  ///
-  /// Copied from [billsForOccupancy].
-  const BillsForOccupancyFamily();
-
-  /// Get bills for an occupancy.
-  /// Auto-refreshes by watching the stream.
-  ///
-  /// Copied from [billsForOccupancy].
-  BillsForOccupancyProvider call(int occupancyId) {
-    return BillsForOccupancyProvider(occupancyId);
-  }
-
-  @override
-  BillsForOccupancyProvider getProviderOverride(
-    covariant BillsForOccupancyProvider provider,
-  ) {
-    return call(provider.occupancyId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'billsForOccupancyProvider';
-}
-
-/// Get bills for an occupancy.
-/// Auto-refreshes by watching the stream.
-///
-/// Copied from [billsForOccupancy].
-class BillsForOccupancyProvider extends AutoDisposeFutureProvider<List<Bill>> {
-  /// Get bills for an occupancy.
-  /// Auto-refreshes by watching the stream.
-  ///
-  /// Copied from [billsForOccupancy].
-  BillsForOccupancyProvider(int occupancyId)
-    : this._internal(
-        (ref) => billsForOccupancy(ref as BillsForOccupancyRef, occupancyId),
-        from: billsForOccupancyProvider,
-        name: r'billsForOccupancyProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$billsForOccupancyHash,
-        dependencies: BillsForOccupancyFamily._dependencies,
-        allTransitiveDependencies:
-            BillsForOccupancyFamily._allTransitiveDependencies,
-        occupancyId: occupancyId,
+final class BillsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Bill>>,
+          List<Bill>,
+          FutureOr<List<Bill>>
+        >
+    with $FutureModifier<List<Bill>>, $FutureProvider<List<Bill>> {
+  /// Get all bills.
+  /// Auto-refreshes when the stream emits.
+  BillsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'billsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
       );
 
-  BillsForOccupancyProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.occupancyId,
-  }) : super.internal();
+  @override
+  String debugGetCreateSourceHash() => _$billsHash();
 
-  final int occupancyId;
+  @$internal
+  @override
+  $FutureProviderElement<List<Bill>> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
-  Override overrideWith(
-    FutureOr<List<Bill>> Function(BillsForOccupancyRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: BillsForOccupancyProvider._internal(
-        (ref) => create(ref as BillsForOccupancyRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        occupancyId: occupancyId,
-      ),
-    );
+  FutureOr<List<Bill>> create(Ref ref) {
+    return bills(ref);
+  }
+}
+
+String _$billsHash() => r'b4a18ba14a83c89c3e0c26f7a2d86b0c9ce6aa7e';
+
+/// Get bills for an occupancy.
+/// Auto-refreshes by watching the stream.
+
+@ProviderFor(billsForOccupancy)
+final billsForOccupancyProvider = BillsForOccupancyFamily._();
+
+/// Get bills for an occupancy.
+/// Auto-refreshes by watching the stream.
+
+final class BillsForOccupancyProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Bill>>,
+          List<Bill>,
+          FutureOr<List<Bill>>
+        >
+    with $FutureModifier<List<Bill>>, $FutureProvider<List<Bill>> {
+  /// Get bills for an occupancy.
+  /// Auto-refreshes by watching the stream.
+  BillsForOccupancyProvider._({
+    required BillsForOccupancyFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'billsForOccupancyProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$billsForOccupancyHash();
+
+  @override
+  String toString() {
+    return r'billsForOccupancyProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<List<Bill>> createElement() {
-    return _BillsForOccupancyProviderElement(this);
+  $FutureProviderElement<List<Bill>> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Bill>> create(Ref ref) {
+    final argument = this.argument as int;
+    return billsForOccupancy(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is BillsForOccupancyProvider &&
-        other.occupancyId == occupancyId;
+    return other is BillsForOccupancyProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, occupancyId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin BillsForOccupancyRef on AutoDisposeFutureProviderRef<List<Bill>> {
-  /// The parameter `occupancyId` of this provider.
-  int get occupancyId;
-}
+String _$billsForOccupancyHash() => r'bebfef601f937e7cb63a09d64ae58278b675f4cd';
 
-class _BillsForOccupancyProviderElement
-    extends AutoDisposeFutureProviderElement<List<Bill>>
-    with BillsForOccupancyRef {
-  _BillsForOccupancyProviderElement(super.provider);
+/// Get bills for an occupancy.
+/// Auto-refreshes by watching the stream.
+
+final class BillsForOccupancyFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<Bill>>, int> {
+  BillsForOccupancyFamily._()
+    : super(
+        retry: null,
+        name: r'billsForOccupancyProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Get bills for an occupancy.
+  /// Auto-refreshes by watching the stream.
+
+  BillsForOccupancyProvider call(int occupancyId) =>
+      BillsForOccupancyProvider._(argument: occupancyId, from: this);
 
   @override
-  int get occupancyId => (origin as BillsForOccupancyProvider).occupancyId;
+  String toString() => r'billsForOccupancyProvider';
+}
+
+/// Watch bills for an occupancy (auto-updates).
+
+@ProviderFor(billsForOccupancyStream)
+final billsForOccupancyStreamProvider = BillsForOccupancyStreamFamily._();
+
+/// Watch bills for an occupancy (auto-updates).
+
+final class BillsForOccupancyStreamProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Bill>>,
+          List<Bill>,
+          Stream<List<Bill>>
+        >
+    with $FutureModifier<List<Bill>>, $StreamProvider<List<Bill>> {
+  /// Watch bills for an occupancy (auto-updates).
+  BillsForOccupancyStreamProvider._({
+    required BillsForOccupancyStreamFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'billsForOccupancyStreamProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$billsForOccupancyStreamHash();
+
+  @override
+  String toString() {
+    return r'billsForOccupancyStreamProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Bill>> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Bill>> create(Ref ref) {
+    final argument = this.argument as int;
+    return billsForOccupancyStream(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is BillsForOccupancyStreamProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$billsForOccupancyStreamHash() =>
     r'0a332992635714e05b5ab38ac93159786d97e979';
 
 /// Watch bills for an occupancy (auto-updates).
-///
-/// Copied from [billsForOccupancyStream].
-@ProviderFor(billsForOccupancyStream)
-const billsForOccupancyStreamProvider = BillsForOccupancyStreamFamily();
 
-/// Watch bills for an occupancy (auto-updates).
-///
-/// Copied from [billsForOccupancyStream].
-class BillsForOccupancyStreamFamily extends Family<AsyncValue<List<Bill>>> {
-  /// Watch bills for an occupancy (auto-updates).
-  ///
-  /// Copied from [billsForOccupancyStream].
-  const BillsForOccupancyStreamFamily();
-
-  /// Watch bills for an occupancy (auto-updates).
-  ///
-  /// Copied from [billsForOccupancyStream].
-  BillsForOccupancyStreamProvider call(int occupancyId) {
-    return BillsForOccupancyStreamProvider(occupancyId);
-  }
-
-  @override
-  BillsForOccupancyStreamProvider getProviderOverride(
-    covariant BillsForOccupancyStreamProvider provider,
-  ) {
-    return call(provider.occupancyId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'billsForOccupancyStreamProvider';
-}
-
-/// Watch bills for an occupancy (auto-updates).
-///
-/// Copied from [billsForOccupancyStream].
-class BillsForOccupancyStreamProvider
-    extends AutoDisposeStreamProvider<List<Bill>> {
-  /// Watch bills for an occupancy (auto-updates).
-  ///
-  /// Copied from [billsForOccupancyStream].
-  BillsForOccupancyStreamProvider(int occupancyId)
-    : this._internal(
-        (ref) => billsForOccupancyStream(
-          ref as BillsForOccupancyStreamRef,
-          occupancyId,
-        ),
-        from: billsForOccupancyStreamProvider,
+final class BillsForOccupancyStreamFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<Bill>>, int> {
+  BillsForOccupancyStreamFamily._()
+    : super(
+        retry: null,
         name: r'billsForOccupancyStreamProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$billsForOccupancyStreamHash,
-        dependencies: BillsForOccupancyStreamFamily._dependencies,
-        allTransitiveDependencies:
-            BillsForOccupancyStreamFamily._allTransitiveDependencies,
-        occupancyId: occupancyId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  BillsForOccupancyStreamProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.occupancyId,
-  }) : super.internal();
+  /// Watch bills for an occupancy (auto-updates).
 
-  final int occupancyId;
+  BillsForOccupancyStreamProvider call(int occupancyId) =>
+      BillsForOccupancyStreamProvider._(argument: occupancyId, from: this);
 
   @override
-  Override overrideWith(
-    Stream<List<Bill>> Function(BillsForOccupancyStreamRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: BillsForOccupancyStreamProvider._internal(
-        (ref) => create(ref as BillsForOccupancyStreamRef),
-        from: from,
-        name: null,
+  String toString() => r'billsForOccupancyStreamProvider';
+}
+
+/// Get a single bill by ID.
+
+@ProviderFor(bill)
+final billProvider = BillFamily._();
+
+/// Get a single bill by ID.
+
+final class BillProvider
+    extends $FunctionalProvider<AsyncValue<Bill?>, Bill?, FutureOr<Bill?>>
+    with $FutureModifier<Bill?>, $FutureProvider<Bill?> {
+  /// Get a single bill by ID.
+  BillProvider._({required BillFamily super.from, required int super.argument})
+    : super(
+        retry: null,
+        name: r'billProvider',
+        isAutoDispose: true,
         dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        occupancyId: occupancyId,
-      ),
-    );
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$billHash();
+
+  @override
+  String toString() {
+    return r'billProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeStreamProviderElement<List<Bill>> createElement() {
-    return _BillsForOccupancyStreamProviderElement(this);
+  $FutureProviderElement<Bill?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Bill?> create(Ref ref) {
+    final argument = this.argument as int;
+    return bill(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is BillsForOccupancyStreamProvider &&
-        other.occupancyId == occupancyId;
+    return other is BillProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, occupancyId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin BillsForOccupancyStreamRef on AutoDisposeStreamProviderRef<List<Bill>> {
-  /// The parameter `occupancyId` of this provider.
-  int get occupancyId;
-}
-
-class _BillsForOccupancyStreamProviderElement
-    extends AutoDisposeStreamProviderElement<List<Bill>>
-    with BillsForOccupancyStreamRef {
-  _BillsForOccupancyStreamProviderElement(super.provider);
-
-  @override
-  int get occupancyId =>
-      (origin as BillsForOccupancyStreamProvider).occupancyId;
 }
 
 String _$billHash() => r'caf09a637268c302013bff4644d257bef3900532';
 
 /// Get a single bill by ID.
-///
-/// Copied from [bill].
-@ProviderFor(bill)
-const billProvider = BillFamily();
 
-/// Get a single bill by ID.
-///
-/// Copied from [bill].
-class BillFamily extends Family<AsyncValue<Bill?>> {
-  /// Get a single bill by ID.
-  ///
-  /// Copied from [bill].
-  const BillFamily();
-
-  /// Get a single bill by ID.
-  ///
-  /// Copied from [bill].
-  BillProvider call(int id) {
-    return BillProvider(id);
-  }
-
-  @override
-  BillProvider getProviderOverride(covariant BillProvider provider) {
-    return call(provider.id);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'billProvider';
-}
-
-/// Get a single bill by ID.
-///
-/// Copied from [bill].
-class BillProvider extends AutoDisposeFutureProvider<Bill?> {
-  /// Get a single bill by ID.
-  ///
-  /// Copied from [bill].
-  BillProvider(int id)
-    : this._internal(
-        (ref) => bill(ref as BillRef, id),
-        from: billProvider,
+final class BillFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Bill?>, int> {
+  BillFamily._()
+    : super(
+        retry: null,
         name: r'billProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$billHash,
-        dependencies: BillFamily._dependencies,
-        allTransitiveDependencies: BillFamily._allTransitiveDependencies,
-        id: id,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  BillProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.id,
-  }) : super.internal();
+  /// Get a single bill by ID.
 
-  final int id;
+  BillProvider call(int id) => BillProvider._(argument: id, from: this);
 
   @override
-  Override overrideWith(FutureOr<Bill?> Function(BillRef provider) create) {
-    return ProviderOverride(
-      origin: this,
-      override: BillProvider._internal(
-        (ref) => create(ref as BillRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        id: id,
-      ),
-    );
+  String toString() => r'billProvider';
+}
+
+/// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
+
+@ProviderFor(billById)
+final billByIdProvider = BillByIdFamily._();
+
+/// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
+
+final class BillByIdProvider
+    extends $FunctionalProvider<AsyncValue<Bill?>, Bill?, FutureOr<Bill?>>
+    with $FutureModifier<Bill?>, $FutureProvider<Bill?> {
+  /// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
+  BillByIdProvider._({
+    required BillByIdFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'billByIdProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$billByIdHash();
+
+  @override
+  String toString() {
+    return r'billByIdProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<Bill?> createElement() {
-    return _BillProviderElement(this);
+  $FutureProviderElement<Bill?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Bill?> create(Ref ref) {
+    final argument = this.argument as int;
+    return billById(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is BillProvider && other.id == id;
+    return other is BillByIdProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, id.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin BillRef on AutoDisposeFutureProviderRef<Bill?> {
-  /// The parameter `id` of this provider.
-  int get id;
-}
-
-class _BillProviderElement extends AutoDisposeFutureProviderElement<Bill?>
-    with BillRef {
-  _BillProviderElement(super.provider);
-
-  @override
-  int get id => (origin as BillProvider).id;
 }
 
 String _$billByIdHash() => r'392b977a5e140293f25c95ef55c11706f160d7ba';
 
 /// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
-///
-/// Copied from [billById].
-@ProviderFor(billById)
-const billByIdProvider = BillByIdFamily();
 
-/// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
-///
-/// Copied from [billById].
-class BillByIdFamily extends Family<AsyncValue<Bill?>> {
-  /// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
-  ///
-  /// Copied from [billById].
-  const BillByIdFamily();
-
-  /// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
-  ///
-  /// Copied from [billById].
-  BillByIdProvider call(int id) {
-    return BillByIdProvider(id);
-  }
-
-  @override
-  BillByIdProvider getProviderOverride(covariant BillByIdProvider provider) {
-    return call(provider.id);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'billByIdProvider';
-}
-
-/// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
-///
-/// Copied from [billById].
-class BillByIdProvider extends AutoDisposeFutureProvider<Bill?> {
-  /// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
-  ///
-  /// Copied from [billById].
-  BillByIdProvider(int id)
-    : this._internal(
-        (ref) => billById(ref as BillByIdRef, id),
-        from: billByIdProvider,
+final class BillByIdFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Bill?>, int> {
+  BillByIdFamily._()
+    : super(
+        retry: null,
         name: r'billByIdProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$billByIdHash,
-        dependencies: BillByIdFamily._dependencies,
-        allTransitiveDependencies: BillByIdFamily._allTransitiveDependencies,
-        id: id,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  BillByIdProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.id,
-  }) : super.internal();
+  /// Get a bill by ID with auto-refresh (watches occupancy stream for updates).
 
-  final int id;
+  BillByIdProvider call(int id) => BillByIdProvider._(argument: id, from: this);
 
   @override
-  Override overrideWith(FutureOr<Bill?> Function(BillByIdRef provider) create) {
-    return ProviderOverride(
-      origin: this,
-      override: BillByIdProvider._internal(
-        (ref) => create(ref as BillByIdRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        id: id,
-      ),
-    );
+  String toString() => r'billByIdProvider';
+}
+
+/// Get last electricity bill for auto-fill.
+
+@ProviderFor(lastElectricityBill)
+final lastElectricityBillProvider = LastElectricityBillFamily._();
+
+/// Get last electricity bill for auto-fill.
+
+final class LastElectricityBillProvider
+    extends $FunctionalProvider<AsyncValue<Bill?>, Bill?, FutureOr<Bill?>>
+    with $FutureModifier<Bill?>, $FutureProvider<Bill?> {
+  /// Get last electricity bill for auto-fill.
+  LastElectricityBillProvider._({
+    required LastElectricityBillFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'lastElectricityBillProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$lastElectricityBillHash();
+
+  @override
+  String toString() {
+    return r'lastElectricityBillProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<Bill?> createElement() {
-    return _BillByIdProviderElement(this);
+  $FutureProviderElement<Bill?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Bill?> create(Ref ref) {
+    final argument = this.argument as int;
+    return lastElectricityBill(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is BillByIdProvider && other.id == id;
+    return other is LastElectricityBillProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, id.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin BillByIdRef on AutoDisposeFutureProviderRef<Bill?> {
-  /// The parameter `id` of this provider.
-  int get id;
-}
-
-class _BillByIdProviderElement extends AutoDisposeFutureProviderElement<Bill?>
-    with BillByIdRef {
-  _BillByIdProviderElement(super.provider);
-
-  @override
-  int get id => (origin as BillByIdProvider).id;
 }
 
 String _$lastElectricityBillHash() =>
-    r'81a83d5b42a33e02548d0ba95f9a8fc38fb5a574';
+    r'd0dfae5f92c78e5c210dc79452cbc91939e060c2';
 
 /// Get last electricity bill for auto-fill.
-///
-/// Copied from [lastElectricityBill].
-@ProviderFor(lastElectricityBill)
-const lastElectricityBillProvider = LastElectricityBillFamily();
 
-/// Get last electricity bill for auto-fill.
-///
-/// Copied from [lastElectricityBill].
-class LastElectricityBillFamily extends Family<AsyncValue<Bill?>> {
-  /// Get last electricity bill for auto-fill.
-  ///
-  /// Copied from [lastElectricityBill].
-  const LastElectricityBillFamily();
-
-  /// Get last electricity bill for auto-fill.
-  ///
-  /// Copied from [lastElectricityBill].
-  LastElectricityBillProvider call(int occupancyId) {
-    return LastElectricityBillProvider(occupancyId);
-  }
-
-  @override
-  LastElectricityBillProvider getProviderOverride(
-    covariant LastElectricityBillProvider provider,
-  ) {
-    return call(provider.occupancyId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'lastElectricityBillProvider';
-}
-
-/// Get last electricity bill for auto-fill.
-///
-/// Copied from [lastElectricityBill].
-class LastElectricityBillProvider extends AutoDisposeFutureProvider<Bill?> {
-  /// Get last electricity bill for auto-fill.
-  ///
-  /// Copied from [lastElectricityBill].
-  LastElectricityBillProvider(int occupancyId)
-    : this._internal(
-        (ref) =>
-            lastElectricityBill(ref as LastElectricityBillRef, occupancyId),
-        from: lastElectricityBillProvider,
+final class LastElectricityBillFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Bill?>, int> {
+  LastElectricityBillFamily._()
+    : super(
+        retry: null,
         name: r'lastElectricityBillProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$lastElectricityBillHash,
-        dependencies: LastElectricityBillFamily._dependencies,
-        allTransitiveDependencies:
-            LastElectricityBillFamily._allTransitiveDependencies,
-        occupancyId: occupancyId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  LastElectricityBillProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.occupancyId,
-  }) : super.internal();
+  /// Get last electricity bill for auto-fill.
 
-  final int occupancyId;
+  LastElectricityBillProvider call(int occupancyId) =>
+      LastElectricityBillProvider._(argument: occupancyId, from: this);
 
   @override
-  Override overrideWith(
-    FutureOr<Bill?> Function(LastElectricityBillRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: LastElectricityBillProvider._internal(
-        (ref) => create(ref as LastElectricityBillRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        occupancyId: occupancyId,
-      ),
-    );
+  String toString() => r'lastElectricityBillProvider';
+}
+
+/// Get payments for a bill.
+/// Auto-refreshes by watching the stream.
+
+@ProviderFor(paymentsForBill)
+final paymentsForBillProvider = PaymentsForBillFamily._();
+
+/// Get payments for a bill.
+/// Auto-refreshes by watching the stream.
+
+final class PaymentsForBillProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Payment>>,
+          List<Payment>,
+          FutureOr<List<Payment>>
+        >
+    with $FutureModifier<List<Payment>>, $FutureProvider<List<Payment>> {
+  /// Get payments for a bill.
+  /// Auto-refreshes by watching the stream.
+  PaymentsForBillProvider._({
+    required PaymentsForBillFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'paymentsForBillProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$paymentsForBillHash();
+
+  @override
+  String toString() {
+    return r'paymentsForBillProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<Bill?> createElement() {
-    return _LastElectricityBillProviderElement(this);
+  $FutureProviderElement<List<Payment>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Payment>> create(Ref ref) {
+    final argument = this.argument as int;
+    return paymentsForBill(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is LastElectricityBillProvider &&
-        other.occupancyId == occupancyId;
+    return other is PaymentsForBillProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, occupancyId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin LastElectricityBillRef on AutoDisposeFutureProviderRef<Bill?> {
-  /// The parameter `occupancyId` of this provider.
-  int get occupancyId;
-}
-
-class _LastElectricityBillProviderElement
-    extends AutoDisposeFutureProviderElement<Bill?>
-    with LastElectricityBillRef {
-  _LastElectricityBillProviderElement(super.provider);
-
-  @override
-  int get occupancyId => (origin as LastElectricityBillProvider).occupancyId;
 }
 
 String _$paymentsForBillHash() => r'3dcbfa79842c9146e70de3c02acd05b753bfd716';
 
 /// Get payments for a bill.
 /// Auto-refreshes by watching the stream.
-///
-/// Copied from [paymentsForBill].
-@ProviderFor(paymentsForBill)
-const paymentsForBillProvider = PaymentsForBillFamily();
 
-/// Get payments for a bill.
-/// Auto-refreshes by watching the stream.
-///
-/// Copied from [paymentsForBill].
-class PaymentsForBillFamily extends Family<AsyncValue<List<Payment>>> {
-  /// Get payments for a bill.
-  /// Auto-refreshes by watching the stream.
-  ///
-  /// Copied from [paymentsForBill].
-  const PaymentsForBillFamily();
-
-  /// Get payments for a bill.
-  /// Auto-refreshes by watching the stream.
-  ///
-  /// Copied from [paymentsForBill].
-  PaymentsForBillProvider call(int billId) {
-    return PaymentsForBillProvider(billId);
-  }
-
-  @override
-  PaymentsForBillProvider getProviderOverride(
-    covariant PaymentsForBillProvider provider,
-  ) {
-    return call(provider.billId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'paymentsForBillProvider';
-}
-
-/// Get payments for a bill.
-/// Auto-refreshes by watching the stream.
-///
-/// Copied from [paymentsForBill].
-class PaymentsForBillProvider extends AutoDisposeFutureProvider<List<Payment>> {
-  /// Get payments for a bill.
-  /// Auto-refreshes by watching the stream.
-  ///
-  /// Copied from [paymentsForBill].
-  PaymentsForBillProvider(int billId)
-    : this._internal(
-        (ref) => paymentsForBill(ref as PaymentsForBillRef, billId),
-        from: paymentsForBillProvider,
+final class PaymentsForBillFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<Payment>>, int> {
+  PaymentsForBillFamily._()
+    : super(
+        retry: null,
         name: r'paymentsForBillProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$paymentsForBillHash,
-        dependencies: PaymentsForBillFamily._dependencies,
-        allTransitiveDependencies:
-            PaymentsForBillFamily._allTransitiveDependencies,
-        billId: billId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  PaymentsForBillProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.billId,
-  }) : super.internal();
+  /// Get payments for a bill.
+  /// Auto-refreshes by watching the stream.
 
-  final int billId;
+  PaymentsForBillProvider call(int billId) =>
+      PaymentsForBillProvider._(argument: billId, from: this);
 
   @override
-  Override overrideWith(
-    FutureOr<List<Payment>> Function(PaymentsForBillRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: PaymentsForBillProvider._internal(
-        (ref) => create(ref as PaymentsForBillRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        billId: billId,
-      ),
-    );
+  String toString() => r'paymentsForBillProvider';
+}
+
+/// Watch payments for a bill (auto-updates).
+
+@ProviderFor(paymentsForBillStream)
+final paymentsForBillStreamProvider = PaymentsForBillStreamFamily._();
+
+/// Watch payments for a bill (auto-updates).
+
+final class PaymentsForBillStreamProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Payment>>,
+          List<Payment>,
+          Stream<List<Payment>>
+        >
+    with $FutureModifier<List<Payment>>, $StreamProvider<List<Payment>> {
+  /// Watch payments for a bill (auto-updates).
+  PaymentsForBillStreamProvider._({
+    required PaymentsForBillStreamFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'paymentsForBillStreamProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$paymentsForBillStreamHash();
+
+  @override
+  String toString() {
+    return r'paymentsForBillStreamProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<List<Payment>> createElement() {
-    return _PaymentsForBillProviderElement(this);
+  $StreamProviderElement<List<Payment>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Payment>> create(Ref ref) {
+    final argument = this.argument as int;
+    return paymentsForBillStream(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is PaymentsForBillProvider && other.billId == billId;
+    return other is PaymentsForBillStreamProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, billId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin PaymentsForBillRef on AutoDisposeFutureProviderRef<List<Payment>> {
-  /// The parameter `billId` of this provider.
-  int get billId;
-}
-
-class _PaymentsForBillProviderElement
-    extends AutoDisposeFutureProviderElement<List<Payment>>
-    with PaymentsForBillRef {
-  _PaymentsForBillProviderElement(super.provider);
-
-  @override
-  int get billId => (origin as PaymentsForBillProvider).billId;
 }
 
 String _$paymentsForBillStreamHash() =>
     r'3ff0d790f488571eafff1f5b3d6527197220445a';
 
 /// Watch payments for a bill (auto-updates).
-///
-/// Copied from [paymentsForBillStream].
-@ProviderFor(paymentsForBillStream)
-const paymentsForBillStreamProvider = PaymentsForBillStreamFamily();
 
-/// Watch payments for a bill (auto-updates).
-///
-/// Copied from [paymentsForBillStream].
-class PaymentsForBillStreamFamily extends Family<AsyncValue<List<Payment>>> {
-  /// Watch payments for a bill (auto-updates).
-  ///
-  /// Copied from [paymentsForBillStream].
-  const PaymentsForBillStreamFamily();
-
-  /// Watch payments for a bill (auto-updates).
-  ///
-  /// Copied from [paymentsForBillStream].
-  PaymentsForBillStreamProvider call(int billId) {
-    return PaymentsForBillStreamProvider(billId);
-  }
-
-  @override
-  PaymentsForBillStreamProvider getProviderOverride(
-    covariant PaymentsForBillStreamProvider provider,
-  ) {
-    return call(provider.billId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'paymentsForBillStreamProvider';
-}
-
-/// Watch payments for a bill (auto-updates).
-///
-/// Copied from [paymentsForBillStream].
-class PaymentsForBillStreamProvider
-    extends AutoDisposeStreamProvider<List<Payment>> {
-  /// Watch payments for a bill (auto-updates).
-  ///
-  /// Copied from [paymentsForBillStream].
-  PaymentsForBillStreamProvider(int billId)
-    : this._internal(
-        (ref) => paymentsForBillStream(ref as PaymentsForBillStreamRef, billId),
-        from: paymentsForBillStreamProvider,
+final class PaymentsForBillStreamFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<Payment>>, int> {
+  PaymentsForBillStreamFamily._()
+    : super(
+        retry: null,
         name: r'paymentsForBillStreamProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$paymentsForBillStreamHash,
-        dependencies: PaymentsForBillStreamFamily._dependencies,
-        allTransitiveDependencies:
-            PaymentsForBillStreamFamily._allTransitiveDependencies,
-        billId: billId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  PaymentsForBillStreamProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.billId,
-  }) : super.internal();
+  /// Watch payments for a bill (auto-updates).
 
-  final int billId;
+  PaymentsForBillStreamProvider call(int billId) =>
+      PaymentsForBillStreamProvider._(argument: billId, from: this);
 
   @override
-  Override overrideWith(
-    Stream<List<Payment>> Function(PaymentsForBillStreamRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: PaymentsForBillStreamProvider._internal(
-        (ref) => create(ref as PaymentsForBillStreamRef),
-        from: from,
-        name: null,
+  String toString() => r'paymentsForBillStreamProvider';
+}
+
+/// Get unpaid bills.
+/// Auto-refreshes via periodic check.
+
+@ProviderFor(unpaidBills)
+final unpaidBillsProvider = UnpaidBillsProvider._();
+
+/// Get unpaid bills.
+/// Auto-refreshes via periodic check.
+
+final class UnpaidBillsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Bill>>,
+          List<Bill>,
+          FutureOr<List<Bill>>
+        >
+    with $FutureModifier<List<Bill>>, $FutureProvider<List<Bill>> {
+  /// Get unpaid bills.
+  /// Auto-refreshes via periodic check.
+  UnpaidBillsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'unpaidBillsProvider',
+        isAutoDispose: true,
         dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        billId: billId,
-      ),
-    );
-  }
+        $allTransitiveDependencies: null,
+      );
 
   @override
-  AutoDisposeStreamProviderElement<List<Payment>> createElement() {
-    return _PaymentsForBillStreamProviderElement(this);
-  }
+  String debugGetCreateSourceHash() => _$unpaidBillsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Bill>> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
-  bool operator ==(Object other) {
-    return other is PaymentsForBillStreamProvider && other.billId == billId;
+  FutureOr<List<Bill>> create(Ref ref) {
+    return unpaidBills(ref);
   }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, billId.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin PaymentsForBillStreamRef on AutoDisposeStreamProviderRef<List<Payment>> {
-  /// The parameter `billId` of this provider.
-  int get billId;
-}
-
-class _PaymentsForBillStreamProviderElement
-    extends AutoDisposeStreamProviderElement<List<Payment>>
-    with PaymentsForBillStreamRef {
-  _PaymentsForBillStreamProviderElement(super.provider);
-
-  @override
-  int get billId => (origin as PaymentsForBillStreamProvider).billId;
 }
 
 String _$unpaidBillsHash() => r'7cd4cac99cb33fa924a9f6df50593bcb3f3514ad';
 
-/// Get unpaid bills.
-/// Auto-refreshes via periodic check.
-///
-/// Copied from [unpaidBills].
-@ProviderFor(unpaidBills)
-final unpaidBillsProvider = AutoDisposeFutureProvider<List<Bill>>.internal(
-  unpaidBills,
-  name: r'unpaidBillsProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$unpaidBillsHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+/// Get current electricity rate.
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef UnpaidBillsRef = AutoDisposeFutureProviderRef<List<Bill>>;
+@ProviderFor(currentElectricityRate)
+final currentElectricityRateProvider = CurrentElectricityRateProvider._();
+
+/// Get current electricity rate.
+
+final class CurrentElectricityRateProvider
+    extends $FunctionalProvider<AsyncValue<double>, double, FutureOr<double>>
+    with $FutureModifier<double>, $FutureProvider<double> {
+  /// Get current electricity rate.
+  CurrentElectricityRateProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'currentElectricityRateProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$currentElectricityRateHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<double> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<double> create(Ref ref) {
+    return currentElectricityRate(ref);
+  }
+}
+
 String _$currentElectricityRateHash() =>
     r'bcd8591826e7088a003ccda1e9b36a0819ca6b05';
 
-/// Get current electricity rate.
-///
-/// Copied from [currentElectricityRate].
-@ProviderFor(currentElectricityRate)
-final currentElectricityRateProvider =
-    AutoDisposeFutureProvider<double>.internal(
-      currentElectricityRate,
-      name: r'currentElectricityRateProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$currentElectricityRateHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
+/// Get all message templates.
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef CurrentElectricityRateRef = AutoDisposeFutureProviderRef<double>;
-String _$messageTemplatesHash() => r'e933e4f476b52842aab87e83fbb0cb4c3d94edd2';
+@ProviderFor(messageTemplates)
+final messageTemplatesProvider = MessageTemplatesProvider._();
 
 /// Get all message templates.
-///
-/// Copied from [messageTemplates].
-@ProviderFor(messageTemplates)
-final messageTemplatesProvider =
-    AutoDisposeFutureProvider<List<MessageTemplate>>.internal(
-      messageTemplates,
-      name: r'messageTemplatesProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$messageTemplatesHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef MessageTemplatesRef =
-    AutoDisposeFutureProviderRef<List<MessageTemplate>>;
-String _$messageTemplatesByTypeHash() =>
-    r'79b0d219c550f9ade5c64456085366209137ecf2';
-
-/// Get message templates by type.
-///
-/// Copied from [messageTemplatesByType].
-@ProviderFor(messageTemplatesByType)
-const messageTemplatesByTypeProvider = MessageTemplatesByTypeFamily();
-
-/// Get message templates by type.
-///
-/// Copied from [messageTemplatesByType].
-class MessageTemplatesByTypeFamily
-    extends Family<AsyncValue<List<MessageTemplate>>> {
-  /// Get message templates by type.
-  ///
-  /// Copied from [messageTemplatesByType].
-  const MessageTemplatesByTypeFamily();
-
-  /// Get message templates by type.
-  ///
-  /// Copied from [messageTemplatesByType].
-  MessageTemplatesByTypeProvider call(TemplateType type) {
-    return MessageTemplatesByTypeProvider(type);
-  }
-
-  @override
-  MessageTemplatesByTypeProvider getProviderOverride(
-    covariant MessageTemplatesByTypeProvider provider,
-  ) {
-    return call(provider.type);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'messageTemplatesByTypeProvider';
-}
-
-/// Get message templates by type.
-///
-/// Copied from [messageTemplatesByType].
-class MessageTemplatesByTypeProvider
-    extends AutoDisposeFutureProvider<List<MessageTemplate>> {
-  /// Get message templates by type.
-  ///
-  /// Copied from [messageTemplatesByType].
-  MessageTemplatesByTypeProvider(TemplateType type)
-    : this._internal(
-        (ref) => messageTemplatesByType(ref as MessageTemplatesByTypeRef, type),
-        from: messageTemplatesByTypeProvider,
-        name: r'messageTemplatesByTypeProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$messageTemplatesByTypeHash,
-        dependencies: MessageTemplatesByTypeFamily._dependencies,
-        allTransitiveDependencies:
-            MessageTemplatesByTypeFamily._allTransitiveDependencies,
-        type: type,
+final class MessageTemplatesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<MessageTemplate>>,
+          List<MessageTemplate>,
+          FutureOr<List<MessageTemplate>>
+        >
+    with
+        $FutureModifier<List<MessageTemplate>>,
+        $FutureProvider<List<MessageTemplate>> {
+  /// Get all message templates.
+  MessageTemplatesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'messageTemplatesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
       );
 
-  MessageTemplatesByTypeProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.type,
-  }) : super.internal();
+  @override
+  String debugGetCreateSourceHash() => _$messageTemplatesHash();
 
-  final TemplateType type;
+  @$internal
+  @override
+  $FutureProviderElement<List<MessageTemplate>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
 
   @override
-  Override overrideWith(
-    FutureOr<List<MessageTemplate>> Function(MessageTemplatesByTypeRef provider)
-    create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: MessageTemplatesByTypeProvider._internal(
-        (ref) => create(ref as MessageTemplatesByTypeRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        type: type,
-      ),
-    );
+  FutureOr<List<MessageTemplate>> create(Ref ref) {
+    return messageTemplates(ref);
+  }
+}
+
+String _$messageTemplatesHash() => r'e933e4f476b52842aab87e83fbb0cb4c3d94edd2';
+
+/// Get message templates by type.
+
+@ProviderFor(messageTemplatesByType)
+final messageTemplatesByTypeProvider = MessageTemplatesByTypeFamily._();
+
+/// Get message templates by type.
+
+final class MessageTemplatesByTypeProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<MessageTemplate>>,
+          List<MessageTemplate>,
+          FutureOr<List<MessageTemplate>>
+        >
+    with
+        $FutureModifier<List<MessageTemplate>>,
+        $FutureProvider<List<MessageTemplate>> {
+  /// Get message templates by type.
+  MessageTemplatesByTypeProvider._({
+    required MessageTemplatesByTypeFamily super.from,
+    required TemplateType super.argument,
+  }) : super(
+         retry: null,
+         name: r'messageTemplatesByTypeProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$messageTemplatesByTypeHash();
+
+  @override
+  String toString() {
+    return r'messageTemplatesByTypeProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<List<MessageTemplate>> createElement() {
-    return _MessageTemplatesByTypeProviderElement(this);
+  $FutureProviderElement<List<MessageTemplate>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<MessageTemplate>> create(Ref ref) {
+    final argument = this.argument as TemplateType;
+    return messageTemplatesByType(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is MessageTemplatesByTypeProvider && other.type == type;
+    return other is MessageTemplatesByTypeProvider &&
+        other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, type.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin MessageTemplatesByTypeRef
-    on AutoDisposeFutureProviderRef<List<MessageTemplate>> {
-  /// The parameter `type` of this provider.
-  TemplateType get type;
-}
+String _$messageTemplatesByTypeHash() =>
+    r'79b0d219c550f9ade5c64456085366209137ecf2';
 
-class _MessageTemplatesByTypeProviderElement
-    extends AutoDisposeFutureProviderElement<List<MessageTemplate>>
-    with MessageTemplatesByTypeRef {
-  _MessageTemplatesByTypeProviderElement(super.provider);
+/// Get message templates by type.
+
+final class MessageTemplatesByTypeFamily extends $Family
+    with
+        $FunctionalFamilyOverride<
+          FutureOr<List<MessageTemplate>>,
+          TemplateType
+        > {
+  MessageTemplatesByTypeFamily._()
+    : super(
+        retry: null,
+        name: r'messageTemplatesByTypeProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Get message templates by type.
+
+  MessageTemplatesByTypeProvider call(TemplateType type) =>
+      MessageTemplatesByTypeProvider._(argument: type, from: this);
 
   @override
-  TemplateType get type => (origin as MessageTemplatesByTypeProvider).type;
+  String toString() => r'messageTemplatesByTypeProvider';
+}
+
+/// Get audit logs for a bill.
+
+@ProviderFor(auditLogsForBill)
+final auditLogsForBillProvider = AuditLogsForBillFamily._();
+
+/// Get audit logs for a bill.
+
+final class AuditLogsForBillProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<AuditLog>>,
+          List<AuditLog>,
+          FutureOr<List<AuditLog>>
+        >
+    with $FutureModifier<List<AuditLog>>, $FutureProvider<List<AuditLog>> {
+  /// Get audit logs for a bill.
+  AuditLogsForBillProvider._({
+    required AuditLogsForBillFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'auditLogsForBillProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$auditLogsForBillHash();
+
+  @override
+  String toString() {
+    return r'auditLogsForBillProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<AuditLog>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<AuditLog>> create(Ref ref) {
+    final argument = this.argument as int;
+    return auditLogsForBill(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is AuditLogsForBillProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$auditLogsForBillHash() => r'cdc82884884abe7699981bf6ea1f3c913b9c1ae0';
 
 /// Get audit logs for a bill.
-///
-/// Copied from [auditLogsForBill].
-@ProviderFor(auditLogsForBill)
-const auditLogsForBillProvider = AuditLogsForBillFamily();
 
-/// Get audit logs for a bill.
-///
-/// Copied from [auditLogsForBill].
-class AuditLogsForBillFamily extends Family<AsyncValue<List<AuditLog>>> {
-  /// Get audit logs for a bill.
-  ///
-  /// Copied from [auditLogsForBill].
-  const AuditLogsForBillFamily();
-
-  /// Get audit logs for a bill.
-  ///
-  /// Copied from [auditLogsForBill].
-  AuditLogsForBillProvider call(int billId) {
-    return AuditLogsForBillProvider(billId);
-  }
-
-  @override
-  AuditLogsForBillProvider getProviderOverride(
-    covariant AuditLogsForBillProvider provider,
-  ) {
-    return call(provider.billId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'auditLogsForBillProvider';
-}
-
-/// Get audit logs for a bill.
-///
-/// Copied from [auditLogsForBill].
-class AuditLogsForBillProvider
-    extends AutoDisposeFutureProvider<List<AuditLog>> {
-  /// Get audit logs for a bill.
-  ///
-  /// Copied from [auditLogsForBill].
-  AuditLogsForBillProvider(int billId)
-    : this._internal(
-        (ref) => auditLogsForBill(ref as AuditLogsForBillRef, billId),
-        from: auditLogsForBillProvider,
+final class AuditLogsForBillFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<AuditLog>>, int> {
+  AuditLogsForBillFamily._()
+    : super(
+        retry: null,
         name: r'auditLogsForBillProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$auditLogsForBillHash,
-        dependencies: AuditLogsForBillFamily._dependencies,
-        allTransitiveDependencies:
-            AuditLogsForBillFamily._allTransitiveDependencies,
-        billId: billId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  AuditLogsForBillProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.billId,
-  }) : super.internal();
+  /// Get audit logs for a bill.
 
-  final int billId;
+  AuditLogsForBillProvider call(int billId) =>
+      AuditLogsForBillProvider._(argument: billId, from: this);
 
   @override
-  Override overrideWith(
-    FutureOr<List<AuditLog>> Function(AuditLogsForBillRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: AuditLogsForBillProvider._internal(
-        (ref) => create(ref as AuditLogsForBillRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        billId: billId,
-      ),
-    );
+  String toString() => r'auditLogsForBillProvider';
+}
+
+/// Get default message template for a type.
+
+@ProviderFor(defaultTemplate)
+final defaultTemplateProvider = DefaultTemplateFamily._();
+
+/// Get default message template for a type.
+
+final class DefaultTemplateProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<MessageTemplate?>,
+          MessageTemplate?,
+          FutureOr<MessageTemplate?>
+        >
+    with $FutureModifier<MessageTemplate?>, $FutureProvider<MessageTemplate?> {
+  /// Get default message template for a type.
+  DefaultTemplateProvider._({
+    required DefaultTemplateFamily super.from,
+    required TemplateType super.argument,
+  }) : super(
+         retry: null,
+         name: r'defaultTemplateProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$defaultTemplateHash();
+
+  @override
+  String toString() {
+    return r'defaultTemplateProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  AutoDisposeFutureProviderElement<List<AuditLog>> createElement() {
-    return _AuditLogsForBillProviderElement(this);
+  $FutureProviderElement<MessageTemplate?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<MessageTemplate?> create(Ref ref) {
+    final argument = this.argument as TemplateType;
+    return defaultTemplate(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is AuditLogsForBillProvider && other.billId == billId;
+    return other is DefaultTemplateProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, billId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin AuditLogsForBillRef on AutoDisposeFutureProviderRef<List<AuditLog>> {
-  /// The parameter `billId` of this provider.
-  int get billId;
-}
-
-class _AuditLogsForBillProviderElement
-    extends AutoDisposeFutureProviderElement<List<AuditLog>>
-    with AuditLogsForBillRef {
-  _AuditLogsForBillProviderElement(super.provider);
-
-  @override
-  int get billId => (origin as AuditLogsForBillProvider).billId;
 }
 
 String _$defaultTemplateHash() => r'8d592664788b2bc46106a4a88e31c89ebd458bb8';
 
 /// Get default message template for a type.
-///
-/// Copied from [defaultTemplate].
-@ProviderFor(defaultTemplate)
-const defaultTemplateProvider = DefaultTemplateFamily();
 
-/// Get default message template for a type.
-///
-/// Copied from [defaultTemplate].
-class DefaultTemplateFamily extends Family<AsyncValue<MessageTemplate?>> {
-  /// Get default message template for a type.
-  ///
-  /// Copied from [defaultTemplate].
-  const DefaultTemplateFamily();
-
-  /// Get default message template for a type.
-  ///
-  /// Copied from [defaultTemplate].
-  DefaultTemplateProvider call(TemplateType type) {
-    return DefaultTemplateProvider(type);
-  }
-
-  @override
-  DefaultTemplateProvider getProviderOverride(
-    covariant DefaultTemplateProvider provider,
-  ) {
-    return call(provider.type);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'defaultTemplateProvider';
-}
-
-/// Get default message template for a type.
-///
-/// Copied from [defaultTemplate].
-class DefaultTemplateProvider
-    extends AutoDisposeFutureProvider<MessageTemplate?> {
-  /// Get default message template for a type.
-  ///
-  /// Copied from [defaultTemplate].
-  DefaultTemplateProvider(TemplateType type)
-    : this._internal(
-        (ref) => defaultTemplate(ref as DefaultTemplateRef, type),
-        from: defaultTemplateProvider,
+final class DefaultTemplateFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<MessageTemplate?>, TemplateType> {
+  DefaultTemplateFamily._()
+    : super(
+        retry: null,
         name: r'defaultTemplateProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$defaultTemplateHash,
-        dependencies: DefaultTemplateFamily._dependencies,
-        allTransitiveDependencies:
-            DefaultTemplateFamily._allTransitiveDependencies,
-        type: type,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  DefaultTemplateProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.type,
-  }) : super.internal();
+  /// Get default message template for a type.
 
-  final TemplateType type;
+  DefaultTemplateProvider call(TemplateType type) =>
+      DefaultTemplateProvider._(argument: type, from: this);
 
   @override
-  Override overrideWith(
-    FutureOr<MessageTemplate?> Function(DefaultTemplateRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: DefaultTemplateProvider._internal(
-        (ref) => create(ref as DefaultTemplateRef),
-        from: from,
-        name: null,
+  String toString() => r'defaultTemplateProvider';
+}
+
+/// Provider for TemplateService.
+
+@ProviderFor(templateService)
+final templateServiceProvider = TemplateServiceProvider._();
+
+/// Provider for TemplateService.
+
+final class TemplateServiceProvider
+    extends
+        $FunctionalProvider<TemplateService, TemplateService, TemplateService>
+    with $Provider<TemplateService> {
+  /// Provider for TemplateService.
+  TemplateServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'templateServiceProvider',
+        isAutoDispose: true,
         dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        type: type,
-      ),
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$templateServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<TemplateService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TemplateService create(Ref ref) {
+    return templateService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TemplateService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TemplateService>(value),
     );
   }
-
-  @override
-  AutoDisposeFutureProviderElement<MessageTemplate?> createElement() {
-    return _DefaultTemplateProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is DefaultTemplateProvider && other.type == type;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, type.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
-}
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin DefaultTemplateRef on AutoDisposeFutureProviderRef<MessageTemplate?> {
-  /// The parameter `type` of this provider.
-  TemplateType get type;
-}
-
-class _DefaultTemplateProviderElement
-    extends AutoDisposeFutureProviderElement<MessageTemplate?>
-    with DefaultTemplateRef {
-  _DefaultTemplateProviderElement(super.provider);
-
-  @override
-  TemplateType get type => (origin as DefaultTemplateProvider).type;
 }
 
 String _$templateServiceHash() => r'6e667e81a46f403232acd5b8956373cd4f5f414d';
 
-/// Provider for TemplateService.
-///
-/// Copied from [templateService].
-@ProviderFor(templateService)
-final templateServiceProvider = AutoDisposeProvider<TemplateService>.internal(
-  templateService,
-  name: r'templateServiceProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$templateServiceHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+/// Ensures default templates exist. Call this during app initialization.
+/// Returns true when complete.
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef TemplateServiceRef = AutoDisposeProviderRef<TemplateService>;
-String _$ensureDefaultTemplatesHash() =>
-    r'f3d35b837cadf965db80a18792dc3740d829dab8';
+@ProviderFor(ensureDefaultTemplates)
+final ensureDefaultTemplatesProvider = EnsureDefaultTemplatesProvider._();
 
 /// Ensures default templates exist. Call this during app initialization.
 /// Returns true when complete.
-///
-/// Copied from [ensureDefaultTemplates].
-@ProviderFor(ensureDefaultTemplates)
-final ensureDefaultTemplatesProvider = AutoDisposeFutureProvider<bool>.internal(
-  ensureDefaultTemplates,
-  name: r'ensureDefaultTemplatesProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$ensureDefaultTemplatesHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef EnsureDefaultTemplatesRef = AutoDisposeFutureProviderRef<bool>;
-String _$billsByFinancialYearHash() =>
-    r'5809ab4cde3c0d0d721b9a16b7476f0ea3240954';
+final class EnsureDefaultTemplatesProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
+  /// Ensures default templates exist. Call this during app initialization.
+  /// Returns true when complete.
+  EnsureDefaultTemplatesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'ensureDefaultTemplatesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
-/// Bills filtered by the Selected Financial Year
-///
-/// Copied from [billsByFinancialYear].
-@ProviderFor(billsByFinancialYear)
-final billsByFinancialYearProvider =
-    AutoDisposeFutureProvider<List<Bill>>.internal(
-      billsByFinancialYear,
-      name: r'billsByFinancialYearProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$billsByFinancialYearHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
+  @override
+  String debugGetCreateSourceHash() => _$ensureDefaultTemplatesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<bool> create(Ref ref) {
+    return ensureDefaultTemplates(ref);
+  }
+}
+
+String _$ensureDefaultTemplatesHash() =>
+    r'f3d35b837cadf965db80a18792dc3740d829dab8';
+
+/// Selected Financial Year for Reports
+
+@ProviderFor(ReportsFinancialYear)
+final reportsFinancialYearProvider = ReportsFinancialYearProvider._();
+
+/// Selected Financial Year for Reports
+final class ReportsFinancialYearProvider
+    extends $NotifierProvider<ReportsFinancialYear, int> {
+  /// Selected Financial Year for Reports
+  ReportsFinancialYearProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'reportsFinancialYearProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$reportsFinancialYearHash();
+
+  @$internal
+  @override
+  ReportsFinancialYear create() => ReportsFinancialYear();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(int value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<int>(value),
     );
+  }
+}
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef BillsByFinancialYearRef = AutoDisposeFutureProviderRef<List<Bill>>;
-String _$yearlyFinancialsHash() => r'f8fb97fa2a086a51a335448af1d3d09f10c18609';
-
-/// Aggregated Financial metrics by Financial Year
-///
-/// Copied from [yearlyFinancials].
-@ProviderFor(yearlyFinancials)
-final yearlyFinancialsProvider =
-    AutoDisposeFutureProvider<YearlyFinancialSummary>.internal(
-      yearlyFinancials,
-      name: r'yearlyFinancialsProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$yearlyFinancialsHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef YearlyFinancialsRef =
-    AutoDisposeFutureProviderRef<YearlyFinancialSummary>;
 String _$reportsFinancialYearHash() =>
     r'93b612159a6a33099522cea946cf0fb21346b5c1';
 
 /// Selected Financial Year for Reports
-///
-/// Copied from [ReportsFinancialYear].
-@ProviderFor(ReportsFinancialYear)
-final reportsFinancialYearProvider =
-    AutoDisposeNotifierProvider<ReportsFinancialYear, int>.internal(
-      ReportsFinancialYear.new,
-      name: r'reportsFinancialYearProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$reportsFinancialYearHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$ReportsFinancialYear = AutoDisposeNotifier<int>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$ReportsFinancialYear extends $Notifier<int> {
+  int build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<int, int>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<int, int>,
+              int,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Bills filtered by the Selected Financial Year
+
+@ProviderFor(billsByFinancialYear)
+final billsByFinancialYearProvider = BillsByFinancialYearProvider._();
+
+/// Bills filtered by the Selected Financial Year
+
+final class BillsByFinancialYearProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Bill>>,
+          List<Bill>,
+          FutureOr<List<Bill>>
+        >
+    with $FutureModifier<List<Bill>>, $FutureProvider<List<Bill>> {
+  /// Bills filtered by the Selected Financial Year
+  BillsByFinancialYearProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'billsByFinancialYearProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$billsByFinancialYearHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<Bill>> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<Bill>> create(Ref ref) {
+    return billsByFinancialYear(ref);
+  }
+}
+
+String _$billsByFinancialYearHash() =>
+    r'5809ab4cde3c0d0d721b9a16b7476f0ea3240954';
+
+/// Aggregated Financial metrics by Financial Year
+
+@ProviderFor(yearlyFinancials)
+final yearlyFinancialsProvider = YearlyFinancialsProvider._();
+
+/// Aggregated Financial metrics by Financial Year
+
+final class YearlyFinancialsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<YearlyFinancialSummary>,
+          YearlyFinancialSummary,
+          FutureOr<YearlyFinancialSummary>
+        >
+    with
+        $FutureModifier<YearlyFinancialSummary>,
+        $FutureProvider<YearlyFinancialSummary> {
+  /// Aggregated Financial metrics by Financial Year
+  YearlyFinancialsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'yearlyFinancialsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$yearlyFinancialsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<YearlyFinancialSummary> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<YearlyFinancialSummary> create(Ref ref) {
+    return yearlyFinancials(ref);
+  }
+}
+
+String _$yearlyFinancialsHash() => r'f8fb97fa2a086a51a335448af1d3d09f10c18609';

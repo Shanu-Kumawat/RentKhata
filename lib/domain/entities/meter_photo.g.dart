@@ -6,16 +6,15 @@ part of 'meter_photo.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$MeterPhotoImpl _$$MeterPhotoImplFromJson(Map<String, dynamic> json) =>
-    _$MeterPhotoImpl(
-      id: (json['id'] as num).toInt(),
-      billId: (json['billId'] as num).toInt(),
-      photoPath: json['photoPath'] as String,
-      photoOrder: (json['photoOrder'] as num?)?.toInt() ?? 1,
-      createdAt: DateTime.parse(json['createdAt'] as String),
-    );
+_MeterPhoto _$MeterPhotoFromJson(Map<String, dynamic> json) => _MeterPhoto(
+  id: (json['id'] as num).toInt(),
+  billId: (json['billId'] as num).toInt(),
+  photoPath: json['photoPath'] as String,
+  photoOrder: (json['photoOrder'] as num?)?.toInt() ?? 1,
+  createdAt: DateTime.parse(json['createdAt'] as String),
+);
 
-Map<String, dynamic> _$$MeterPhotoImplToJson(_$MeterPhotoImpl instance) =>
+Map<String, dynamic> _$MeterPhotoToJson(_MeterPhoto instance) =>
     <String, dynamic>{
       'id': instance.id,
       'billId': instance.billId,

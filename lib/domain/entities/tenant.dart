@@ -8,7 +8,7 @@ part 'tenant.g.dart';
 
 /// Represents a tenant profile.
 @freezed
-class Tenant with _$Tenant {
+abstract class Tenant with _$Tenant {
   const factory Tenant({
     required int id,
     required String name,
@@ -52,7 +52,7 @@ class Tenant with _$Tenant {
 
 /// Represents a custom field for a tenant.
 @freezed
-class CustomField with _$CustomField {
+abstract class CustomField with _$CustomField {
   const factory CustomField({
     required int id,
     required int tenantId,

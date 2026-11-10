@@ -1,7 +1,6 @@
 /// Tenant-related providers.
 library;
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/tenant.dart';
 import '../../domain/entities/occupancy.dart';
@@ -11,6 +10,10 @@ import 'repository_providers.dart';
 import 'database_provider.dart';
 
 part 'tenant_providers.g.dart';
+
+/// Alias so riverpod_generator can resolve the drift-generated type.
+/// See https://github.com/rrousselGit/riverpod/issues/4323.
+typedef FamilyMemberEntityList = List<FamilyMemberEntity>;
 
 /// Watch all tenants (auto-updates when data changes).
 @riverpod
@@ -102,7 +105,7 @@ Future<Tenant?> tenantForRoom(Ref ref, int roomId) async {
 
 /// Stream of family members for a tenant's current active occupancy.
 @riverpod
-Stream<List<FamilyMemberEntity>> familyMembersForTenant(Ref ref, int tenantId) {
+Stream<FamilyMemberEntityList> familyMembersForTenant(Ref ref, int tenantId) {
   final db = ref.watch(appDatabaseProvider);
   return db.tenantDao.watchFamilyMembersForTenant(tenantId);
 }
@@ -110,7 +113,7 @@ Stream<List<FamilyMemberEntity>> familyMembersForTenant(Ref ref, int tenantId) {
 /// Stream of family members for a specific occupancy.
 /// This is the primary way to get family members in the occupancy-centric architecture.
 @riverpod
-Stream<List<FamilyMemberEntity>> familyMembersForOccupancy(
+Stream<FamilyMemberEntityList> familyMembersForOccupancy(
   Ref ref,
   int occupancyId,
 ) {

@@ -23,7 +23,7 @@ enum BillStatus {
 
 /// Represents a bill for a tenant.
 @freezed
-class Bill with _$Bill {
+abstract class Bill with _$Bill {
   const Bill._();
 
   const factory Bill({

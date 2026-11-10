@@ -75,7 +75,7 @@ class _PropertiesScreenState extends ConsumerState<PropertiesScreen> {
           ),
         ),
       ),
-      floatingActionButton: (propertiesAsync.valueOrNull?.isNotEmpty == true)
+      floatingActionButton: (propertiesAsync.value?.isNotEmpty == true)
           ? FloatingActionButton.extended(
               heroTag: 'fab_properties',
               onPressed: () => context.push('/properties/add'),

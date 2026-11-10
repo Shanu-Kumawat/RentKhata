@@ -6,4 +6,14 @@ part of 'document_dao.dart';
 mixin _$DocumentDaoMixin on DatabaseAccessor<AppDatabase> {
   $TenantsTable get tenants => attachedDatabase.tenants;
   $DocumentsTable get documents => attachedDatabase.documents;
+  DocumentDaoManager get managers => DocumentDaoManager(this);
+}
+
+class DocumentDaoManager {
+  final _$DocumentDaoMixin _db;
+  DocumentDaoManager(this._db);
+  $$TenantsTableTableManager get tenants =>
+      $$TenantsTableTableManager(_db.attachedDatabase, _db.tenants);
+  $$DocumentsTableTableManager get documents =>
+      $$DocumentsTableTableManager(_db.attachedDatabase, _db.documents);
 }

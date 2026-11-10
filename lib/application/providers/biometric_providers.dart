@@ -10,6 +10,12 @@ import '../../data/database/app_database.dart';
 
 part 'biometric_providers.g.dart';
 
+// NOTE: biometricSettingsProvider and biometricSettingsNotifierProvider are
+// declared manually instead of via @riverpod because riverpod_generator cannot
+// resolve bare drift-generated types in return positions
+// (https://github.com/rrousselGit/riverpod/issues/4323). Names and types match
+// what codegen would produce.
+
 /// Provider for biometric service instance.
 @riverpod
 BiometricService biometricService(Ref ref) {
@@ -24,11 +30,10 @@ Future<BiometricSupport> biometricSupport(Ref ref) async {
 }
 
 /// Provider for biometric settings from database.
-@riverpod
-Stream<BiometricSetting?> biometricSettings(Ref ref) {
+final biometricSettingsProvider = StreamProvider<BiometricSetting?>((ref) {
   final db = ref.watch(appDatabaseProvider);
   return db.select(db.biometricSettings).watchSingleOrNull();
-}
+});
 
 /// Notifier for managing app lock state.
 @riverpod
@@ -52,8 +57,7 @@ class AppLockState extends _$AppLockState {
 }
 
 /// Notifier for managing biometric settings.
-@riverpod
-class BiometricSettingsNotifier extends _$BiometricSettingsNotifier {
+class BiometricSettingsNotifier extends AsyncNotifier<BiometricSetting?> {
   @override
   Future<BiometricSetting?> build() async {
     final db = ref.watch(appDatabaseProvider);
@@ -87,3 +91,8 @@ class BiometricSettingsNotifier extends _$BiometricSettingsNotifier {
     await _updateSettings(BiometricSettingsCompanion(lockAfterMinutes: Value(minutes)));
   }
 }
+
+final biometricSettingsNotifierProvider =
+    AsyncNotifierProvider<BiometricSettingsNotifier, BiometricSetting?>(
+  BiometricSettingsNotifier.new,
+);

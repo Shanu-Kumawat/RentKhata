@@ -86,7 +86,7 @@ class _NotificationSettingsScreenState
 
       // Save settings to database
       await ref
-          .read(notificationSettingsNotifierProvider.notifier)
+          .read(notificationSettingsProvider.notifier)
           .saveAllSettings(
             enabledSettings: _localState.enabledSettings,
             daysBeforeSettings: _localState.daysBeforeSettings,
@@ -153,7 +153,7 @@ class _NotificationSettingsScreenState
 
   @override
   Widget build(BuildContext context) {
-    final providerState = ref.watch(notificationSettingsNotifierProvider);
+    final providerState = ref.watch(notificationSettingsProvider);
     final l10n = AppLocalizations.of(context)!;
 
     // Sync local state with provider state only once when loaded

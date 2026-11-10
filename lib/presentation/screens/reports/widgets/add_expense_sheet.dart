@@ -63,7 +63,7 @@ class _AddExpenseSheetState extends ConsumerState<AddExpenseSheet> {
         createdAt: DateTime.now(),
       );
 
-      await ref.read(expenseNotifierProvider.notifier).addExpense(expense);
+      await ref.read(expenseProvider.notifier).addExpense(expense);
 
       if (mounted) {
         Navigator.pop(context);

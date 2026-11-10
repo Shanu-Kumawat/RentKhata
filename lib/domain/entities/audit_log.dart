@@ -14,7 +14,7 @@ enum AuditAction { create, update, delete, void_ }
 
 /// Represents an audit log entry for tracking changes.
 @freezed
-class AuditLog with _$AuditLog {
+abstract class AuditLog with _$AuditLog {
   const factory AuditLog({
     required int id,
     required AuditEntityType entityType,

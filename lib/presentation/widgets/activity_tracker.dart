@@ -84,7 +84,7 @@ class _ActivityTrackerState extends ConsumerState<ActivityTracker>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    final settings = ref.read(biometricSettingsNotifierProvider).valueOrNull;
+    final settings = ref.read(biometricSettingsNotifierProvider).value;
     final isEnabled = settings?.isEnabled ?? false;
     final lockOnExit = settings?.lockOnExit ?? true;
     final timeoutMinutes = settings?.lockAfterMinutes ?? 0;

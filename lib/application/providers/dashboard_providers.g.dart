@@ -6,143 +6,322 @@ part of 'dashboard_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$dashboardSummaryHash() => r'a80b517b9226568b829b6bb47057131d68299c49';
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Provides dashboard summary.
+/// Watches stream providers to auto-refresh when data changes.
+
+@ProviderFor(dashboardSummary)
+final dashboardSummaryProvider = DashboardSummaryProvider._();
 
 /// Provides dashboard summary.
 /// Watches stream providers to auto-refresh when data changes.
-///
-/// Copied from [dashboardSummary].
-@ProviderFor(dashboardSummary)
-final dashboardSummaryProvider =
-    AutoDisposeFutureProvider<DashboardSummary>.internal(
-      dashboardSummary,
-      name: r'dashboardSummaryProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$dashboardSummaryHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef DashboardSummaryRef = AutoDisposeFutureProviderRef<DashboardSummary>;
-String _$landlordStreamHash() => r'7b20d250d031f30108867ec96f3bbcd0907735a7';
+final class DashboardSummaryProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<DashboardSummary>,
+          DashboardSummary,
+          FutureOr<DashboardSummary>
+        >
+    with $FutureModifier<DashboardSummary>, $FutureProvider<DashboardSummary> {
+  /// Provides dashboard summary.
+  /// Watches stream providers to auto-refresh when data changes.
+  DashboardSummaryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dashboardSummaryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dashboardSummaryHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<DashboardSummary> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<DashboardSummary> create(Ref ref) {
+    return dashboardSummary(ref);
+  }
+}
+
+String _$dashboardSummaryHash() => r'a80b517b9226568b829b6bb47057131d68299c49';
 
 /// Watch landlord profile.
-///
-/// Copied from [landlordStream].
-@ProviderFor(landlordStream)
-final landlordStreamProvider = AutoDisposeStreamProvider<Landlord?>.internal(
-  landlordStream,
-  name: r'landlordStreamProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$landlordStreamHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LandlordStreamRef = AutoDisposeStreamProviderRef<Landlord?>;
-String _$isFirstLaunchHash() => r'2c48befbb3e58277d3e7b6db3952058d5345e417';
+@ProviderFor(landlordStream)
+final landlordStreamProvider = LandlordStreamProvider._();
+
+/// Watch landlord profile.
+
+final class LandlordStreamProvider
+    extends
+        $FunctionalProvider<AsyncValue<Landlord?>, Landlord?, Stream<Landlord?>>
+    with $FutureModifier<Landlord?>, $StreamProvider<Landlord?> {
+  /// Watch landlord profile.
+  LandlordStreamProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'landlordStreamProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$landlordStreamHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<Landlord?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<Landlord?> create(Ref ref) {
+    return landlordStream(ref);
+  }
+}
+
+String _$landlordStreamHash() => r'7b20d250d031f30108867ec96f3bbcd0907735a7';
 
 /// Check if is first launch (onboarding not completed).
-///
-/// Copied from [isFirstLaunch].
-@ProviderFor(isFirstLaunch)
-final isFirstLaunchProvider = AutoDisposeFutureProvider<bool>.internal(
-  isFirstLaunch,
-  name: r'isFirstLaunchProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$isFirstLaunchHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef IsFirstLaunchRef = AutoDisposeFutureProviderRef<bool>;
-String _$landlordHash() => r'afad6822db8ae00a4ddde075fcd590d61dce5802';
+@ProviderFor(isFirstLaunch)
+final isFirstLaunchProvider = IsFirstLaunchProvider._();
+
+/// Check if is first launch (onboarding not completed).
+
+final class IsFirstLaunchProvider
+    extends $FunctionalProvider<AsyncValue<bool>, bool, FutureOr<bool>>
+    with $FutureModifier<bool>, $FutureProvider<bool> {
+  /// Check if is first launch (onboarding not completed).
+  IsFirstLaunchProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'isFirstLaunchProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$isFirstLaunchHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<bool> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<bool> create(Ref ref) {
+    return isFirstLaunch(ref);
+  }
+}
+
+String _$isFirstLaunchHash() => r'2c48befbb3e58277d3e7b6db3952058d5345e417';
 
 /// Get landlord profile.
-///
-/// Copied from [landlord].
+
 @ProviderFor(landlord)
-final landlordProvider = AutoDisposeFutureProvider<Landlord?>.internal(
-  landlord,
-  name: r'landlordProvider',
-  debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-      ? null
-      : _$landlordHash,
-  dependencies: null,
-  allTransitiveDependencies: null,
-);
+final landlordProvider = LandlordProvider._();
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef LandlordRef = AutoDisposeFutureProviderRef<Landlord?>;
-String _$filteredFinancialsHash() =>
-    r'767adb6cfad1d5d70853b451d9762d198101929e';
+/// Get landlord profile.
 
-/// Provides financial summary filtered by month.
-///
-/// Copied from [filteredFinancials].
-@ProviderFor(filteredFinancials)
-final filteredFinancialsProvider =
-    AutoDisposeFutureProvider<FilteredFinancialSummary>.internal(
-      filteredFinancials,
-      name: r'filteredFinancialsProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$filteredFinancialsHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
+final class LandlordProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Landlord?>,
+          Landlord?,
+          FutureOr<Landlord?>
+        >
+    with $FutureModifier<Landlord?>, $FutureProvider<Landlord?> {
+  /// Get landlord profile.
+  LandlordProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'landlordProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$landlordHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Landlord?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Landlord?> create(Ref ref) {
+    return landlord(ref);
+  }
+}
+
+String _$landlordHash() => r'afad6822db8ae00a4ddde075fcd590d61dce5802';
+
+/// Selected dashboard month.
+
+@ProviderFor(DashboardMonth)
+final dashboardMonthProvider = DashboardMonthProvider._();
+
+/// Selected dashboard month.
+final class DashboardMonthProvider
+    extends $NotifierProvider<DashboardMonth, DateTime> {
+  /// Selected dashboard month.
+  DashboardMonthProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'dashboardMonthProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$dashboardMonthHash();
+
+  @$internal
+  @override
+  DashboardMonth create() => DashboardMonth();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(DateTime value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<DateTime>(value),
     );
+  }
+}
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef FilteredFinancialsRef =
-    AutoDisposeFutureProviderRef<FilteredFinancialSummary>;
-String _$roomStatusListHash() => r'3e9c5959874b5e29e8c28c64789bca55cb722ac4';
-
-/// Provides list of rooms with their status.
-///
-/// Copied from [roomStatusList].
-@ProviderFor(roomStatusList)
-final roomStatusListProvider =
-    AutoDisposeFutureProvider<List<RoomStatusItem>>.internal(
-      roomStatusList,
-      name: r'roomStatusListProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$roomStatusListHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-typedef RoomStatusListRef = AutoDisposeFutureProviderRef<List<RoomStatusItem>>;
 String _$dashboardMonthHash() => r'6612d9fae09ac81b7a4a7bef1046e19052f80e72';
 
 /// Selected dashboard month.
-///
-/// Copied from [DashboardMonth].
-@ProviderFor(DashboardMonth)
-final dashboardMonthProvider =
-    AutoDisposeNotifierProvider<DashboardMonth, DateTime>.internal(
-      DashboardMonth.new,
-      name: r'dashboardMonthProvider',
-      debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-          ? null
-          : _$dashboardMonthHash,
-      dependencies: null,
-      allTransitiveDependencies: null,
-    );
 
-typedef _$DashboardMonth = AutoDisposeNotifier<DateTime>;
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+abstract class _$DashboardMonth extends $Notifier<DateTime> {
+  DateTime build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<DateTime, DateTime>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<DateTime, DateTime>,
+              DateTime,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
+/// Provides financial summary filtered by month.
+
+@ProviderFor(filteredFinancials)
+final filteredFinancialsProvider = FilteredFinancialsProvider._();
+
+/// Provides financial summary filtered by month.
+
+final class FilteredFinancialsProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<FilteredFinancialSummary>,
+          FilteredFinancialSummary,
+          FutureOr<FilteredFinancialSummary>
+        >
+    with
+        $FutureModifier<FilteredFinancialSummary>,
+        $FutureProvider<FilteredFinancialSummary> {
+  /// Provides financial summary filtered by month.
+  FilteredFinancialsProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'filteredFinancialsProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$filteredFinancialsHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<FilteredFinancialSummary> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<FilteredFinancialSummary> create(Ref ref) {
+    return filteredFinancials(ref);
+  }
+}
+
+String _$filteredFinancialsHash() =>
+    r'767adb6cfad1d5d70853b451d9762d198101929e';
+
+/// Provides list of rooms with their status.
+
+@ProviderFor(roomStatusList)
+final roomStatusListProvider = RoomStatusListProvider._();
+
+/// Provides list of rooms with their status.
+
+final class RoomStatusListProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<RoomStatusItem>>,
+          List<RoomStatusItem>,
+          FutureOr<List<RoomStatusItem>>
+        >
+    with
+        $FutureModifier<List<RoomStatusItem>>,
+        $FutureProvider<List<RoomStatusItem>> {
+  /// Provides list of rooms with their status.
+  RoomStatusListProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'roomStatusListProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$roomStatusListHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<RoomStatusItem>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<RoomStatusItem>> create(Ref ref) {
+    return roomStatusList(ref);
+  }
+}
+
+String _$roomStatusListHash() => r'44988f9a3f1360e194b18203a736a1684b094abe';

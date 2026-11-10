@@ -6,9 +6,9 @@ part of 'billing_status.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$BillingAttentionItemImpl _$$BillingAttentionItemImplFromJson(
+_BillingAttentionItem _$BillingAttentionItemFromJson(
   Map<String, dynamic> json,
-) => _$BillingAttentionItemImpl(
+) => _BillingAttentionItem(
   occupancyId: (json['occupancyId'] as num).toInt(),
   roomId: (json['roomId'] as num).toInt(),
   roomNumber: json['roomNumber'] as String,
@@ -22,8 +22,8 @@ _$BillingAttentionItemImpl _$$BillingAttentionItemImplFromJson(
   propertyName: json['propertyName'] as String?,
 );
 
-Map<String, dynamic> _$$BillingAttentionItemImplToJson(
-  _$BillingAttentionItemImpl instance,
+Map<String, dynamic> _$BillingAttentionItemToJson(
+  _BillingAttentionItem instance,
 ) => <String, dynamic>{
   'occupancyId': instance.occupancyId,
   'roomId': instance.roomId,

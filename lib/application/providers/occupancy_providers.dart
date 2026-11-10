@@ -1,7 +1,6 @@
 /// Occupancy-related providers.
 library;
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../domain/entities/occupancy.dart';
 import '../../domain/entities/bill.dart';

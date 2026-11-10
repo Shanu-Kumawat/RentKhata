@@ -4,11 +4,13 @@ import '../../services/analytics_service.dart';
 
 /// Tracks whether anonymous analytics and crash reporting are enabled.
 /// Opt-out model: enabled by default; users can disable it in Settings.
-class AnalyticsConsentNotifier extends StateNotifier<bool> {
+class AnalyticsConsentNotifier extends Notifier<bool> {
   static const _enabledKey = 'analytics_enabled';
 
-  AnalyticsConsentNotifier() : super(true) {
+  @override
+  bool build() {
     _loadEnabled();
+    return true;
   }
 
   Future<void> _loadEnabled() async {
@@ -27,9 +29,7 @@ class AnalyticsConsentNotifier extends StateNotifier<bool> {
   }
 }
 
-final analyticsConsentProvider = StateNotifierProvider<
-  AnalyticsConsentNotifier,
-  bool
->((ref) {
-  return AnalyticsConsentNotifier();
-});
+final analyticsConsentProvider =
+    NotifierProvider<AnalyticsConsentNotifier, bool>(
+  AnalyticsConsentNotifier.new,
+);

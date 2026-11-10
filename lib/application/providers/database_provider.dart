@@ -1,7 +1,6 @@
 /// Database and DAO providers.
 library;
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../data/database/app_database.dart';
 import '../../data/database/daos/landlord_dao.dart';

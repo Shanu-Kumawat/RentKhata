@@ -11,7 +11,7 @@ enum DepositTransactionType { received, deduction, returned }
 
 /// Represents a deposit transaction.
 @freezed
-class DepositTransaction with _$DepositTransaction {
+abstract class DepositTransaction with _$DepositTransaction {
   const factory DepositTransaction({
     required int id,
     required int occupancyId,

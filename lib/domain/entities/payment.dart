@@ -11,7 +11,7 @@ enum PaymentMode { cash, upi, bankTransfer, cheque, other }
 
 /// Represents a payment against a bill.
 @freezed
-class Payment with _$Payment {
+abstract class Payment with _$Payment {
   const factory Payment({
     required int id,
     required int billId,

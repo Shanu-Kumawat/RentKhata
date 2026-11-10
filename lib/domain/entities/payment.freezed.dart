@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'payment.dart';
@@ -9,276 +9,292 @@ part of 'payment.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
-Payment _$PaymentFromJson(Map<String, dynamic> json) {
-  return _Payment.fromJson(json);
-}
 
 /// @nodoc
 mixin _$Payment {
-  int get id => throw _privateConstructorUsedError;
-  int get billId => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
-  PaymentMode get paymentMode => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
-  DateTime get paymentDate => throw _privateConstructorUsedError;
+
+ int get id; int get billId; double get amount; PaymentMode get paymentMode; String? get notes; DateTime get paymentDate;
+/// Create a copy of Payment
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PaymentCopyWith<Payment> get copyWith => _$PaymentCopyWithImpl<Payment>(this as Payment, _$identity);
 
   /// Serializes this Payment to a JSON map.
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  Map<String, dynamic> toJson();
 
-  /// Create a copy of Payment
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PaymentCopyWith<Payment> get copyWith => throw _privateConstructorUsedError;
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Payment;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Payment&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.billId, _this.billId) || other.billId == _this.billId)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.paymentMode, _this.paymentMode) || other.paymentMode == _this.paymentMode)&&(identical(other.notes, _this.notes) || other.notes == _this.notes)&&(identical(other.paymentDate, _this.paymentDate) || other.paymentDate == _this.paymentDate));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as Payment;
+  return Object.hash(runtimeType,_this.id,_this.billId,_this.amount,_this.paymentMode,_this.notes,_this.paymentDate);
+}
+
+@override
+String toString() {
+  final _this = this as Payment;
+  return 'Payment(id: ${_this.id}, billId: ${_this.billId}, amount: ${_this.amount}, paymentMode: ${_this.paymentMode}, notes: ${_this.notes}, paymentDate: ${_this.paymentDate})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PaymentCopyWith<$Res> {
-  factory $PaymentCopyWith(Payment value, $Res Function(Payment) then) =
-      _$PaymentCopyWithImpl<$Res, Payment>;
-  @useResult
-  $Res call({
-    int id,
-    int billId,
-    double amount,
-    PaymentMode paymentMode,
-    String? notes,
-    DateTime paymentDate,
-  });
-}
+abstract mixin class $PaymentCopyWith<$Res>  {
+  factory $PaymentCopyWith(Payment value, $Res Function(Payment) _then) = _$PaymentCopyWithImpl;
+@useResult
+$Res call({
+ int id, int billId, double amount, PaymentMode paymentMode, String? notes, DateTime paymentDate
+});
 
+
+
+
+}
 /// @nodoc
-class _$PaymentCopyWithImpl<$Res, $Val extends Payment>
+class _$PaymentCopyWithImpl<$Res>
     implements $PaymentCopyWith<$Res> {
-  _$PaymentCopyWithImpl(this._value, this._then);
+  _$PaymentCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Payment _self;
+  final $Res Function(Payment) _then;
 
-  /// Create a copy of Payment
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? billId = null,
-    Object? amount = null,
-    Object? paymentMode = null,
-    Object? notes = freezed,
-    Object? paymentDate = null,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as int,
-            billId: null == billId
-                ? _value.billId
-                : billId // ignore: cast_nullable_to_non_nullable
-                      as int,
-            amount: null == amount
-                ? _value.amount
-                : amount // ignore: cast_nullable_to_non_nullable
-                      as double,
-            paymentMode: null == paymentMode
-                ? _value.paymentMode
-                : paymentMode // ignore: cast_nullable_to_non_nullable
-                      as PaymentMode,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            paymentDate: null == paymentDate
-                ? _value.paymentDate
-                : paymentDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of Payment
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? billId = null,Object? amount = null,Object? paymentMode = null,Object? notes = freezed,Object? paymentDate = null,}) {
+  return _then(Payment(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,billId: null == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
+as int,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as double,paymentMode: null == paymentMode ? _self.paymentMode : paymentMode // ignore: cast_nullable_to_non_nullable
+as PaymentMode,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,paymentDate: null == paymentDate ? _self.paymentDate : paymentDate // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
 }
 
-/// @nodoc
-abstract class _$$PaymentImplCopyWith<$Res> implements $PaymentCopyWith<$Res> {
-  factory _$$PaymentImplCopyWith(
-    _$PaymentImpl value,
-    $Res Function(_$PaymentImpl) then,
-  ) = __$$PaymentImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    int id,
-    int billId,
-    double amount,
-    PaymentMode paymentMode,
-    String? notes,
-    DateTime paymentDate,
-  });
 }
 
-/// @nodoc
-class __$$PaymentImplCopyWithImpl<$Res>
-    extends _$PaymentCopyWithImpl<$Res, _$PaymentImpl>
-    implements _$$PaymentImplCopyWith<$Res> {
-  __$$PaymentImplCopyWithImpl(
-    _$PaymentImpl _value,
-    $Res Function(_$PaymentImpl) _then,
-  ) : super(_value, _then);
 
-  /// Create a copy of Payment
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? billId = null,
-    Object? amount = null,
-    Object? paymentMode = null,
-    Object? notes = freezed,
-    Object? paymentDate = null,
-  }) {
-    return _then(
-      _$PaymentImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as int,
-        billId: null == billId
-            ? _value.billId
-            : billId // ignore: cast_nullable_to_non_nullable
-                  as int,
-        amount: null == amount
-            ? _value.amount
-            : amount // ignore: cast_nullable_to_non_nullable
-                  as double,
-        paymentMode: null == paymentMode
-            ? _value.paymentMode
-            : paymentMode // ignore: cast_nullable_to_non_nullable
-                  as PaymentMode,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        paymentDate: null == paymentDate
-            ? _value.paymentDate
-            : paymentDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime,
-      ),
-    );
-  }
+/// Adds pattern-matching-related methods to [Payment].
+extension PaymentPatterns on Payment {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Payment value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Payment() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Payment value)  $default,){
+final _that = this;
+switch (_that) {
+case _Payment():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Payment value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Payment() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int id,  int billId,  double amount,  PaymentMode paymentMode,  String? notes,  DateTime paymentDate)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Payment() when $default != null:
+return $default(_that.id,_that.billId,_that.amount,_that.paymentMode,_that.notes,_that.paymentDate);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int id,  int billId,  double amount,  PaymentMode paymentMode,  String? notes,  DateTime paymentDate)  $default,) {final _that = this;
+switch (_that) {
+case _Payment():
+return $default(_that.id,_that.billId,_that.amount,_that.paymentMode,_that.notes,_that.paymentDate);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int id,  int billId,  double amount,  PaymentMode paymentMode,  String? notes,  DateTime paymentDate)?  $default,) {final _that = this;
+switch (_that) {
+case _Payment() when $default != null:
+return $default(_that.id,_that.billId,_that.amount,_that.paymentMode,_that.notes,_that.paymentDate);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
-class _$PaymentImpl implements _Payment {
-  const _$PaymentImpl({
-    required this.id,
-    required this.billId,
-    required this.amount,
-    required this.paymentMode,
-    this.notes,
-    required this.paymentDate,
-  });
 
-  factory _$PaymentImpl.fromJson(Map<String, dynamic> json) =>
-      _$$PaymentImplFromJson(json);
+class _Payment implements Payment {
+  const _Payment({required this.id, required this.billId, required this.amount, required this.paymentMode, this.notes, required this.paymentDate});
+  factory _Payment.fromJson(Map<String, dynamic> json) => _$PaymentFromJson(json);
 
-  @override
-  final int id;
-  @override
-  final int billId;
-  @override
-  final double amount;
-  @override
-  final PaymentMode paymentMode;
-  @override
-  final String? notes;
-  @override
-  final DateTime paymentDate;
+@override final  int id;
+@override final  int billId;
+@override final  double amount;
+@override final  PaymentMode paymentMode;
+@override final  String? notes;
+@override final  DateTime paymentDate;
 
-  @override
-  String toString() {
+/// Create a copy of Payment
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PaymentCopyWith<_Payment> get copyWith => __$PaymentCopyWithImpl<_Payment>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PaymentToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Payment&&(identical(other.id, id) || other.id == id)&&(identical(other.billId, billId) || other.billId == billId)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.paymentMode, paymentMode) || other.paymentMode == paymentMode)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.paymentDate, paymentDate) || other.paymentDate == paymentDate));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,billId,amount,paymentMode,notes,paymentDate);
+}
+
+@override
+String toString() {
     return 'Payment(id: $id, billId: $billId, amount: $amount, paymentMode: $paymentMode, notes: $notes, paymentDate: $paymentDate)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PaymentImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.billId, billId) || other.billId == billId) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.paymentMode, paymentMode) ||
-                other.paymentMode == paymentMode) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.paymentDate, paymentDate) ||
-                other.paymentDate == paymentDate));
-  }
-
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    billId,
-    amount,
-    paymentMode,
-    notes,
-    paymentDate,
-  );
-
-  /// Create a copy of Payment
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PaymentImplCopyWith<_$PaymentImpl> get copyWith =>
-      __$$PaymentImplCopyWithImpl<_$PaymentImpl>(this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$PaymentImplToJson(this);
-  }
 }
 
-abstract class _Payment implements Payment {
-  const factory _Payment({
-    required final int id,
-    required final int billId,
-    required final double amount,
-    required final PaymentMode paymentMode,
-    final String? notes,
-    required final DateTime paymentDate,
-  }) = _$PaymentImpl;
 
-  factory _Payment.fromJson(Map<String, dynamic> json) = _$PaymentImpl.fromJson;
-
-  @override
-  int get id;
-  @override
-  int get billId;
-  @override
-  double get amount;
-  @override
-  PaymentMode get paymentMode;
-  @override
-  String? get notes;
-  @override
-  DateTime get paymentDate;
-
-  /// Create a copy of Payment
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PaymentImplCopyWith<_$PaymentImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$PaymentCopyWith<$Res> implements $PaymentCopyWith<$Res> {
+  factory _$PaymentCopyWith(_Payment value, $Res Function(_Payment) _then) = __$PaymentCopyWithImpl;
+@override @useResult
+$Res call({
+ int id, int billId, double amount, PaymentMode paymentMode, String? notes, DateTime paymentDate
+});
+
+
+
+
+}
+/// @nodoc
+class __$PaymentCopyWithImpl<$Res>
+    implements _$PaymentCopyWith<$Res> {
+  __$PaymentCopyWithImpl(this._self, this._then);
+
+  final _Payment _self;
+  final $Res Function(_Payment) _then;
+
+/// Create a copy of Payment
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? billId = null,Object? amount = null,Object? paymentMode = null,Object? notes = freezed,Object? paymentDate = null,}) {
+  return _then(_Payment(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as int,billId: null == billId ? _self.billId : billId // ignore: cast_nullable_to_non_nullable
+as int,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as double,paymentMode: null == paymentMode ? _self.paymentMode : paymentMode // ignore: cast_nullable_to_non_nullable
+as PaymentMode,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,paymentDate: null == paymentDate ? _self.paymentDate : paymentDate // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+// dart format on

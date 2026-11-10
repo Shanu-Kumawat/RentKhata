@@ -18,7 +18,7 @@ enum LedgerEntryType {
 
 /// A single entry in the tenant ledger.
 @freezed
-class LedgerEntry with _$LedgerEntry {
+abstract class LedgerEntry with _$LedgerEntry {
   const factory LedgerEntry({
     required DateTime date,
     required LedgerEntryType type,
@@ -39,7 +39,7 @@ class LedgerEntry with _$LedgerEntry {
 
 /// A comprehensive statement for a tenant's occupancy.
 @freezed
-class LedgerStatement with _$LedgerStatement {
+abstract class LedgerStatement with _$LedgerStatement {
   const factory LedgerStatement({
     required int occupancyId,
     required String tenantName,

@@ -8,7 +8,7 @@ part 'document.g.dart';
 
 /// Represents a generic document attached to a tenant.
 @freezed
-class Document with _$Document {
+abstract class Document with _$Document {
   const factory Document({
     required int id,
     required int tenantId,

@@ -11,7 +11,7 @@ enum FamilyRelationship { spouse, child, parent, sibling, other }
 
 /// Represents a family member of a tenant.
 @freezed
-class FamilyMember with _$FamilyMember {
+abstract class FamilyMember with _$FamilyMember {
   const factory FamilyMember({
     required int id,
     required int tenantId,

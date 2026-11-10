@@ -5,7 +5,6 @@
 library;
 
 import 'package:drift/drift.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../application/providers/billing_providers.dart';
@@ -39,7 +38,7 @@ Future<void> scheduleAllNotifications(Ref ref) async {
   }
 
   // Load notification settings from database
-  final settings = ref.read(notificationSettingsNotifierProvider);
+  final settings = ref.read(notificationSettingsProvider);
 
   // Wait for settings to load if still loading
   if (settings.isLoading) {
@@ -303,7 +302,7 @@ class NotificationStartupScheduler extends _$NotificationStartupScheduler {
     if (_hasScheduled) return true;
 
     // Wait for settings to load before attempting to schedule
-    final settings = ref.watch(notificationSettingsNotifierProvider);
+    final settings = ref.watch(notificationSettingsProvider);
     if (settings.isLoading) {
       return false; // Still loading, will re-trigger when loaded
     }

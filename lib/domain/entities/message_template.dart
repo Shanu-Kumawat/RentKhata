@@ -11,7 +11,7 @@ enum TemplateType { invoice, receipt }
 
 /// Represents a customizable message template.
 @freezed
-class MessageTemplate with _$MessageTemplate {
+abstract class MessageTemplate with _$MessageTemplate {
   const MessageTemplate._();
 
   const factory MessageTemplate({

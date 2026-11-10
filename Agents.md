@@ -1,86 +1,239 @@
-# RentKhata Coding Agent Guide
+# RentKhata AI Agent & Developer Guide
 
-Welcome, Agent! This guide serves as onboarding context for building, modifying, or debugging the **RentKhata** codebase. Please read this file to understand the architecture, design system, and patterns of this project before starting your task.
-
----
-
-## 📱 Project Overview
-
-**RentKhata** is an offline-first rental management application tailored for Indian landlords. It allows them to track properties, manage rooms, record tenants/occupancies, generate rent bills, configure custom anniversary billing cycles, schedule smart reminders (due, overdue, deposit settlement), and secure the application with a biometric App Lock.
+Welcome, Agent! This guide serves as the single source of truth for architecture, design standards, patterns, and workflows in the **RentKhata** codebase. Read this file carefully before implementing or modifying features.
 
 ---
 
-## 🛠️ Tech Stack & Architecture
+## 1. Project Overview
 
-- **Language**: Dart / Flutter (targeting Android and iOS).
-- **Architecture**: Domain-Driven Design (DDD) split into:
-  - `domain`: Contains entities and repository interfaces.
-  - `data`: Implements database schemas, DAOs, and repository concrete implementations.
-  - `application`: Holds Riverpod providers and application logic.
-  - `presentation`: UI screens, sheets, widgets, and router configurations.
-- **State Management**: [Riverpod](https://pub.dev/packages/flutter_riverpod) using code generation (`@riverpod` annotations, `riverpod_generator`).
-- **Database**: [Drift](https://pub.dev/packages/drift) (SQLite wrapper) for local reactive database storage.
-- **Navigation**: [GoRouter](https://pub.dev/packages/go_router) with paths declared in `lib/presentation/router/app_router.dart`.
-- **Localization**: Standard Flutter `l10n` tool (`l10n.yaml`) with templates in `lib/l10n/app_en.arb` and `lib/l10n/app_hi.arb`.
-- **Animations**: `flutter_animate` for premium fluid UI transitions.
+**RentKhata** is an offline-first rental management app designed for Indian property owners and landlords. Key capabilities:
+
+- Multi-property & room management with real-time occupancy status.
+- Tenant lifecycle tracking, Aadhar/KYC records, and move-in/move-out workflows.
+- Custom anniversary billing cycles (e.g. 15th-to-14th billing) with 31st month-end and leap-year clamping.
+- Smart billing reminders (upcoming, due today, overdue, deposit settlement).
+- Biometric App Lock & local SQLite reactive storage.
 
 ---
 
-## 🎨 Theme & Styling System
+## 2. Tech Stack & Architecture
 
-The application relies on a unified, high-contrast, modern visual palette that supports both light and dark themes.
-
-### 1. App Colors
-Defined in [app_colors.dart](file:///home/shanu/dev/active/rent-khata/lib/core/theme/app_colors.dart), the styling system consists of semantic palettes (`LightPalette`, `DarkBluePalette`, and `DarkGoldPalette`).
-
-- **CRITICAL**: Do **NOT** use hardcoded legacy colors or static values directly. Always prefer theme-aware getters via the `BuildContext`:
-  - `AppColors.primaryOf(context)`: Primary actions, CTAs, and key focus items.
-  - `AppColors.secondaryOf(context)`: Accents, secondary containers, and highlights.
-  - `AppColors.surfaceOf(context)`: Cards, list tiles, and dialog backgrounds.
-  - `AppColors.onSurfaceOf(context)`: Main text and icons overlaying surfaces.
-  - `AppColors.outlineOf(context)`: Borders, dividers, and outlines.
-  - `AppColors.paletteOf(context)`: Complete palette access (headings, border, background).
-
-### 2. Semantic & Financial Color Coding
-Ensure that colors conveying information align with these constants:
-- **Success/Money Received**: `AppColors.success` / `AppColors.moneyReceived` (green)
-- **Warning/Money Pending**: `AppColors.warning` / `AppColors.moneyPending` (yellow)
-- **Error/Money Overdue**: `AppColors.error` / `AppColors.moneyOverdue` (red)
-- **Information**: `AppColors.info` (blue)
-
-### 3. Screen Layout & Overflow Prevention
-To ensure UI elements scale gracefully across smaller devices, foldable screens, or when the system keyboard/view insets are open:
-- Always wrap vertical scrolling layouts inside a `SingleChildScrollView`.
-- When utilizing a `Column` inside a scrollable layout or bottom sheet, set its `mainAxisSize` to `MainAxisSize.min` so it occupies only its required natural space.
-- Keep margins and padding consistent with standard layouts (typically `16.0` or `24.0` spacing).
+- **Language & Framework**: Dart 3.x / Flutter 3.x (Android & iOS).
+- **Architecture**: Domain-Driven Design (DDD):
+  - `lib/domain/`: Pure business entities, value objects, and repository contracts (zero Flutter/UI dependencies).
+  - `lib/data/`: Drift schemas, DAOs, database migrations, and repository implementations.
+  - `lib/application/`: Riverpod providers and application business logic.
+  - `lib/presentation/`: UI screens, bottom sheets, reusable widgets, and router configurations.
+  - `lib/services/`: System integrations (biometrics, PDF generation, image compression, SMS/WhatsApp notifications).
+- **State Management**: [Riverpod 2.x](https://pub.dev/packages/flutter_riverpod) using code generation (`@riverpod`, `riverpod_generator`).
+- **Database**: [Drift](https://pub.dev/packages/drift) (SQLite reactive layer).
+- **Routing**: [GoRouter](https://pub.dev/packages/go_router) declared in `lib/presentation/router/app_router.dart`.
+- **Localization**: Flutter `gen-l10n` (`lib/l10n/app_en.arb`, `lib/l10n/app_hi.arb`).
+- **Icons**: [Phosphor Icons](https://pub.dev/packages/phosphoricons_flutter) (`phosphoricons_flutter`).
+- **Animations**: `flutter_animate` & custom ticker/spring animation wrappers.
 
 ---
 
-## 🔑 Core Technical Concepts
+## 3. Design System & UI Standards
 
-### 1. Database & Code Generation
-- The database schema is defined in `lib/data/database/app_database.dart` and table directories under `lib/data/database/tables/`.
-- If you modify any tables, models, or Riverpod providers, you **MUST** regenerate the generated files using:
-  ```bash
-  flutter pub run build_runner build --delete-conflicting-outputs
-  ```
+RentKhata uses a polished, Apple/fintech-grade design system supporting 3 curated themes:
 
-### 2. Navigation & Safe Contexts
-- In RentKhata, invalidating active Riverpod providers during route changes (e.g., when adding a tenant or generating a bill) causes GoRouter to rebuild the route tree. This can instantly unmount the local screen's `BuildContext`.
-- **Crucial Rule**: To safely trigger global sheets, dialogs, or navigations *after* asynchronous state mutation, do **not** rely solely on `context.mounted`. Instead, resolve and use the global navigation context:
-  ```dart
-  import 'package:rent_khata/presentation/router/app_router.dart';
-  
-  final safeContext = rootNavigatorKey.currentContext;
-  if (safeContext == null || !safeContext.mounted) return;
-  
-  // Show sheets or trigger dialogs using safeContext
-  ```
+1. **Light Theme**: Clean crisp white background (`#FFFFFF`) with Royal Blue brand accent (`#2563EB`).
+2. **Midnight Blue (Default Dark)**: Modern dark navy (`#0A0C16`) with luminous blue accents (`#3580FF`).
+3. **Classic Gold (Optional Dark)**: Warm obsidian stone (`#0C0A09`) with radiant champagne gold (`#E5B869`).
 
-### 3. Localization (l10n)
-- **Do not hardcode user-facing strings** (including Toast/Snackbar notices or Alert titles).
-- Append new string templates to `lib/l10n/app_en.arb` (English) and `lib/l10n/app_hi.arb` (Hindi), then compile the code or run:
-  ```bash
-  flutter gen-l10n
-  ```
-- Access localized strings in code via `AppLocalizations.of(context)!.yourStringKey`.
+---
+
+### A. Dynamic Colors & Theming (`app_colors.dart`)
+
+> [!CAUTION]
+> **NEVER use deprecated static constants** (e.g., `AppColors.error`, `AppColors.warning`, `AppColors.primary`, `AppColors.moneyReceived`). They break dark and gold modes.
+
+Always use the **`BuildContext` extension** or theme getters:
+
+```dart
+import 'package:rent_khata/core/theme/app_colors.dart';
+
+// Brand & Surface
+context.primaryColor       // Dynamic Brand Blue (Royal in Light, Luminous in Dark)
+context.surfaceColor       // Card / surface background
+context.outlineBorder      // Hairline border (Slate 200 in Light, Slate 800 in Dark)
+
+// Typography Contrast
+context.headingColor       // High-contrast text (Slate 900 in Light, White in Dark, Ivory in Gold)
+context.textMuted          // Muted secondary text (Slate 500 in Light, Slate 400 in Dark)
+
+// Dynamic Status & Financial Colors
+context.errorColor         // Overdue / Danger (Crimson in Light, Coral in Dark, Rose in Gold)
+context.errorContainer     // Subtle tint background for error badges
+context.successColor       // Paid / Active (Forest Emerald in Light, Mint in Dark, Sage in Gold)
+context.successContainer   // Subtle tint background for success badges
+context.warningColor       // Pending / Due Soon (Ochre in Light, Honey Amber in Dark)
+context.warningContainer   // Subtle tint background for warning badges
+context.infoColor          // Notice / Brand accent
+context.infoContainer      // Subtle tint background for info badges
+```
+
+---
+
+### B. Standardized 5-Tier Typography (`app_typography.dart`)
+
+RentKhata pairs **Plus Jakarta Sans** (headings & display totals) with **Inter** (UI, body, numbers).
+
+> [!IMPORTANT]
+> **NEVER write raw `TextStyle(...)`**. Always use `context.text...` or `AppTypography`:
+
+```dart
+import 'package:rent_khata/core/theme/app_typography.dart';
+
+// L1: Big Financial Figures / Hero Numbers (Plus Jakarta Sans 28px w800)
+Text('₹45,000', style: context.textHero)
+
+// L2: Page & Section Headers (Plus Jakarta Sans 20px w700)
+Text('Attention Needed', style: context.textSectionTitle)
+
+// L3: Card & Row Titles (Inter 15px w600)
+Text('Room 101 - Rahul Sharma', style: context.textCardTitle)
+
+// L4: Subtitles & Helper Text (Inter 13px w400, automatically muted)
+Text('Rent cycle ends in 3 days', style: context.textBody)
+Text('Electricity reading updated', style: context.textBodyMedium)
+
+// L4: Small Metadata & Timestamps (Inter 12px w500, automatically muted)
+Text('Due on 15 Aug 2026', style: context.textCaption)
+
+// L5: Uppercase Tags & Badges (Inter 10.5px/11.5px w700 tracking)
+Text('COLLECTED THIS MONTH', style: context.textOverline)
+Text('PAID', style: context.textBadge.copyWith(color: context.successColor))
+```
+
+**Golden Rule for Text Hierarchy:**
+
+- Primary Titles ➔ `context.textCardTitle` / `context.textSectionTitle` (uses `headingColor`)
+- Secondary Descriptions ➔ `context.textBody` / `context.textCaption` (uses `textMuted`)
+
+---
+
+### C. Phosphor Icons (`phosphoricons_flutter`)
+
+> [!IMPORTANT]
+> **Do NOT use Material `Icons.*`**. Use `PhosphorIcons.*` across all UI.
+
+Common icon mappings:
+
+- Navigation: `PhosphorIcons.caretRight`, `PhosphorIcons.arrowRight`, `PhosphorIcons.arrowLeft`
+- Financial: `PhosphorIcons.wallet`, `PhosphorIcons.receipt`, `PhosphorIcons.currencyInr`
+- Entities: `PhosphorIcons.buildings`, `PhosphorIcons.door`, `PhosphorIcons.user`, `PhosphorIcons.userPlus`
+- Utilities: `PhosphorIcons.lightning`, `PhosphorIcons.drop`, `PhosphorIcons.wrench`, `PhosphorIcons.house`
+- Actions: `PhosphorIcons.pencilSimple`, `PhosphorIcons.trash`, `PhosphorIcons.shareNetwork`, `PhosphorIcons.phone`
+- Status: `PhosphorIcons.check`, `PhosphorIcons.checkCircle`, `PhosphorIcons.hourglass`, `PhosphorIcons.warning`
+
+---
+
+## 4. Engineering Rules & Best Practices
+
+### Rule 1: Code Generation Workflow
+
+Whenever modifying Riverpod `@riverpod` providers or Drift tables/schemas:
+
+```bash
+flutter pub run build_runner build --delete-conflicting-outputs
+```
+
+### Rule 2: Safe Contexts & Asynchronous Navigation
+
+Invalidating Riverpod providers during route mutations unmounts active screen contexts. **Never** show dialogs or navigate on an unmounted local context after an `await`. Use the global navigator key:
+
+```dart
+import 'package:rent_khata/presentation/router/app_router.dart';
+
+final safeContext = rootNavigatorKey.currentContext;
+if (safeContext == null || !safeContext.mounted) return;
+```
+
+### Rule 3: Localization (l10n)
+
+Never hardcode user-facing strings. Add English templates to `lib/l10n/app_en.arb` and Hindi to `lib/l10n/app_hi.arb`, then run:
+
+```bash
+flutter gen-l10n
+```
+
+Access via `AppLocalizations.of(context)!.stringKey`.
+
+### Rule 4: Defensive UI & Layout Overflow Prevention
+
+- Always wrap scrollable forms or sheets in `SingleChildScrollView` or `ListView`.
+- Bottom sheet columns must set `mainAxisSize: MainAxisSize.min`.
+- All tenant, property, and room titles must include `overflow: TextOverflow.ellipsis` and `maxLines: 1` (or `2`).
+- Format all currency figures using `formatCurrency(amount)` from `lib/core/utils/currency_formatter.dart`.
+
+### Rule 5: Verification Checklist Before Completion
+
+Before marking any task complete:
+
+1. `flutter analyze` must pass with **0 errors and 0 warnings**.
+2. `flutter test` must pass **all unit & widget test suites**.
+
+---
+
+## 5. Anniversary Billing Engine (`BillingCycleService`)
+
+RentKhata uses **anniversary move-in billing cycles**, not standard calendar months:
+
+- If a tenant moves in on **August 15**, their cycle is **Aug 15 – Sep 14** (Cycle 1), **Sep 15 – Oct 14** (Cycle 2).
+- **Month-End Clamping & Anchor Recovery**:
+  - A tenant moving in on **Jan 31** gets **Jan 31 – Feb 28** (or Feb 29 in leap year).
+  - In March, the engine automatically **recovers the 31st anchor** ➔ **Mar 31 – Apr 29**.
+  - In April (30 days), it clamps to **Apr 30 – May 30**, then recovers to **May 31**.
+- Always use `BillingCycleService.fromMoveIn(moveInDate)` or `BillingCycleService.getCycleForDate(...)` when calculating rent periods or due dates. Never calculate dates with naive `DateTime(year, month + 1, day)`.
+
+---
+
+## 6. The 4-Layer Data Pipeline (Adding / Modifying Database Fields)
+
+When adding or modifying any entity field (e.g. adding a field to `Tenant` or `Room`), you **MUST** update all 4 layers in order:
+
+```
+[1. Domain Entity] ──> [2. Drift Table Schema] ──> [3. Repository Impl] ──> [4. Build Runner]
+(lib/domain/entities)   (lib/data/database/tables)  (lib/data/repositories)  (build_runner code-gen)
+```
+
+1. **Domain Entity** (`lib/domain/entities/<entity>.dart`): Add the field to the `@freezed` class.
+2. **Drift Table Schema** (`lib/data/database/tables/<entity>_table.dart`): Add column definition (e.g. `TextColumn get secondaryPhone => text().nullable()();`).
+3. **Repository Implementation** (`lib/data/repositories/<entity>_repository_impl.dart`):
+   - Update `_entityToDomain(...)` to map the Drift column to the domain entity.
+   - Update `_domainToCompanion(...)` or insert/update queries to persist the field.
+4. **Regenerate Code**:
+   ```bash
+   flutter pub run build_runner build --delete-conflicting-outputs
+   ```
+
+---
+
+## 7. Riverpod State Management & Invalidation Rules
+
+RentKhata combines **reactive Drift stream providers** with **computed / family providers**:
+
+- **Auto-Updating Streams**: Providers like `propertiesStreamProvider`, `billsStreamProvider`, and `allRoomsStreamProvider` listen directly to Drift SQLite streams and auto-emit on database writes.
+- **Explicit Invalidation**:
+  - When performing complex mutations (e.g. adding a bill, moving out a tenant, deleting a property), invalidate related computed providers to prevent stale UI:
+    ```dart
+    ref.invalidate(dashboardSummaryProvider);
+    ref.invalidate(unpaidBillsProvider);
+    ref.invalidate(roomDetailProvider(roomId));
+    ref.invalidate(tenantDetailProvider(tenantId));
+    ```
+  - For screens with `AsyncValue` data, always use `.when(data: ..., loading: ..., error: ...)` to handle loading and error states gracefully.
+
+---
+
+## 8. Electricity & Utility Billing Calculation Rules
+
+- **Separate Invoices**: In RentKhata (v6+), rent, electricity, water, and maintenance are issued as distinct `BillType` entities (`BillType.rent`, `BillType.electricity`, etc.).
+- **Meter Reading Validation**:
+  - `electricityCurrReading >= electricityPrevReading`.
+  - `unitsConsumed = electricityCurrReading - electricityPrevReading`.
+  - `electricityCharges = unitsConsumed * electricityRateAtBilling`.
+- **Payment Lifecycle**: `BillStatus.draft` ➔ `BillStatus.sent` ➔ `BillStatus.partial` / `BillStatus.paid` (or `BillStatus.overdue` if `now > dueDate` and `pendingAmount > 0`).
+- Total bill amount must equal `paidAmount + pendingAmount`.

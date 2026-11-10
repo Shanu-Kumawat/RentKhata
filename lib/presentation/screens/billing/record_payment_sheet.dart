@@ -143,7 +143,7 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
 
         final notificationService = LocalNotificationService();
         final notificationSettings = ref.read(
-          notificationSettingsNotifierProvider,
+          notificationSettingsProvider,
         );
 
         await notificationService.showPaymentRecordedConfirmation(

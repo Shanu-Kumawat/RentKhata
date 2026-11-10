@@ -14,10 +14,21 @@ import 'database_provider.dart';
 
 part 'billing_providers.g.dart';
 
+// NOTE: billSettingsProvider and billSettingsStreamProvider are declared
+// manually instead of via @riverpod because riverpod_generator cannot resolve
+// bare drift-generated types in return positions
+// (https://github.com/rrousselGit/riverpod/issues/4323). Names and types match
+// what codegen would produce.
+
+/// Stream bill settings for auto-refresh.
+final billSettingsStreamProvider = StreamProvider<BillSettingsEntity?>((ref) {
+  final db = ref.watch(appDatabaseProvider);
+  return db.select(db.billSettings).watchSingleOrNull();
+});
+
 /// Get bill settings from database.
 /// Returns cached settings, auto-refreshes from stream.
-@riverpod
-Future<BillSettingsEntity> billSettings(Ref ref) async {
+final billSettingsProvider = FutureProvider<BillSettingsEntity>((ref) async {
   // Watch the stream to auto-refresh
   ref.watch(billSettingsStreamProvider);
   final db = ref.watch(appDatabaseProvider);
@@ -38,14 +49,7 @@ Future<BillSettingsEntity> billSettings(Ref ref) async {
     otherUsesDateToDate: false,
     updatedAt: DateTime.now(),
   );
-}
-
-/// Stream bill settings for auto-refresh.
-@riverpod
-Stream<BillSettingsEntity?> billSettingsStream(Ref ref) {
-  final db = ref.watch(appDatabaseProvider);
-  return db.select(db.billSettings).watchSingleOrNull();
-}
+});
 
 /// Check if a bill type should use date-to-date cycles.
 @riverpod

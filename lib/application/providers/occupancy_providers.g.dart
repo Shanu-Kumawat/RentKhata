@@ -6,288 +6,171 @@ part of 'occupancy_providers.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$occupancyHash() => r'd99f9306d01be1cde487d35d346a4020dd9049ef';
-
-/// Copied from Dart SDK
-class _SystemHash {
-  _SystemHash._();
-
-  static int combine(int hash, int value) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + value);
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x0007ffff & hash) << 10));
-    return hash ^ (hash >> 6);
-  }
-
-  static int finish(int hash) {
-    // ignore: parameter_assignments
-    hash = 0x1fffffff & (hash + ((0x03ffffff & hash) << 3));
-    // ignore: parameter_assignments
-    hash = hash ^ (hash >> 11);
-    return 0x1fffffff & (hash + ((0x00003fff & hash) << 15));
-  }
-}
-
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
 /// Get occupancy by ID with room and tenant info.
-///
-/// Copied from [occupancy].
+
 @ProviderFor(occupancy)
-const occupancyProvider = OccupancyFamily();
+final occupancyProvider = OccupancyFamily._();
 
 /// Get occupancy by ID with room and tenant info.
-///
-/// Copied from [occupancy].
-class OccupancyFamily extends Family<AsyncValue<Occupancy?>> {
-  /// Get occupancy by ID with room and tenant info.
-  ///
-  /// Copied from [occupancy].
-  const OccupancyFamily();
 
+final class OccupancyProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Occupancy?>,
+          Occupancy?,
+          FutureOr<Occupancy?>
+        >
+    with $FutureModifier<Occupancy?>, $FutureProvider<Occupancy?> {
   /// Get occupancy by ID with room and tenant info.
-  ///
-  /// Copied from [occupancy].
-  OccupancyProvider call(int occupancyId) {
-    return OccupancyProvider(occupancyId);
+  OccupancyProvider._({
+    required OccupancyFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'occupancyProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$occupancyHash();
+
+  @override
+  String toString() {
+    return r'occupancyProvider'
+        ''
+        '($argument)';
   }
 
+  @$internal
   @override
-  OccupancyProvider getProviderOverride(covariant OccupancyProvider provider) {
-    return call(provider.occupancyId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
+  $FutureProviderElement<Occupancy?> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
 
   @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'occupancyProvider';
-}
-
-/// Get occupancy by ID with room and tenant info.
-///
-/// Copied from [occupancy].
-class OccupancyProvider extends AutoDisposeFutureProvider<Occupancy?> {
-  /// Get occupancy by ID with room and tenant info.
-  ///
-  /// Copied from [occupancy].
-  OccupancyProvider(int occupancyId)
-    : this._internal(
-        (ref) => occupancy(ref as OccupancyRef, occupancyId),
-        from: occupancyProvider,
-        name: r'occupancyProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$occupancyHash,
-        dependencies: OccupancyFamily._dependencies,
-        allTransitiveDependencies: OccupancyFamily._allTransitiveDependencies,
-        occupancyId: occupancyId,
-      );
-
-  OccupancyProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.occupancyId,
-  }) : super.internal();
-
-  final int occupancyId;
-
-  @override
-  Override overrideWith(
-    FutureOr<Occupancy?> Function(OccupancyRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: OccupancyProvider._internal(
-        (ref) => create(ref as OccupancyRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        occupancyId: occupancyId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<Occupancy?> createElement() {
-    return _OccupancyProviderElement(this);
+  FutureOr<Occupancy?> create(Ref ref) {
+    final argument = this.argument as int;
+    return occupancy(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is OccupancyProvider && other.occupancyId == occupancyId;
+    return other is OccupancyProvider && other.argument == argument;
   }
 
   @override
   int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, occupancyId.hashCode);
-
-    return _SystemHash.finish(hash);
+    return argument.hashCode;
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin OccupancyRef on AutoDisposeFutureProviderRef<Occupancy?> {
-  /// The parameter `occupancyId` of this provider.
-  int get occupancyId;
-}
+String _$occupancyHash() => r'd99f9306d01be1cde487d35d346a4020dd9049ef';
 
-class _OccupancyProviderElement
-    extends AutoDisposeFutureProviderElement<Occupancy?>
-    with OccupancyRef {
-  _OccupancyProviderElement(super.provider);
+/// Get occupancy by ID with room and tenant info.
+
+final class OccupancyFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<Occupancy?>, int> {
+  OccupancyFamily._()
+    : super(
+        retry: null,
+        name: r'occupancyProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Get occupancy by ID with room and tenant info.
+
+  OccupancyProvider call(int occupancyId) =>
+      OccupancyProvider._(argument: occupancyId, from: this);
 
   @override
-  int get occupancyId => (origin as OccupancyProvider).occupancyId;
+  String toString() => r'occupancyProvider';
+}
+
+/// Get complete occupancy detail with all related data.
+
+@ProviderFor(occupancyDetail)
+final occupancyDetailProvider = OccupancyDetailFamily._();
+
+/// Get complete occupancy detail with all related data.
+
+final class OccupancyDetailProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<OccupancyDetail?>,
+          OccupancyDetail?,
+          FutureOr<OccupancyDetail?>
+        >
+    with $FutureModifier<OccupancyDetail?>, $FutureProvider<OccupancyDetail?> {
+  /// Get complete occupancy detail with all related data.
+  OccupancyDetailProvider._({
+    required OccupancyDetailFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'occupancyDetailProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$occupancyDetailHash();
+
+  @override
+  String toString() {
+    return r'occupancyDetailProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<OccupancyDetail?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<OccupancyDetail?> create(Ref ref) {
+    final argument = this.argument as int;
+    return occupancyDetail(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is OccupancyDetailProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
 }
 
 String _$occupancyDetailHash() => r'e4333167ecb77a130eb344d1956bb3cfdfa31f9e';
 
 /// Get complete occupancy detail with all related data.
-///
-/// Copied from [occupancyDetail].
-@ProviderFor(occupancyDetail)
-const occupancyDetailProvider = OccupancyDetailFamily();
 
-/// Get complete occupancy detail with all related data.
-///
-/// Copied from [occupancyDetail].
-class OccupancyDetailFamily extends Family<AsyncValue<OccupancyDetail?>> {
-  /// Get complete occupancy detail with all related data.
-  ///
-  /// Copied from [occupancyDetail].
-  const OccupancyDetailFamily();
-
-  /// Get complete occupancy detail with all related data.
-  ///
-  /// Copied from [occupancyDetail].
-  OccupancyDetailProvider call(int occupancyId) {
-    return OccupancyDetailProvider(occupancyId);
-  }
-
-  @override
-  OccupancyDetailProvider getProviderOverride(
-    covariant OccupancyDetailProvider provider,
-  ) {
-    return call(provider.occupancyId);
-  }
-
-  static const Iterable<ProviderOrFamily>? _dependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get dependencies => _dependencies;
-
-  static const Iterable<ProviderOrFamily>? _allTransitiveDependencies = null;
-
-  @override
-  Iterable<ProviderOrFamily>? get allTransitiveDependencies =>
-      _allTransitiveDependencies;
-
-  @override
-  String? get name => r'occupancyDetailProvider';
-}
-
-/// Get complete occupancy detail with all related data.
-///
-/// Copied from [occupancyDetail].
-class OccupancyDetailProvider
-    extends AutoDisposeFutureProvider<OccupancyDetail?> {
-  /// Get complete occupancy detail with all related data.
-  ///
-  /// Copied from [occupancyDetail].
-  OccupancyDetailProvider(int occupancyId)
-    : this._internal(
-        (ref) => occupancyDetail(ref as OccupancyDetailRef, occupancyId),
-        from: occupancyDetailProvider,
+final class OccupancyDetailFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<OccupancyDetail?>, int> {
+  OccupancyDetailFamily._()
+    : super(
+        retry: null,
         name: r'occupancyDetailProvider',
-        debugGetCreateSourceHash: const bool.fromEnvironment('dart.vm.product')
-            ? null
-            : _$occupancyDetailHash,
-        dependencies: OccupancyDetailFamily._dependencies,
-        allTransitiveDependencies:
-            OccupancyDetailFamily._allTransitiveDependencies,
-        occupancyId: occupancyId,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
       );
 
-  OccupancyDetailProvider._internal(
-    super._createNotifier, {
-    required super.name,
-    required super.dependencies,
-    required super.allTransitiveDependencies,
-    required super.debugGetCreateSourceHash,
-    required super.from,
-    required this.occupancyId,
-  }) : super.internal();
+  /// Get complete occupancy detail with all related data.
 
-  final int occupancyId;
+  OccupancyDetailProvider call(int occupancyId) =>
+      OccupancyDetailProvider._(argument: occupancyId, from: this);
 
   @override
-  Override overrideWith(
-    FutureOr<OccupancyDetail?> Function(OccupancyDetailRef provider) create,
-  ) {
-    return ProviderOverride(
-      origin: this,
-      override: OccupancyDetailProvider._internal(
-        (ref) => create(ref as OccupancyDetailRef),
-        from: from,
-        name: null,
-        dependencies: null,
-        allTransitiveDependencies: null,
-        debugGetCreateSourceHash: null,
-        occupancyId: occupancyId,
-      ),
-    );
-  }
-
-  @override
-  AutoDisposeFutureProviderElement<OccupancyDetail?> createElement() {
-    return _OccupancyDetailProviderElement(this);
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return other is OccupancyDetailProvider && other.occupancyId == occupancyId;
-  }
-
-  @override
-  int get hashCode {
-    var hash = _SystemHash.combine(0, runtimeType.hashCode);
-    hash = _SystemHash.combine(hash, occupancyId.hashCode);
-
-    return _SystemHash.finish(hash);
-  }
+  String toString() => r'occupancyDetailProvider';
 }
-
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin OccupancyDetailRef on AutoDisposeFutureProviderRef<OccupancyDetail?> {
-  /// The parameter `occupancyId` of this provider.
-  int get occupancyId;
-}
-
-class _OccupancyDetailProviderElement
-    extends AutoDisposeFutureProviderElement<OccupancyDetail?>
-    with OccupancyDetailRef {
-  _OccupancyDetailProviderElement(super.provider);
-
-  @override
-  int get occupancyId => (origin as OccupancyDetailProvider).occupancyId;
-}
-
-// ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package

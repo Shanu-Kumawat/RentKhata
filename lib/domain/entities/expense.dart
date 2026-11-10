@@ -19,7 +19,7 @@ enum ExpenseCategory {
 
 /// Represents an operational expense.
 @freezed
-class Expense with _$Expense {
+abstract class Expense with _$Expense {
   const factory Expense({
     required int id,
     required double amount,

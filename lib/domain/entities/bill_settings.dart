@@ -8,7 +8,7 @@ part 'bill_settings.g.dart';
 
 /// Represents global bill settings.
 @freezed
-class BillSettingsData with _$BillSettingsData {
+abstract class BillSettingsData with _$BillSettingsData {
   const factory BillSettingsData({
     required int id,
     @Default('INV') String billNumberPrefix,

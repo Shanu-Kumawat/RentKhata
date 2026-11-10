@@ -33,7 +33,7 @@ enum BillingCycleStatus {
 /// Used by the Dashboard's "Attention Needed" section to show
 /// which tenants need bills created and for which bill types.
 @freezed
-class BillingAttentionItem with _$BillingAttentionItem {
+abstract class BillingAttentionItem with _$BillingAttentionItem {
   const BillingAttentionItem._();
 
   const factory BillingAttentionItem({

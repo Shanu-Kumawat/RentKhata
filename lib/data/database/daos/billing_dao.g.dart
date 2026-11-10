@@ -13,4 +13,29 @@ mixin _$BillingDaoMixin on DatabaseAccessor<AppDatabase> {
   $ElectricityRatesTable get electricityRates =>
       attachedDatabase.electricityRates;
   $MeterPhotosTable get meterPhotos => attachedDatabase.meterPhotos;
+  BillingDaoManager get managers => BillingDaoManager(this);
+}
+
+class BillingDaoManager {
+  final _$BillingDaoMixin _db;
+  BillingDaoManager(this._db);
+  $$PropertiesTableTableManager get properties =>
+      $$PropertiesTableTableManager(_db.attachedDatabase, _db.properties);
+  $$RoomsTableTableManager get rooms =>
+      $$RoomsTableTableManager(_db.attachedDatabase, _db.rooms);
+  $$TenantsTableTableManager get tenants =>
+      $$TenantsTableTableManager(_db.attachedDatabase, _db.tenants);
+  $$OccupanciesTableTableManager get occupancies =>
+      $$OccupanciesTableTableManager(_db.attachedDatabase, _db.occupancies);
+  $$BillsTableTableManager get bills =>
+      $$BillsTableTableManager(_db.attachedDatabase, _db.bills);
+  $$PaymentsTableTableManager get payments =>
+      $$PaymentsTableTableManager(_db.attachedDatabase, _db.payments);
+  $$ElectricityRatesTableTableManager get electricityRates =>
+      $$ElectricityRatesTableTableManager(
+        _db.attachedDatabase,
+        _db.electricityRates,
+      );
+  $$MeterPhotosTableTableManager get meterPhotos =>
+      $$MeterPhotosTableTableManager(_db.attachedDatabase, _db.meterPhotos);
 }

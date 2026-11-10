@@ -8,7 +8,7 @@ part 'landlord.g.dart';
 
 /// Represents a landlord's profile.
 @freezed
-class Landlord with _$Landlord {
+abstract class Landlord with _$Landlord {
   const factory Landlord({
     required int id,
     required String name,

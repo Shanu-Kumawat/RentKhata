@@ -101,7 +101,7 @@ class PremiumPermissionSheet extends ConsumerWidget {
       if (context.mounted) {
         if (granted) {
           // Enable all notification settings in the database
-          final notifier = ref.read(notificationSettingsNotifierProvider.notifier);
+          final notifier = ref.read(notificationSettingsProvider.notifier);
           for (final type in NotificationType.values) {
             await notifier.setEnabled(type, true);
           }
@@ -114,7 +114,7 @@ class PremiumPermissionSheet extends ConsumerWidget {
           );
         } else {
           // System permission was denied
-          final notifier = ref.read(notificationSettingsNotifierProvider.notifier);
+          final notifier = ref.read(notificationSettingsProvider.notifier);
           for (final type in NotificationType.values) {
             await notifier.setEnabled(type, false);
           }
@@ -165,7 +165,7 @@ class PremiumPermissionSheet extends ConsumerWidget {
   Future<void> _handleDecline(BuildContext context, WidgetRef ref) async {
     if (variant == PermissionVariant.notifications) {
       // Disable all notification settings
-      final notifier = ref.read(notificationSettingsNotifierProvider.notifier);
+      final notifier = ref.read(notificationSettingsProvider.notifier);
       for (final type in NotificationType.values) {
         await notifier.setEnabled(type, false);
       }

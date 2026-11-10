@@ -6,24 +6,20 @@ part of 'ledger.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-_$LedgerEntryImpl _$$LedgerEntryImplFromJson(Map<String, dynamic> json) =>
-    _$LedgerEntryImpl(
-      date: DateTime.parse(json['date'] as String),
-      type: $enumDecode(_$LedgerEntryTypeEnumMap, json['type']),
-      description: json['description'] as String,
-      debit: (json['debit'] as num).toDouble(),
-      credit: (json['credit'] as num).toDouble(),
-      balance: (json['balance'] as num).toDouble(),
-      billId: (json['billId'] as num?)?.toInt(),
-      billType: $enumDecodeNullable(_$BillTypeEnumMap, json['billType']),
-      paymentId: (json['paymentId'] as num?)?.toInt(),
-      paymentMode: $enumDecodeNullable(
-        _$PaymentModeEnumMap,
-        json['paymentMode'],
-      ),
-    );
+_LedgerEntry _$LedgerEntryFromJson(Map<String, dynamic> json) => _LedgerEntry(
+  date: DateTime.parse(json['date'] as String),
+  type: $enumDecode(_$LedgerEntryTypeEnumMap, json['type']),
+  description: json['description'] as String,
+  debit: (json['debit'] as num).toDouble(),
+  credit: (json['credit'] as num).toDouble(),
+  balance: (json['balance'] as num).toDouble(),
+  billId: (json['billId'] as num?)?.toInt(),
+  billType: $enumDecodeNullable(_$BillTypeEnumMap, json['billType']),
+  paymentId: (json['paymentId'] as num?)?.toInt(),
+  paymentMode: $enumDecodeNullable(_$PaymentModeEnumMap, json['paymentMode']),
+);
 
-Map<String, dynamic> _$$LedgerEntryImplToJson(_$LedgerEntryImpl instance) =>
+Map<String, dynamic> _$LedgerEntryToJson(_LedgerEntry instance) =>
     <String, dynamic>{
       'date': instance.date.toIso8601String(),
       'type': _$LedgerEntryTypeEnumMap[instance.type]!,
@@ -60,44 +56,42 @@ const _$PaymentModeEnumMap = {
   PaymentMode.other: 'other',
 };
 
-_$LedgerStatementImpl _$$LedgerStatementImplFromJson(
-  Map<String, dynamic> json,
-) => _$LedgerStatementImpl(
-  occupancyId: (json['occupancyId'] as num).toInt(),
-  tenantName: json['tenantName'] as String,
-  tenantPhone: json['tenantPhone'] as String,
-  roomNumber: json['roomNumber'] as String,
-  propertyName: json['propertyName'] as String,
-  landlordName: json['landlordName'] as String,
-  landlordPhone: json['landlordPhone'] as String,
-  moveInDate: DateTime.parse(json['moveInDate'] as String),
-  agreementEndDate: json['agreementEndDate'] == null
-      ? null
-      : DateTime.parse(json['agreementEndDate'] as String),
-  statementDate: DateTime.parse(json['statementDate'] as String),
-  entries: (json['entries'] as List<dynamic>)
-      .map((e) => LedgerEntry.fromJson(e as Map<String, dynamic>))
-      .toList(),
-  totalBilled: (json['totalBilled'] as num).toDouble(),
-  totalPaid: (json['totalPaid'] as num).toDouble(),
-  currentBalance: (json['currentBalance'] as num).toDouble(),
-);
+_LedgerStatement _$LedgerStatementFromJson(Map<String, dynamic> json) =>
+    _LedgerStatement(
+      occupancyId: (json['occupancyId'] as num).toInt(),
+      tenantName: json['tenantName'] as String,
+      tenantPhone: json['tenantPhone'] as String,
+      roomNumber: json['roomNumber'] as String,
+      propertyName: json['propertyName'] as String,
+      landlordName: json['landlordName'] as String,
+      landlordPhone: json['landlordPhone'] as String,
+      moveInDate: DateTime.parse(json['moveInDate'] as String),
+      agreementEndDate: json['agreementEndDate'] == null
+          ? null
+          : DateTime.parse(json['agreementEndDate'] as String),
+      statementDate: DateTime.parse(json['statementDate'] as String),
+      entries: (json['entries'] as List<dynamic>)
+          .map((e) => LedgerEntry.fromJson(e as Map<String, dynamic>))
+          .toList(),
+      totalBilled: (json['totalBilled'] as num).toDouble(),
+      totalPaid: (json['totalPaid'] as num).toDouble(),
+      currentBalance: (json['currentBalance'] as num).toDouble(),
+    );
 
-Map<String, dynamic> _$$LedgerStatementImplToJson(
-  _$LedgerStatementImpl instance,
-) => <String, dynamic>{
-  'occupancyId': instance.occupancyId,
-  'tenantName': instance.tenantName,
-  'tenantPhone': instance.tenantPhone,
-  'roomNumber': instance.roomNumber,
-  'propertyName': instance.propertyName,
-  'landlordName': instance.landlordName,
-  'landlordPhone': instance.landlordPhone,
-  'moveInDate': instance.moveInDate.toIso8601String(),
-  'agreementEndDate': instance.agreementEndDate?.toIso8601String(),
-  'statementDate': instance.statementDate.toIso8601String(),
-  'entries': instance.entries,
-  'totalBilled': instance.totalBilled,
-  'totalPaid': instance.totalPaid,
-  'currentBalance': instance.currentBalance,
-};
+Map<String, dynamic> _$LedgerStatementToJson(_LedgerStatement instance) =>
+    <String, dynamic>{
+      'occupancyId': instance.occupancyId,
+      'tenantName': instance.tenantName,
+      'tenantPhone': instance.tenantPhone,
+      'roomNumber': instance.roomNumber,
+      'propertyName': instance.propertyName,
+      'landlordName': instance.landlordName,
+      'landlordPhone': instance.landlordPhone,
+      'moveInDate': instance.moveInDate.toIso8601String(),
+      'agreementEndDate': instance.agreementEndDate?.toIso8601String(),
+      'statementDate': instance.statementDate.toIso8601String(),
+      'entries': instance.entries,
+      'totalBilled': instance.totalBilled,
+      'totalPaid': instance.totalPaid,
+      'currentBalance': instance.currentBalance,
+    };

@@ -8,7 +8,7 @@ part 'meter_photo.g.dart';
 
 /// Represents a meter reading photo attached to a bill.
 @freezed
-class MeterPhoto with _$MeterPhoto {
+abstract class MeterPhoto with _$MeterPhoto {
   const factory MeterPhoto({
     required int id,
     required int billId,

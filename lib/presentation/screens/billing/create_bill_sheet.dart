@@ -842,7 +842,7 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
         // Trigger notifications
         final notificationService = LocalNotificationService();
         final notificationSettings = ref.read(
-          notificationSettingsNotifierProvider,
+          notificationSettingsProvider,
         );
 
         // Get the created bill to schedule notifications

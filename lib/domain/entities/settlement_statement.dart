@@ -4,7 +4,7 @@ part 'settlement_statement.freezed.dart';
 part 'settlement_statement.g.dart';
 
 @freezed
-class SettlementBillDeduction with _$SettlementBillDeduction {
+abstract class SettlementBillDeduction with _$SettlementBillDeduction {
   const factory SettlementBillDeduction({
     required String billTypeLabel,
     required String period,
@@ -16,7 +16,7 @@ class SettlementBillDeduction with _$SettlementBillDeduction {
 }
 
 @freezed
-class SettlementStatement with _$SettlementStatement {
+abstract class SettlementStatement with _$SettlementStatement {
   const factory SettlementStatement({
     required int occupancyId,
     required String tenantName,
