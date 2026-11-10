@@ -110,10 +110,16 @@ class TenantDao extends DatabaseAccessor<AppDatabase> with _$TenantDaoMixin {
   Future<List<OccupancyEntity>> getOccupanciesForRoom(int roomId) =>
       (select(occupancies)..where((o) => o.roomId.equals(roomId))).get();
 
-  /// Get active occupancy for a room
+  /// Get active occupancy for a room.
+  ///
+  /// Defensive: legacy databases may contain more than one active occupancy
+  /// for a room (pre-guard data). Prefer the most recent one instead of
+  /// throwing on multiple rows.
   Future<OccupancyEntity?> getActiveOccupancyForRoom(int roomId) =>
       (select(occupancies)
-            ..where((o) => o.roomId.equals(roomId) & o.isActive.equals(true)))
+            ..where((o) => o.roomId.equals(roomId) & o.isActive.equals(true))
+            ..orderBy([(o) => OrderingTerm.desc(o.moveInDate)])
+            ..limit(1))
           .getSingleOrNull();
 
   /// Get all active occupancies

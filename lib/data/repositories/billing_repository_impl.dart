@@ -249,6 +249,18 @@ class BillingRepositoryImpl implements BillingRepository {
     DateTime? periodStartDate,
     DateTime? periodEndDate,
   }) async {
+    // Negative amounts are always an input error (e.g. an unhandled meter
+    // rollover) and would poison payment-status math — a negative bill is
+    // instantly "paid" by any payment >= its amount.
+    if (amount < 0) {
+      throw ArgumentError.value(
+        amount,
+        'amount',
+        'Bill amount cannot be negative. Handle meter rollovers before '
+        'creating the bill.',
+      );
+    }
+
     // Generate bill number
     final billNumber = await _billingDao.generateBillNumber(
       billingMonth,

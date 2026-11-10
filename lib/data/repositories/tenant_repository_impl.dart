@@ -351,6 +351,17 @@ class TenantRepositoryImpl implements TenantRepository {
     DateTime? billingStartDate,
     DateTime? agreementEndDate,
   }) async {
+    // Guard: a room can only have one active occupancy. Without this a
+    // double move-in silently corrupts every downstream lookup
+    // (getActiveOccupancyForRoom expects a single row).
+    final existing = await _tenantDao.getActiveOccupancyForRoom(roomId);
+    if (existing != null) {
+      throw StateError(
+        'Room $roomId already has an active occupancy (id ${existing.id}). '
+        'End the current occupancy before moving in a new tenant.',
+      );
+    }
+
     final occupancy = OccupanciesCompanion(
       roomId: Value(roomId),
       tenantId: Value(tenantId),

@@ -317,7 +317,7 @@ class BillingDao extends DatabaseAccessor<AppDatabase> with _$BillingDaoMixin {
     final paidAmount = await getTotalPaidForBill(billId);
     BillStatus newStatus;
 
-    if (paidAmount >= bill.amount) {
+    if (bill.amount > 0 && paidAmount >= bill.amount) {
       newStatus = BillStatus.paid;
     } else if (paidAmount > 0) {
       newStatus = BillStatus.partial;
