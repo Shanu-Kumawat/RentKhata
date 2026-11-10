@@ -50,3 +50,4 @@ android/app/google-services.json
 # Signing material
 *.jks
 *.keystore
+android/build/

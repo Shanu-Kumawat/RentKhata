@@ -65,7 +65,7 @@ class _BillDetailContent extends ConsumerWidget {
     final landlordAsync = ref.watch(landlordProvider);
 
     // Extract landlord info
-    final landlord = landlordAsync.valueOrNull;
+    final landlord = landlordAsync.value;
     final landlordName = landlord?.name;
     final landlordPhone = landlord?.phone;
     final landlordUpi = landlord?.upiId;
