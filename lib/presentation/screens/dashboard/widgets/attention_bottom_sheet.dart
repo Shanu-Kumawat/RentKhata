@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:rent_khata/l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:rent_khata/l10n/app_localizations.dart';
 import '../../../../domain/entities/billing_status.dart';
 import '../../../../domain/entities/bill.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 
 class AttentionBottomSheet extends StatelessWidget {
   final List<BillingAttentionItem> attentionItems;
@@ -12,6 +14,9 @@ class AttentionBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -21,9 +26,7 @@ class AttentionBottomSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+              color: theme.colorScheme.outlineVariant,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -33,23 +36,26 @@ class AttentionBottomSheet extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
-                    color: Colors.blue.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
+                    color: theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.05),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: theme.colorScheme.outlineVariant,
+                      width: 1,
+                    ),
                   ),
-                  child: const Icon(
-                    Icons.receipt_long_outlined,
-                    color: Colors.blue,
-                    size: 20,
+                  child: Icon(
+                    PhosphorIcons.receipt,
+                    color: theme.colorScheme.onSurfaceVariant,
+                    size: 19,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Text(
                   'Pending Invoices',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: AppTypography.sectionTitle(color: theme.colorScheme.onSurface),
                 ),
               ],
             ),
@@ -57,10 +63,11 @@ class AttentionBottomSheet extends StatelessWidget {
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              'Select a tenant below to generate their upcoming or overdue bill.',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.onSurfaceVariant,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Select a tenant below to generate their upcoming or overdue bill.',
+                style: AppTypography.body(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
           ),
@@ -89,25 +96,22 @@ class _BillingAttentionTile extends StatelessWidget {
   const _BillingAttentionTile({required this.item});
 
   IconData _getBillIcon(BillType type) => switch (type) {
-    BillType.rent => Icons.home_outlined,
-    BillType.electricity => Icons.bolt_outlined,
-    BillType.water => Icons.water_drop_outlined,
-    BillType.maintenance => Icons.build_outlined,
-    BillType.other => Icons.receipt_outlined,
+    BillType.rent => PhosphorIcons.house,
+    BillType.electricity => PhosphorIcons.lightning,
+    BillType.water => PhosphorIcons.drop,
+    BillType.maintenance => PhosphorIcons.wrench,
+    BillType.other => PhosphorIcons.receipt,
   };
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     final statusColor = switch (item.status) {
-      BillingCycleStatus.overdue => Theme.of(context).colorScheme.error,
-      BillingCycleStatus.dueSoon => Colors.amber.shade600,
-      BillingCycleStatus.pending => Colors.grey.shade500,
-      BillingCycleStatus.upToDate => Colors.transparent,
-    };
-    final statusTextColor = switch (item.status) {
-      BillingCycleStatus.overdue => Theme.of(context).colorScheme.error,
-      BillingCycleStatus.dueSoon => Colors.amber.shade800,
-      BillingCycleStatus.pending => Colors.grey.shade700,
+      BillingCycleStatus.overdue => AppColors.errorOf(context),
+      BillingCycleStatus.dueSoon => AppColors.warningOf(context),
+      BillingCycleStatus.pending => theme.colorScheme.onSurfaceVariant,
       BillingCycleStatus.upToDate => Colors.transparent,
     };
 
@@ -123,31 +127,32 @@ class _BillingAttentionTile extends StatelessWidget {
         );
       },
       leading: Container(
-        padding: const EdgeInsets.all(8),
+        width: 36,
+        height: 36,
         decoration: BoxDecoration(
-          color: statusColor.withValues(alpha: 0.15),
-          shape: BoxShape.circle,
+          color: statusColor.withValues(alpha: isDark ? 0.14 : 0.1),
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(
+            color: statusColor.withValues(alpha: isDark ? 0.25 : 0.18),
+            width: 1,
+          ),
         ),
         child: Icon(
           _getBillIcon(item.billType),
           color: statusColor,
-          size: 20,
+          size: 18,
         ),
       ),
       title: Text(
         'Room ${item.roomNumber} - ${item.tenantName}',
-        style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+        style: AppTypography.cardTitle(color: theme.colorScheme.onSurface),
         overflow: TextOverflow.ellipsis,
       ),
       subtitle: Text(
         item.dueDescription(AppLocalizations.of(context)!),
-        style: TextStyle(
-          fontSize: 12,
-          color: statusTextColor,
-          fontWeight: FontWeight.w500,
-        ),
+        style: AppTypography.caption(color: statusColor),
       ),
-      trailing: OutlinedButton(
+      trailing: FilledButton.tonal(
         onPressed: () {
           Navigator.pop(context);
           context.push(
@@ -157,18 +162,16 @@ class _BillingAttentionTile extends StatelessWidget {
             '&billType=${item.billType.name}',
           );
         },
-        style: OutlinedButton.styleFrom(
+        style: FilledButton.styleFrom(
           visualDensity: VisualDensity.compact,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          foregroundColor: Colors.blue,
-          side: BorderSide(color: Colors.blue.withValues(alpha: 0.5)),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
           ),
         ),
-        child: const Text(
+        child: Text(
           'Create',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: AppTypography.badge(),
         ),
       ),
     );

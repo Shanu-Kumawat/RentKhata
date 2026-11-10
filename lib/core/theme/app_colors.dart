@@ -1,66 +1,53 @@
-/// App color palettes for RentKhata.
-///
-/// Defines semantic color palettes for light and dark themes.
-/// Each palette follows a consistent structure:
-/// - heading:    headings, titles, important text
-/// - primary:    primary buttons, CTAs, active elements
-/// - secondary:  cards, containers, secondary surfaces
-/// - border:     borders, dividers, outlines
-/// - bodyText:   body text, labels, helper text
-/// - background: scaffold / app background
+/// Centralized color palettes and theme-aware color system for RentKhata.
 library;
 
 import 'package:flutter/material.dart';
 
-/// Base class for color palettes with semantic color roles.
+/// Semantic contract for app color palettes.
 abstract class AppPalette {
-  /// Headings, titles, important text
+  /// Headings, titles, high-emphasis text
   Color get heading;
 
-  /// Primary buttons, CTAs, active elements
+  /// Primary brand actions and CTAs
   Color get primary;
 
-  /// Cards, containers, secondary surfaces
+  /// Secondary containers and elevated surfaces
   Color get secondary;
 
-  /// Borders, dividers, outlines
+  /// Borders, outlines, and dividers
   Color get border;
 
-  /// Body text, labels, helper text
+  /// Secondary body text, subtitles, and labels
   Color get bodyText;
 
-  /// Scaffold / app background
+  /// Scaffold background
   Color get background;
 }
 
-/// Light theme color palette.
-///
-/// A clean, professional palette with subtle blues and high contrast text.
+/// Clean light theme palette with high-contrast royal blue brand accents.
 class LightPalette implements AppPalette {
   const LightPalette();
 
   @override
-  Color get heading => const Color(0xFF002055);
+  Color get heading => const Color(0xFF0F172A); // Slate 900
 
   @override
-  Color get primary => const Color(0xFF756EF3);
+  Color get primary => const Color(0xFF2563EB); // Royal Brand Blue (4.6:1 WCAG AA)
 
   @override
-  Color get secondary => const Color(0xFFD1E2FE);
+  Color get secondary => const Color(0xFFEFF6FF); // Soft Sky tint
 
   @override
-  Color get border => const Color(0xFFE9F1FF);
+  Color get border => const Color(0xFFE2E8F0); // Slate 200 Hairline
 
   @override
-  Color get bodyText => const Color(0xFF848A94);
+  Color get bodyText => const Color(0xFF64748B); // Slate 500
 
   @override
   Color get background => const Color(0xFFFFFFFF);
 }
 
-/// Dark theme color palette with blue accent (default dark theme).
-///
-/// A modern dark palette with vibrant blue accents.
+/// Modern dark palette with luminous blue brand accents.
 class DarkBluePalette implements AppPalette {
   const DarkBluePalette();
 
@@ -68,181 +55,292 @@ class DarkBluePalette implements AppPalette {
   Color get heading => const Color(0xFFFFFFFF);
 
   @override
-  Color get primary => const Color(0xFF3580FF);
+  Color get primary => const Color(0xFF3580FF); // Luminous Brand Blue
 
   @override
-  Color get secondary => const Color(0xFF142545);
+  Color get secondary => const Color(0xFF131827); // Dark Slate Container
 
   @override
-  Color get border => const Color(0xFF191D30);
+  Color get border => const Color(0xFF1E293B); // Slate 800 Hairline
 
   @override
-  Color get bodyText => const Color(0xFF848A94);
+  Color get bodyText => const Color(0xFF94A3B8); // Slate 400
 
   @override
   Color get background => const Color(0xFF0A0C16);
 }
 
-/// Dark theme color palette with gold/beige accent (optional).
-///
-/// A warm dark palette with elegant gold tones.
+/// Luxury dark palette with champagne gold on warm obsidian stone.
 class DarkGoldPalette implements AppPalette {
   const DarkGoldPalette();
 
   @override
-  Color get heading => const Color(0xFFFFFFFF);
+  Color get heading => const Color(0xFFFAFAF9); // Warm Ivory White
 
   @override
-  Color get primary => const Color(0xFFC5A059);
+  Color get primary => const Color(0xFFE5B869); // Radiant Champagne Gold
 
   @override
-  Color get secondary => const Color(0xFF242934);
+  Color get secondary => const Color(0xFF1C1917); // Warm Stone 900 Container
 
   @override
-  Color get border => const Color(0xFF191D30);
+  Color get border => const Color(0xFF292524); // Warm Stone 800 Hairline
 
   @override
-  Color get bodyText => const Color(0xFF848A94);
+  Color get bodyText => const Color(0xFFA8A29E); // Warm Stone 400
 
   @override
-  Color get background => const Color(0xFF000714);
+  Color get background => const Color(0xFF0C0A09); // Warm Obsidian Stone 950
 }
 
-/// Centralized access to app color palettes.
+/// Central access point for color tokens and theme-aware status getters.
 class AppColors {
   AppColors._();
 
-  /// Light theme palette instance.
   static const AppPalette light = LightPalette();
-
-  /// Dark theme palette instance (blue accent - default).
   static const AppPalette dark = DarkBluePalette();
-
-  /// Optional dark theme with gold/beige accent.
   static const AppPalette darkGold = DarkGoldPalette();
 
   // ─────────────────────────────────────────────────────────────────────────
-  // Theme-aware color getters
-  // Use these with BuildContext to get proper theme-aware colors.
+  // Theme-Aware Token Getters
   // ─────────────────────────────────────────────────────────────────────────
 
-  /// Get the current palette based on theme brightness.
+  /// Current active palette based on brightness and primary accent.
   static AppPalette paletteOf(BuildContext context) {
-    final brightness = Theme.of(context).brightness;
-    return brightness == Brightness.dark ? dark : light;
+    final theme = Theme.of(context);
+    if (theme.brightness != Brightness.dark) return light;
+    if (theme.colorScheme.primary == darkGold.primary) return darkGold;
+    return dark;
   }
 
-  /// Primary accent color (theme-aware).
+  /// Primary brand accent color.
   static Color primaryOf(BuildContext context) =>
       Theme.of(context).colorScheme.primary;
 
-  /// Secondary color (theme-aware).
+  /// Secondary container color.
   static Color secondaryOf(BuildContext context) =>
       Theme.of(context).colorScheme.secondary;
 
-  /// Surface color (theme-aware).
+  /// Surface background color.
   static Color surfaceOf(BuildContext context) =>
       Theme.of(context).colorScheme.surface;
 
-  /// On-surface color for text/icons (theme-aware).
+  /// Primary high-contrast text color (headings, titles).
   static Color onSurfaceOf(BuildContext context) =>
       Theme.of(context).colorScheme.onSurface;
 
-  /// Outline color for borders (theme-aware).
+  /// Secondary muted text color (subtitles, body, captions).
+  static Color onSurfaceVariantOf(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurfaceVariant;
+
+  /// Hairline outline and border color.
   static Color outlineOf(BuildContext context) =>
       Theme.of(context).colorScheme.outline;
 
   // ─────────────────────────────────────────────────────────────────────────
-  // Legacy color constants (backwards compatibility - PREFER THEME-AWARE)
-  // WARNING: These return LIGHT theme colors. Use the getters above instead.
+  // Theme-Aware Dynamic Status Engine
   // ─────────────────────────────────────────────────────────────────────────
 
-  /// Primary accent color (from light palette).
-  /// @Deprecated Use primaryOf(context) instead for theme-aware colors.
-  static const Color primary = Color(0xFF756EF3);
+  static bool _isGold(BuildContext context) =>
+      Theme.of(context).colorScheme.primary == darkGold.primary;
 
-  /// Lighter variant of primary for dark theme accents.
+  /// Error foreground (Crimson in Light, Coral in Dark, Rose in Gold).
+  static Color errorOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFFB91C1C);
+    }
+    return _isGold(context)
+        ? const Color(0xFFFB7185)
+        : const Color(0xFFF87171);
+  }
+
+  /// Error background tint container.
+  static Color errorContainerOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFFFEF2F2);
+    }
+    return _isGold(context)
+        ? const Color(0xFF291216)
+        : const Color(0xFF271317);
+  }
+
+  /// Success foreground (Emerald in Light, Mint in Dark, Sage in Gold).
+  static Color successOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFF15803D);
+    }
+    return _isGold(context)
+        ? const Color(0xFF34D399)
+        : const Color(0xFF4ADE80);
+  }
+
+  /// Success background tint container.
+  static Color successContainerOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFFF0FDF4);
+    }
+    return _isGold(context)
+        ? const Color(0xFF10241A)
+        : const Color(0xFF0E2419);
+  }
+
+  /// Warning foreground (Ochre in Light, Honey Amber in Dark/Gold).
+  static Color warningOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFFB45309);
+    }
+    return const Color(0xFFFBBF24);
+  }
+
+  /// Warning background tint container.
+  static Color warningContainerOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFFFFFBEB);
+    }
+    return _isGold(context)
+        ? const Color(0xFF281E0C)
+        : const Color(0xFF261D0F);
+  }
+
+  /// Info foreground (Royal Blue in Light, Sky Blue in Dark, Gold in Gold).
+  static Color infoOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFF1D4ED8);
+    }
+    return _isGold(context)
+        ? const Color(0xFFE5B869)
+        : const Color(0xFF60A5FA);
+  }
+
+  /// Info background tint container.
+  static Color infoContainerOf(BuildContext context) {
+    if (Theme.of(context).brightness != Brightness.dark) {
+      return const Color(0xFFEFF6FF);
+    }
+    return _isGold(context)
+        ? const Color(0xFF251E11)
+        : const Color(0xFF0F1E36);
+  }
+
+  // ─────────────────────────────────────────────────────────────────────────
+  // Deprecated Legacy Constants (Maintained for Backward Compatibility)
+  // ─────────────────────────────────────────────────────────────────────────
+
+  @Deprecated('Use AppColors.primaryOf(context) or context.primaryColor instead')
+  static const Color primary = Color(0xFF2563EB);
+
+  @Deprecated('Use AppColors.primaryOf(context) instead')
   static const Color primaryLight = Color(0xFF3580FF);
 
-  /// Darker variant of primary.
-  static const Color primaryDark = Color(0xFF5A54D8);
+  @Deprecated('Use AppColors.primaryOf(context) instead')
+  static const Color primaryDark = Color(0xFF1D4ED8);
 
-  /// Secondary accent color (emerald for success states).
+  @Deprecated('Use AppColors.secondaryOf(context) instead')
   static const Color secondary = Color(0xFF10B981);
 
-  /// Lighter secondary variant.
+  @Deprecated('Use AppColors.secondaryOf(context) instead')
   static const Color secondaryLight = Color(0xFF34D399);
 
-  /// Darker secondary variant.
+  @Deprecated('Use AppColors.secondaryOf(context) instead')
   static const Color secondaryDark = Color(0xFF059669);
 
-  /// Surface color (cards, containers).
-  /// @Deprecated Use surfaceOf(context) instead.
+  @Deprecated('Use AppColors.surfaceOf(context) instead')
   static const Color surface = Color(0xFFFFFFFF);
 
-  /// Variant surface color (input fields, subtle backgrounds).
-  /// @Deprecated Use Theme.of(context).colorScheme.surfaceContainerHighest.
-  static const Color surfaceVariant = Color(0xFFD1E2FE);
+  @Deprecated('Use AppColors.secondaryOf(context) instead')
+  static const Color surfaceVariant = Color(0xFFEFF6FF);
 
-  /// Text on surface.
-  /// @Deprecated Use onSurfaceOf(context) instead.
-  static const Color onSurface = Color(0xFF002055);
+  @Deprecated('Use AppColors.onSurfaceOf(context) or context.headingColor instead')
+  static const Color onSurface = Color(0xFF0F172A);
 
-  /// Text on surface variant (labels, helper text).
-  /// @Deprecated Use Theme.of(context).colorScheme.onSurfaceVariant.
-  static const Color onSurfaceVariant = Color(0xFF848A94);
+  @Deprecated('Use AppColors.onSurfaceVariantOf(context) or context.textMuted instead')
+  static const Color onSurfaceVariant = Color(0xFF64748B);
 
-  /// Light mode background.
+  @Deprecated('Use AppColors.surfaceOf(context) instead')
   static const Color background = Color(0xFFFFFFFF);
 
-  /// Dark mode surface.
-  static const Color surfaceDark = Color(0xFF142545);
+  @Deprecated('Use AppColors.surfaceOf(context) instead')
+  static const Color surfaceDark = Color(0xFF131827);
 
-  /// Dark mode surface variant.
-  static const Color surfaceVariantDark = Color(0xFF191D30);
+  @Deprecated('Use AppColors.outlineOf(context) instead')
+  static const Color surfaceVariantDark = Color(0xFF1E293B);
 
-  /// Dark mode background.
+  @Deprecated('Use AppColors.surfaceOf(context) instead')
   static const Color backgroundDark = Color(0xFF0A0C16);
 
-  // ─────────────────────────────────────────────────────────────────────────
-  // Semantic colors (theme-independent)
-  // ─────────────────────────────────────────────────────────────────────────
+  @Deprecated('Use AppColors.successOf(context) or context.successColor instead')
+  static const Color success = Color(0xFF15803D);
 
-  /// Success indicator color.
-  static const Color success = Color(0xFF22C55E);
+  @Deprecated('Use AppColors.warningOf(context) or context.warningColor instead')
+  static const Color warning = Color(0xFFB45309);
 
-  /// Warning indicator color.
-  static const Color warning = Color(0xFFF59E0B);
+  @Deprecated('Use AppColors.errorOf(context) or context.errorColor instead')
+  static const Color error = Color(0xFFB91C1C);
 
-  /// Error indicator color.
-  static const Color error = Color(0xFFEF4444);
+  @Deprecated('Use AppColors.infoOf(context) or context.infoColor instead')
+  static const Color info = Color(0xFF1D4ED8);
 
-  /// Informational indicator color.
-  static const Color info = Color(0xFF3B82F6);
-
-  // ─────────────────────────────────────────────────────────────────────────
-  // High contrast semantic colors (for text on light backgrounds)
-  // ─────────────────────────────────────────────────────────────────────────
-
-  /// Success text color with high contrast.
+  @Deprecated('Use AppColors.successOf(context) instead')
   static const Color successText = Color(0xFF15803D);
 
-  /// Warning text color with high contrast.
+  @Deprecated('Use AppColors.warningOf(context) instead')
   static const Color warningText = Color(0xFFB45309);
 
-  /// Error text color with high contrast.
+  @Deprecated('Use AppColors.errorOf(context) instead')
   static const Color errorText = Color(0xFFB91C1C);
 
-  // ─────────────────────────────────────────────────────────────────────────
-  // Financial indicators
-  // ─────────────────────────────────────────────────────────────────────────
+  @Deprecated('Use AppColors.successOf(context) instead')
+  static const Color moneyReceived = Color(0xFF15803D);
 
-  /// Color for received/collected money.
-  static const Color moneyReceived = Color(0xFF22C55E);
+  @Deprecated('Use AppColors.warningOf(context) instead')
+  static const Color moneyPending = Color(0xFFB45309);
 
-  /// Color for pending payments.
-  static const Color moneyPending = Color(0xFFF59E0B);
-
-  /// Color for overdue payments.
-  static const Color moneyOverdue = Color(0xFFEF4444);
+  @Deprecated('Use AppColors.errorOf(context) instead')
+  static const Color moneyOverdue = Color(0xFFB91C1C);
 }
+
+/// Ergonomic BuildContext extension for effortless theme-aware color access.
+extension AppColorsContextExtension on BuildContext {
+  /// Active palette instance
+  AppPalette get palette => AppColors.paletteOf(this);
+
+  /// Primary brand color
+  Color get primaryColor => AppColors.primaryOf(this);
+
+  /// Card / container surface background
+  Color get surfaceColor => AppColors.surfaceOf(this);
+
+  /// High-contrast heading and title text color
+  Color get headingColor => AppColors.onSurfaceOf(this);
+
+  /// Muted secondary text color (subtitles, body, helper)
+  Color get textMuted => AppColors.onSurfaceVariantOf(this);
+
+  /// Hairline border and divider color
+  Color get outlineBorder => AppColors.outlineOf(this);
+
+  /// Dynamic error / overdue status color
+  Color get errorColor => AppColors.errorOf(this);
+
+  /// Dynamic error container background
+  Color get errorContainer => AppColors.errorContainerOf(this);
+
+  /// Dynamic success / paid status color
+  Color get successColor => AppColors.successOf(this);
+
+  /// Dynamic success container background
+  Color get successContainer => AppColors.successContainerOf(this);
+
+  /// Dynamic warning / due soon status color
+  Color get warningColor => AppColors.warningOf(this);
+
+  /// Dynamic warning container background
+  Color get warningContainer => AppColors.warningContainerOf(this);
+
+  /// Dynamic info status color
+  Color get infoColor => AppColors.infoOf(this);
+
+  /// Dynamic info container background
+  Color get infoContainer => AppColors.infoContainerOf(this);
+}
+

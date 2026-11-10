@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import '../../../../core/theme/app_typography.dart';
+import '../../../../core/theme/app_colors.dart';
 
 /// Extremely polished, minimalist Apple-style success card.
 class PremiumSuccessCard extends StatelessWidget {
@@ -15,42 +18,43 @@ class PremiumSuccessCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     return Container(
           width: double.infinity,
           decoration: BoxDecoration(
             color: theme.colorScheme.surface,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.03),
+                color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.03),
                 blurRadius: 24,
                 offset: const Offset(0, 8),
               ),
             ],
             border: Border.all(
-              color: theme.colorScheme.outline.withValues(alpha: 0.1),
-              width: 0.5,
+              color: theme.colorScheme.outlineVariant,
+              width: 1,
             ),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: Row(
               children: [
                 // Elegant check icon
                 Container(
-                  width: 52,
-                  height: 52,
+                  width: 44,
+                  height: 44,
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                    color: AppColors.successOf(context).withValues(alpha: isDark ? 0.14 : 0.1),
                     shape: BoxShape.circle,
                   ),
                   child: Center(
                     child:
                         Icon(
-                          Icons.check_rounded,
-                          color: theme.colorScheme.primary,
-                          size: 28,
+                          PhosphorIcons.check,
+                          color: AppColors.successOf(context),
+                          size: 22,
                         ).animate().scale(
                           begin: const Offset(0, 0),
                           end: const Offset(1, 1),
@@ -66,19 +70,12 @@ class PremiumSuccessCard extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.3,
-                          color: theme.colorScheme.onSurface,
-                        ),
+                        style: AppTypography.cardTitle(color: theme.colorScheme.onSurface),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         subtitle,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                          height: 1.4,
-                        ),
+                        style: AppTypography.body(color: theme.colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -113,27 +110,28 @@ class PremiumActionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.02),
+            color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.02),
             blurRadius: 40,
             offset: const Offset(0, 10),
           ),
         ],
         border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.1),
-          width: 0.5,
+          color: theme.colorScheme.outlineVariant,
+          width: 1,
         ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(24),
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -170,12 +168,12 @@ class PremiumActionCard extends StatelessWidget {
 
                 // Content
                 Padding(
-                  padding: const EdgeInsets.all(40.0),
+                  padding: const EdgeInsets.all(32.0),
                   child: Column(
                     children: [
                       // Very clean, modern icon presentation
                       Container(
-                        padding: const EdgeInsets.all(24),
+                        padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: theme.colorScheme.surface,
                           shape: BoxShape.circle,
@@ -205,15 +203,11 @@ class PremiumActionCard extends StatelessWidget {
                         duration: 800.ms,
                         curve: Curves.elasticOut,
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 24),
 
                       Text(
                             title,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: -0.7,
-                              color: theme.colorScheme.onSurface,
-                            ),
+                            style: AppTypography.hero(color: theme.colorScheme.onSurface),
                             textAlign: TextAlign.center,
                           )
                           .animate()
@@ -224,15 +218,13 @@ class PremiumActionCard extends StatelessWidget {
                             curve: Curves.easeOutQuart,
                           ),
 
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 8),
 
                       Text(
                             subtitle,
                             textAlign: TextAlign.center,
-                            style: theme.textTheme.bodyMedium?.copyWith(
+                            style: AppTypography.body(
                               color: theme.colorScheme.onSurfaceVariant,
-                              height: 1.6,
-                              fontSize: 15,
                             ),
                           )
                           .animate()
@@ -243,7 +235,7 @@ class PremiumActionCard extends StatelessWidget {
                             curve: Curves.easeOutQuart,
                           ),
 
-                      const SizedBox(height: 40),
+                      const SizedBox(height: 32),
 
                       // Premium subtle button
                       Container(
@@ -263,8 +255,8 @@ class PremiumActionCard extends StatelessWidget {
                               onPressed: onAction,
                               style: FilledButton.styleFrom(
                                 padding: const EdgeInsets.symmetric(
-                                  horizontal: 32,
-                                  vertical: 20,
+                                  horizontal: 28,
+                                  vertical: 16,
                                 ),
                                 elevation: 0,
                                 shape: RoundedRectangleBorder(
@@ -276,14 +268,11 @@ class PremiumActionCard extends StatelessWidget {
                                 children: [
                                   Text(
                                     actionLabel,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.w700,
-                                      fontSize: 16,
-                                    ),
+                                    style: AppTypography.cardTitle(color: Colors.white),
                                   ),
                                   const SizedBox(width: 8),
                                   const Icon(
-                                    Icons.arrow_forward_rounded,
+                                    PhosphorIcons.arrowRight,
                                     size: 18,
                                   ),
                                 ],

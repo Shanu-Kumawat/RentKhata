@@ -2,15 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
+import 'package:reel_text/reel_text.dart';
+import 'package:rent_khata/core/theme/app_colors.dart';
+import 'package:rent_khata/core/theme/app_typography.dart';
 import 'package:rent_khata/core/utils/currency_formatter.dart';
 import 'package:rent_khata/l10n/app_localizations.dart';
 
 import '../../../../application/providers/dashboard_providers.dart';
 import '../../../router/app_router.dart';
 import '../../../widgets/bouncing_scale_wrapper.dart';
+
 /// Monthly financial summary strip shown at the top of the dashboard.
-/// Collected-vs-pending for the selected month + paid-room progress ring.
-/// Tapping opens Reports.
+/// Features a progress ring for paid rooms, rolling ReelText financial metrics,
+/// Phosphor icons, and a unified status pill matching the app's clean design system.
 class MonthlySummaryCard extends ConsumerWidget {
   const MonthlySummaryCard({super.key});
 
@@ -19,20 +24,25 @@ class MonthlySummaryCard extends ConsumerWidget {
     final financialsAsync = ref.watch(filteredFinancialsProvider);
     final statusAsync = ref.watch(roomStatusListProvider);
 
-    final financials = financialsAsync.valueOrNull;
-    final items = statusAsync.valueOrNull ?? const <RoomStatusItem>[];
+    final financials = financialsAsync.value;
+    final items = statusAsync.value ?? const <RoomStatusItem>[];
     if (financials == null || items.isEmpty) {
       return const SizedBox.shrink();
     }
 
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
 
     final paidCount = items
         .where((i) => i.status == RoomStatusType.paid)
         .length;
     final total = items.length;
-    final ratio = total > 0 ? paidCount / total : 0.0;
+    final ratio = total > 0 ? (paidCount / total).clamp(0.0, 1.0) : 0.0;
+    final isAllCollected = total > 0 && paidCount == total;
+
+    final successColor = AppColors.successOf(context);
+    final errorColor = AppColors.errorOf(context);
 
     final months = [
       l10n.january,
@@ -55,172 +65,273 @@ class MonthlySummaryCard extends ConsumerWidget {
       onTap: () => context.push(AppRoutes.reports),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
         decoration: BoxDecoration(
           color: theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(20),
           boxShadow: [
             BoxShadow(
-              color: theme.colorScheme.primary.withValues(alpha: 0.08),
-              blurRadius: 20,
-              offset: const Offset(0, 8),
+              color: theme.colorScheme.primary.withValues(alpha: isDark ? 0.05 : 0.06),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
             ),
           ],
           border: Border.all(
-            color: theme.colorScheme.primary.withValues(alpha: 0.15),
-            width: 1.5,
+            color: theme.colorScheme.outlineVariant.withValues(alpha: isDark ? 0.35 : 0.4),
+            width: 1,
           ),
         ),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Column(
+            // Top Header: Month Capsule + Reports Hint Button
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                SizedBox(
-                  width: 72,
-                  height: 72,
-                  child: Stack(
-                    fit: StackFit.expand,
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.primary.withValues(alpha: isDark ? 0.12 : 0.08),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(
+                      color: theme.colorScheme.primary.withValues(alpha: isDark ? 0.22 : 0.15),
+                      width: 1,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: ratio),
-                        duration: const Duration(milliseconds: 900),
-                        curve: Curves.easeOutCubic,
-                        builder: (context, animatedRatio, _) =>
-                            CircularProgressIndicator(
-                          value: animatedRatio,
-                          strokeWidth: 6,
-                          strokeCap: StrokeCap.round,
-                          color: theme.colorScheme.primary,
-                          backgroundColor: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.08),
-                        ),
+                      Icon(
+                        PhosphorIcons.calendarBlank,
+                        size: 13,
+                        color: theme.colorScheme.primary,
                       ),
-                      Center(
-                        child: Text(
-                          '$paidCount/$total',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w800,
-                            fontSize: 16,
-                            color: theme.colorScheme.onSurface,
-                          ),
-                        ),
+                      const SizedBox(width: 5),
+                      Text(
+                        monthLabel.toUpperCase(),
+                        style: AppTypography.overline(color: theme.colorScheme.primary),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 6),
-                Text(
-                  l10n.roomsPaid,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                    color: theme.colorScheme.onSurfaceVariant,
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.06 : 0.04),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(
+                      color: theme.colorScheme.outlineVariant.withValues(alpha: isDark ? 0.3 : 0.2),
+                      width: 1,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        l10n.reports,
+                        style: AppTypography.caption(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                      const SizedBox(width: 3),
+                      Icon(
+                        PhosphorIcons.arrowUpRight,
+                        size: 12,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ],
                   ),
                 ),
               ],
             )
             .animate()
-            .fadeIn(duration: 400.ms)
-            .slideY(begin: 0.15, end: 0, duration: 400.ms, curve: Curves.easeOutCubic),
-            const SizedBox(width: 20),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    monthLabel,
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                      letterSpacing: 1.2,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  )
-                  .animate()
-                  .fadeIn(duration: 350.ms)
-                  .slideY(begin: 0.3, end: 0, duration: 350.ms, curve: Curves.easeOutCubic),
-                  const SizedBox(height: 4),
-                  TweenAnimationBuilder<double>(
-                    tween: Tween(begin: 0, end: financials.collected),
-                    duration: const Duration(milliseconds: 900),
-                    curve: Curves.easeOutCubic,
-                    builder: (context, value, _) => Text(
-                      formatCurrency(value),
-                      style: TextStyle(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.5,
-                        color: theme.colorScheme.onSurface,
+            .fadeIn(duration: 350.ms)
+            .slideY(begin: -0.15, end: 0, duration: 350.ms, curve: Curves.easeOutCubic),
+
+            const SizedBox(height: 12),
+
+            // Subtle hairline divider
+            Container(
+              height: 1,
+              width: double.infinity,
+              color: theme.colorScheme.outlineVariant.withValues(alpha: isDark ? 0.25 : 0.2),
+            ),
+
+            const SizedBox(height: 14),
+
+            // Main Content: Left Progress Ring + Right Financial Figures
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                // 1. Left: Circular Progress Ring
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox(
+                      width: 74,
+                      height: 74,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        alignment: Alignment.center,
+                        children: [
+                          // Background track
+                          CircularProgressIndicator(
+                            value: 1.0,
+                            strokeWidth: 6,
+                            strokeCap: StrokeCap.round,
+                            color: theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.1 : 0.08),
+                          ),
+                          // Animated value track
+                          TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0, end: ratio),
+                            duration: const Duration(milliseconds: 900),
+                            curve: Curves.easeOutCubic,
+                            builder: (context, animatedRatio, _) =>
+                                CircularProgressIndicator(
+                              value: animatedRatio,
+                              strokeWidth: 6,
+                              strokeCap: StrokeCap.round,
+                              color: isAllCollected
+                                  ? successColor
+                                  : theme.colorScheme.primary,
+                              backgroundColor: Colors.transparent,
+                            ),
+                          ),
+                          // Center counter with ReelText
+                          Center(
+                            child: ReelText(
+                              '$paidCount/$total',
+                              options: const ReelTextOptions(
+                                direction: ReelTextDirection.down,
+                                duration: Duration(milliseconds: 380),
+                                curve: Curves.easeOutCubic,
+                                bounce: 0.35,
+                              ),
+                              style: AppTypography.titleMedium(color: theme.colorScheme.onSurface),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  )
-                  .animate()
-                  .fadeIn(delay: 80.ms, duration: 400.ms)
-                  .slideY(
-                    begin: 0.25,
-                    end: 0,
-                    delay: 80.ms,
-                    duration: 400.ms,
-                    curve: Curves.easeOutCubic,
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    l10n.collectedThisMonth,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: theme.colorScheme.onSurfaceVariant,
+                    const SizedBox(height: 6),
+                    Text(
+                      l10n.roomsPaid,
+                      style: AppTypography.caption(color: theme.colorScheme.onSurfaceVariant),
                     ),
-                  )
-                  .animate()
-                  .fadeIn(delay: 140.ms, duration: 400.ms),
-                  const SizedBox(height: 8),
-                  Row(
+                  ],
+                )
+                .animate()
+                .fadeIn(delay: 60.ms, duration: 400.ms)
+                .scale(begin: const Offset(0.9, 0.9), end: const Offset(1, 1), delay: 60.ms, duration: 400.ms, curve: Curves.easeOutCubic),
+
+                const SizedBox(width: 18),
+
+                // 2. Right: Financial Figures & Status Badges
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Text(
-                          '${formatCurrency(financials.pending)} ${l10n.pending.toLowerCase()}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
+                      Text(
+                        l10n.collectedThisMonth.toUpperCase(),
+                        style: AppTypography.overline(
+                          color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.9),
                         ),
                       ),
-                      if (financials.overdueCount > 0) ...[
-                        const SizedBox(width: 8),
-                        Container(
-                          width: 6,
-                          height: 6,
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.error,
-                            shape: BoxShape.circle,
+                      const SizedBox(height: 2),
+                      ReelText(
+                        formatCurrency(financials.collected),
+                        options: const ReelTextOptions(
+                          direction: ReelTextDirection.down,
+                          duration: Duration(milliseconds: 450),
+                          stagger: Duration(milliseconds: 30),
+                          bounce: 0.4,
+                          curve: Curves.easeOutCubic,
+                        ),
+                        style: AppTypography.hero(color: theme.colorScheme.onSurface),
+                      ),
+                      const SizedBox(height: 8),
+                      // Single Unified Status Pill (Pending + Overdue)
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8.5, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: financials.overdueCount > 0
+                              ? errorColor.withValues(alpha: isDark ? 0.12 : 0.08)
+                              : isAllCollected
+                                  ? successColor.withValues(alpha: isDark ? 0.12 : 0.08)
+                                  : theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.06 : 0.04),
+                          borderRadius: BorderRadius.circular(9),
+                          border: Border.all(
+                            color: financials.overdueCount > 0
+                                ? errorColor.withValues(alpha: isDark ? 0.3 : 0.22)
+                                : isAllCollected
+                                    ? successColor.withValues(alpha: isDark ? 0.3 : 0.22)
+                                    : theme.colorScheme.outlineVariant.withValues(alpha: isDark ? 0.3 : 0.2),
+                            width: 1,
                           ),
                         ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${l10n.overdue.toLowerCase()} · ${financials.overdueCount}',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: theme.colorScheme.error,
-                          ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (isAllCollected && financials.pending == 0) ...[
+                              Icon(
+                                PhosphorIcons.checkCircle,
+                                size: 12.5,
+                                color: successColor,
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                l10n.allOnTime,
+                                style: AppTypography.badge(color: successColor),
+                              ),
+                            ] else ...[
+                              Icon(
+                                PhosphorIcons.hourglass,
+                                size: 12,
+                                color: financials.overdueCount > 0
+                                    ? errorColor.withValues(alpha: 0.9)
+                                    : theme.colorScheme.onSurfaceVariant,
+                              ),
+                              const SizedBox(width: 3.5),
+                              ReelText(
+                                '${formatCurrency(financials.pending)} ${l10n.pending.toLowerCase()}',
+                                options: const ReelTextOptions(
+                                  duration: Duration(milliseconds: 350),
+                                ),
+                                style: AppTypography.badge(
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                              ),
+                              if (financials.overdueCount > 0) ...[
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                                  child: Container(
+                                    width: 3.5,
+                                    height: 3.5,
+                                    decoration: BoxDecoration(
+                                      color: errorColor,
+                                      shape: BoxShape.circle,
+                                    ),
+                                  ),
+                                ),
+                                ReelText(
+                                  '${financials.overdueCount} ${l10n.overdue.toLowerCase()}',
+                                  options: const ReelTextOptions(
+                                    duration: Duration(milliseconds: 350),
+                                  ),
+                                  style: AppTypography.badge(
+                                    color: errorColor,
+                                  ),
+                                ),
+                              ],
+                            ],
+                          ],
                         ),
-                      ],
+                      ),
                     ],
-                  )
-                  .animate()
-                  .fadeIn(delay: 200.ms, duration: 400.ms)
-                  .slideY(
-                    begin: 0.2,
-                    end: 0,
-                    delay: 200.ms,
-                    duration: 400.ms,
-                    curve: Curves.easeOutCubic,
                   ),
-                ],
-              ),
+                )
+                .animate()
+                .fadeIn(delay: 100.ms, duration: 400.ms)
+                .slideX(begin: 0.1, end: 0, delay: 100.ms, duration: 400.ms, curve: Curves.easeOutCubic),
+              ],
             ),
           ],
         ),

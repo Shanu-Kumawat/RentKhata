@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../../application/providers/tenant_providers.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import 'package:rent_khata/l10n/app_localizations.dart';
 
 class ExpiringAgreementsBottomSheet extends StatelessWidget {
@@ -14,6 +16,9 @@ class ExpiringAgreementsBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
     return SafeArea(
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -23,9 +28,7 @@ class ExpiringAgreementsBottomSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+              color: theme.colorScheme.outlineVariant,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -35,23 +38,26 @@ class ExpiringAgreementsBottomSheet extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
-                    color: AppColors.warning.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
+                    color: theme.colorScheme.onSurface.withValues(alpha: isDark ? 0.08 : 0.05),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: theme.colorScheme.outlineVariant,
+                      width: 1,
+                    ),
                   ),
-                  child: const Icon(
-                    Icons.handshake_outlined,
-                    color: AppColors.warning,
-                    size: 20,
+                  child: Icon(
+                    PhosphorIcons.handshake,
+                    color: theme.colorScheme.onSurfaceVariant,
+                    size: 19,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Text(
                   'Renew Agreements',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: AppTypography.sectionTitle(color: theme.colorScheme.onSurface),
                 ),
               ],
             ),
@@ -59,10 +65,11 @@ class ExpiringAgreementsBottomSheet extends StatelessWidget {
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              'Select a tenant below to view their profile and update their agreement status.',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.onSurfaceVariant,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                'Select a tenant below to view their profile and update their agreement status.',
+                style: AppTypography.body(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
           ),
@@ -92,15 +99,13 @@ class _ExpiringAgreementTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final isExpired = status.isExpired;
-    final statusColor = isExpired ? theme.colorScheme.error : AppColors.warning;
+    final statusColor = isExpired ? AppColors.errorOf(context) : AppColors.warningOf(context);
 
     return ListTile(
       contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
       onTap: () {
         Navigator.pop(context);
-        // We can navigate to the tenant profile or room detail
         context.push('/rooms/${status.occupancy.roomId}');
       },
       title: Row(
@@ -117,7 +122,7 @@ class _ExpiringAgreementTile extends StatelessWidget {
           Expanded(
             child: Text(
               status.occupancy.tenantName ?? 'Tenant',
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+              style: AppTypography.cardTitle(color: Theme.of(context).colorScheme.onSurface),
               overflow: TextOverflow.ellipsis,
             ),
           ),
@@ -127,29 +132,23 @@ class _ExpiringAgreementTile extends StatelessWidget {
         isExpired
             ? AppLocalizations.of(context)!.expiredDaysAgo(-status.daysRemaining)
             : AppLocalizations.of(context)!.expiringInDays(status.daysRemaining),
-        style: TextStyle(
-          fontSize: 12,
-          color: statusColor,
-          fontWeight: FontWeight.w500,
-        ),
+        style: AppTypography.caption(color: statusColor),
       ),
-      trailing: OutlinedButton(
+      trailing: FilledButton.tonal(
         onPressed: () {
           Navigator.pop(context);
           context.push('/rooms/${status.occupancy.roomId}');
         },
-        style: OutlinedButton.styleFrom(
+        style: FilledButton.styleFrom(
           visualDensity: VisualDensity.compact,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          foregroundColor: AppColors.warning,
-          side: BorderSide(color: AppColors.warning.withValues(alpha: 0.5)),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(10),
           ),
         ),
         child: Text(
           'Renew',
-          style: TextStyle(fontWeight: FontWeight.bold, color: statusColor),
+          style: AppTypography.badge(),
         ),
       ),
     );

@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../widgets/bouncing_scale_wrapper.dart';
 import 'about_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -16,6 +17,7 @@ import '../../../application/providers/theme_settings_provider.dart';
 import '../../../application/providers/locale_provider.dart';
 import '../../../application/providers/analytics_consent_provider.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_typography.dart';
 import 'edit_profile_screen.dart';
 import 'electricity_rates_screen.dart';
 import 'message_templates_screen.dart';
@@ -338,9 +340,7 @@ class SettingsScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 16),
               child: Text(
                 l10n.chooseTheme,
-                style: Theme.of(
-                  context,
-                ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                style: AppTypography.sectionTitle(color: Theme.of(context).colorScheme.onSurface),
               ),
             ),
             const SizedBox(height: 8),
@@ -351,34 +351,18 @@ class SettingsScreen extends ConsumerWidget {
                   ref.read(themeSettingsProvider.notifier).setTheme(theme);
                   Navigator.pop(context);
                 },
-                title: Text(theme.displayName),
-                subtitle: Text(theme.subtitle),
-                leading: Container(
-                  width: 32,
-                  height: 32,
-                  decoration: BoxDecoration(
-                    color: theme.previewColor,
-                    borderRadius: BorderRadius.circular(8),
-                    border: theme == AppTheme.system
-                        ? Border.all(
-                            color: Theme.of(context).colorScheme.outline,
-                          )
-                        : null,
-                  ),
-                  child: theme == AppTheme.system
-                      ? Icon(
-                          Icons.brightness_auto,
-                          size: 18,
-                          color: Theme.of(context).colorScheme.onSurface,
-                        )
-                      : null,
-                ),
+                title: Text(theme.displayName, style: AppTypography.cardTitle(color: Theme.of(context).colorScheme.onSurface)),
+                subtitle: Text(theme.subtitle, style: AppTypography.body(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                leading: _ThemePreviewSwatch(theme: theme),
                 trailing: isSelected
                     ? Icon(
-                        Icons.check_circle,
+                        PhosphorIcons.checkCircle,
                         color: Theme.of(context).colorScheme.primary,
                       )
-                    : const Icon(Icons.circle_outlined, color: Colors.grey),
+                    : Icon(
+                        PhosphorIcons.circle,
+                        color: Theme.of(context).colorScheme.outlineVariant,
+                      ),
               );
             }),
             const SizedBox(height: 16),
@@ -642,3 +626,127 @@ class _SettingsTile extends StatelessWidget {
     );
   }
 }
+
+class _ThemePreviewSwatch extends StatelessWidget {
+  final AppTheme theme;
+
+  const _ThemePreviewSwatch({required this.theme});
+
+  @override
+  Widget build(BuildContext context) {
+    switch (theme) {
+      case AppTheme.system:
+        return Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: Theme.of(context).colorScheme.outlineVariant,
+              width: 1.5,
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(8.5),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Container(
+                    color: const Color(0xFFFFFFFF),
+                    alignment: Alignment.center,
+                    child: const Icon(
+                      PhosphorIcons.sun,
+                      size: 13,
+                      color: Color(0xFF2563EB),
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Container(
+                    color: const Color(0xFF0A0C16),
+                    alignment: Alignment.center,
+                    child: const Icon(
+                      PhosphorIcons.moon,
+                      size: 13,
+                      color: Color(0xFF3580FF),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+
+      case AppTheme.light:
+        return Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFFFF),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: const Color(0xFFE2E8F0),
+              width: 1.5,
+            ),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x0A000000),
+                blurRadius: 4,
+                offset: Offset(0, 2),
+              ),
+            ],
+          ),
+          child: const Center(
+            child: Icon(
+              PhosphorIcons.sun,
+              size: 18,
+              color: Color(0xFF2563EB),
+            ),
+          ),
+        );
+
+      case AppTheme.midnightBlue:
+        return Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: const Color(0xFF0A0C16),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: const Color(0xFF1E293B),
+              width: 1.5,
+            ),
+          ),
+          child: const Center(
+            child: Icon(
+              PhosphorIcons.moon,
+              size: 18,
+              color: Color(0xFF3580FF),
+            ),
+          ),
+        );
+
+      case AppTheme.classicGold:
+        return Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: const Color(0xFF0C0A09),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: const Color(0xFF292524),
+              width: 1.5,
+            ),
+          ),
+          child: const Center(
+            child: Icon(
+              PhosphorIcons.sparkle,
+              size: 18,
+              color: Color(0xFFE5B869),
+            ),
+          ),
+        );
+    }
+  }
+}
+

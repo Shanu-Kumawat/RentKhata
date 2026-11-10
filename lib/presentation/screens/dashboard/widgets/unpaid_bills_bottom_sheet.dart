@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../../../domain/entities/bill.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_typography.dart';
 import '../../../../core/utils/currency_formatter.dart';
 import 'package:rent_khata/l10n/app_localizations.dart';
 
@@ -13,17 +15,16 @@ class UnpaidBillsBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     
     // Calculate aggregated status color
-    Color headerColor = Colors.grey.shade600; // Default pending
-    if (unpaidBills.any((b) => b.isOverdue)) {
-      headerColor = theme.colorScheme.error;
-    } else if (unpaidBills.any((b) => b.isDueSoon)) {
-      headerColor = Colors.amber.shade600;
-    } else if (unpaidBills.any((b) => b.isPending)) {
-      headerColor = Colors.grey.shade600;
-    } else if (unpaidBills.every((b) => b.isAdvance)) {
-      headerColor = theme.colorScheme.primary;
+    Color headerColor = AppColors.errorOf(context);
+    if (!unpaidBills.any((b) => b.isOverdue)) {
+      if (unpaidBills.any((b) => b.isDueSoon)) {
+        headerColor = AppColors.warningOf(context);
+      } else {
+        headerColor = theme.colorScheme.onSurfaceVariant;
+      }
     }
 
     return SafeArea(
@@ -35,7 +36,7 @@ class UnpaidBillsBottomSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+              color: theme.colorScheme.outlineVariant,
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -45,21 +46,26 @@ class UnpaidBillsBottomSheet extends StatelessWidget {
             child: Row(
               children: [
                 Container(
-                  padding: const EdgeInsets.all(8),
+                  width: 36,
+                  height: 36,
                   decoration: BoxDecoration(
-                    color: headerColor.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
+                    color: headerColor.withValues(alpha: isDark ? 0.14 : 0.1),
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(
+                      color: headerColor.withValues(alpha: isDark ? 0.25 : 0.18),
+                      width: 1,
+                    ),
                   ),
                   child: Icon(
-                    Icons.account_balance_wallet_outlined,
+                    PhosphorIcons.wallet,
                     color: headerColor,
-                    size: 20,
+                    size: 19,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Text(
                   AppLocalizations.of(context)!.collectPayments,
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: AppTypography.sectionTitle(color: theme.colorScheme.onSurface),
                 ),
               ],
             ),
@@ -67,10 +73,11 @@ class UnpaidBillsBottomSheet extends StatelessWidget {
           const SizedBox(height: 8),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              AppLocalizations.of(context)!.selectBillToCollect,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                color: AppColors.onSurfaceVariant,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                AppLocalizations.of(context)!.selectBillToCollect,
+                style: AppTypography.body(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
           ),
@@ -107,18 +114,18 @@ class _UnpaidBillTile extends StatelessWidget {
     String statusText;
 
     if (bill.isOverdue) {
-      statusColor = theme.colorScheme.error;
+      statusColor = AppColors.errorOf(context);
       statusText = l10n.overdueSinceDate(
         '${bill.dueDate?.day ?? ''}/${bill.dueDate?.month ?? ''}',
       );
     } else if (bill.isDueSoon) {
-      statusColor = Colors.amber.shade600;
+      statusColor = AppColors.warningOf(context);
       statusText = l10n.statusDueSoon;
     } else if (bill.isAdvance) {
       statusColor = theme.colorScheme.primary;
       statusText = l10n.statusAdvance;
     } else {
-      statusColor = Colors.grey.shade600;
+      statusColor = theme.colorScheme.onSurfaceVariant;
       statusText = l10n.statusPending;
     }
 
@@ -132,32 +139,31 @@ class _UnpaidBillTile extends StatelessWidget {
         context.push('/bills/${bill.id}', extra: bill);
       },
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            CircleAvatar(
-              radius: 22,
-              backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.1),
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: theme.colorScheme.primary.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              alignment: Alignment.center,
               child: Text(
                 tenantName.isNotEmpty ? tenantName[0].toUpperCase() : '?',
-                style: TextStyle(
-                  color: theme.colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 16,
-                ),
+                style: AppTypography.cardTitle(color: theme.colorScheme.primary),
               ),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     tenantName,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: AppTypography.cardTitle(color: theme.colorScheme.onSurface),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
@@ -166,13 +172,11 @@ class _UnpaidBillTile extends StatelessWidget {
                     propertyName.isNotEmpty
                         ? '$roomName • $propertyName'
                         : roomName,
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
+                    style: AppTypography.body(color: theme.colorScheme.onSurfaceVariant),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 4),
                   Row(
                     children: [
                       Container(
@@ -187,10 +191,7 @@ class _UnpaidBillTile extends StatelessWidget {
                       Expanded(
                         child: Text(
                           statusText,
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: statusColor,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: AppTypography.caption(color: statusColor),
                         ),
                       ),
                     ],
@@ -204,31 +205,24 @@ class _UnpaidBillTile extends StatelessWidget {
               children: [
                 Text(
                   formatCurrency(bill.pendingAmount),
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: AppTypography.cardTitle(color: theme.colorScheme.onSurface),
                 ),
-                const SizedBox(height: 8),
-                OutlinedButton(
+                const SizedBox(height: 6),
+                FilledButton.tonal(
                   onPressed: () {
                     Navigator.pop(context);
                     context.push('/bills/${bill.id}', extra: bill);
                   },
-                  style: OutlinedButton.styleFrom(
+                  style: FilledButton.styleFrom(
                     visualDensity: VisualDensity.compact,
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    foregroundColor: statusColor,
-                    side: BorderSide(color: statusColor.withValues(alpha: 0.5)),
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(20),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
                   child: Text(
                     l10n.collectLabel,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 12,
-                    ),
+                    style: AppTypography.badge(),
                   ),
                 ),
               ],

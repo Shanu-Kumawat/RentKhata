@@ -14,57 +14,71 @@ import 'app_colors.dart';
 /// the semantic color roles defined in each palette.
 ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
   final isLight = brightness == Brightness.light;
+  final isGold = palette == AppColors.darkGold;
 
-  // Text theme with semantic colors
+  final semanticError = isLight
+      ? const Color(0xFFB91C1C)
+      : (isGold ? const Color(0xFFFB7185) : const Color(0xFFF87171));
+
+  final semanticSuccess = isLight
+      ? const Color(0xFF15803D)
+      : (isGold ? const Color(0xFF34D399) : const Color(0xFF4ADE80));
+
   final baseTextTheme = isLight
       ? ThemeData.light().textTheme
       : ThemeData.dark().textTheme;
 
   final textTheme = GoogleFonts.interTextTheme(baseTextTheme).copyWith(
-    // Headings use the heading color
-    displayLarge: GoogleFonts.inter(
+    displayLarge: GoogleFonts.plusJakartaSans(
       color: palette.heading,
-      fontWeight: FontWeight.bold,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -0.8,
     ),
-    displayMedium: GoogleFonts.inter(
+    displayMedium: GoogleFonts.plusJakartaSans(
       color: palette.heading,
-      fontWeight: FontWeight.bold,
+      fontWeight: FontWeight.w800,
+      letterSpacing: -0.6,
     ),
-    displaySmall: GoogleFonts.inter(
+    displaySmall: GoogleFonts.plusJakartaSans(
       color: palette.heading,
-      fontWeight: FontWeight.bold,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.5,
     ),
-    headlineLarge: GoogleFonts.inter(
+    headlineLarge: GoogleFonts.plusJakartaSans(
+      color: palette.heading,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.4,
+    ),
+    headlineMedium: GoogleFonts.plusJakartaSans(
+      color: palette.heading,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.3,
+    ),
+    headlineSmall: GoogleFonts.plusJakartaSans(
+      color: palette.heading,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -0.2,
+    ),
+    titleLarge: GoogleFonts.plusJakartaSans(
+      color: palette.heading,
+      fontWeight: FontWeight.w700,
+      letterSpacing: -0.3,
+    ),
+    titleMedium: GoogleFonts.plusJakartaSans(
+      color: palette.heading,
+      fontWeight: FontWeight.w600,
+      letterSpacing: -0.2,
+    ),
+    titleSmall: GoogleFonts.plusJakartaSans(
       color: palette.heading,
       fontWeight: FontWeight.w600,
     ),
-    headlineMedium: GoogleFonts.inter(
-      color: palette.heading,
-      fontWeight: FontWeight.w600,
-    ),
-    headlineSmall: GoogleFonts.inter(
-      color: palette.heading,
-      fontWeight: FontWeight.w600,
-    ),
-    titleLarge: GoogleFonts.inter(
-      color: palette.heading,
-      fontWeight: FontWeight.w600,
-    ),
-    titleMedium: GoogleFonts.inter(
-      color: palette.heading,
-      fontWeight: FontWeight.w500,
-    ),
-    titleSmall: GoogleFonts.inter(
-      color: palette.heading,
-      fontWeight: FontWeight.w500,
-    ),
-    // Body text uses the bodyText color
     bodyLarge: GoogleFonts.inter(color: palette.bodyText),
     bodyMedium: GoogleFonts.inter(color: palette.bodyText),
     bodySmall: GoogleFonts.inter(color: palette.bodyText),
-    labelLarge: GoogleFonts.inter(color: palette.bodyText),
-    labelMedium: GoogleFonts.inter(color: palette.bodyText),
-    labelSmall: GoogleFonts.inter(color: palette.bodyText),
+    labelLarge: GoogleFonts.inter(color: palette.bodyText, fontWeight: FontWeight.w600),
+    labelMedium: GoogleFonts.inter(color: palette.bodyText, fontWeight: FontWeight.w500),
+    labelSmall: GoogleFonts.inter(color: palette.bodyText, fontWeight: FontWeight.w500),
   );
 
   return ThemeData(
@@ -76,32 +90,27 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
       onPrimary: isLight ? Colors.white : palette.heading,
       secondary: palette.secondary,
       onSecondary: palette.heading,
+      tertiary: semanticSuccess,
+      onTertiary: Colors.white,
       surface: palette.background,
       onSurface: palette.heading,
-      surfaceContainerHighest: palette.background,
+      onSurfaceVariant: palette.bodyText,
+      surfaceContainerHighest: palette.secondary,
       surfaceContainer: palette.background,
       surfaceContainerHigh: palette.background,
       surfaceContainerLow: palette.background,
       surfaceContainerLowest: palette.background,
       outline: palette.border,
       outlineVariant: palette.border,
-      error: AppColors.error,
+      error: semanticError,
       onError: Colors.white,
     ),
 
-    // Scaffold background
     scaffoldBackgroundColor: palette.background,
-
-    // Primary color for backwards compatibility
     primaryColor: palette.primary,
-
-    // Divider color
     dividerColor: palette.border,
-
-    // Text theme
     textTheme: textTheme,
 
-    // AppBar theme
     appBarTheme: AppBarTheme(
       centerTitle: false,
       elevation: 0,
@@ -109,14 +118,14 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
       backgroundColor: palette.background,
       foregroundColor: palette.heading,
       surfaceTintColor: Colors.transparent,
-      titleTextStyle: GoogleFonts.inter(
+      titleTextStyle: GoogleFonts.plusJakartaSans(
         fontSize: 20,
-        fontWeight: FontWeight.w600,
+        fontWeight: FontWeight.w700,
+        letterSpacing: -0.4,
         color: palette.heading,
       ),
     ),
 
-    // Card theme
     cardTheme: CardThemeData(
       elevation: 0,
       shape: RoundedRectangleBorder(
@@ -127,7 +136,6 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
       surfaceTintColor: Colors.transparent,
     ),
 
-    // Elevated button theme
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: palette.primary,
@@ -139,7 +147,6 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
       ),
     ),
 
-    // Outlined button theme
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
         foregroundColor: palette.primary,
@@ -150,7 +157,6 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
       ),
     ),
 
-    // Text button theme
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
         foregroundColor: palette.primary,
@@ -158,7 +164,6 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
       ),
     ),
 
-    // Input decoration theme
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: palette.background,
@@ -177,15 +182,15 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.error),
+        borderSide: BorderSide(color: semanticError),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: AppColors.error, width: 2),
+        borderSide: BorderSide(color: semanticError, width: 2),
       ),
       labelStyle: GoogleFonts.inter(color: palette.bodyText),
       hintStyle: GoogleFonts.inter(color: palette.bodyText),
-      errorStyle: GoogleFonts.inter(color: AppColors.error),
+      errorStyle: GoogleFonts.inter(color: semanticError),
     ),
 
     // Floating action button theme
