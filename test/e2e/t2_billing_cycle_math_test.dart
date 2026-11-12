@@ -104,6 +104,102 @@ void main() {
           reason: 'a year of cycles lost $covered days; drift means missed rent');
     });
 
+    test('daysInMonth handles regular, short, and leap Februaries', () {
+      expect(BillingCycleService.daysInMonth(2026, 1), 31);
+      expect(BillingCycleService.daysInMonth(2026, 4), 30);
+      expect(BillingCycleService.daysInMonth(2026, 6), 30);
+      expect(BillingCycleService.daysInMonth(2026, 2), 28);
+      expect(BillingCycleService.daysInMonth(2025, 2), 28);
+      expect(BillingCycleService.daysInMonth(2024, 2), 29);
+      expect(BillingCycleService.daysInMonth(2028, 2), 29);
+    });
+
+    test('addRentalMonths: direct semantics (clamp + anchor recovery)',
+        () async {
+      // Regular and year-boundary adds.
+      expect(
+        BillingCycleService.addRentalMonths(DateTime(2026, 1, 15), 1),
+        DateTime(2026, 2, 15),
+      );
+      expect(
+        BillingCycleService.addRentalMonths(DateTime(2026, 11, 15), 3),
+        DateTime(2027, 2, 15),
+      );
+
+      // Zero months is the identity.
+      expect(
+        BillingCycleService.addRentalMonths(DateTime(2026, 5, 15), 0),
+        DateTime(2026, 5, 15),
+      );
+
+      // 31st clamps to Feb end, then recovers to 31st with the anchor.
+      final jan31 = DateTime(2026, 1, 31);
+      expect(BillingCycleService.addRentalMonths(jan31, 1), DateTime(2026, 2, 28));
+      expect(BillingCycleService.addRentalMonths(jan31, 3), DateTime(2026, 4, 30));
+      expect(
+        BillingCycleService.addRentalMonths(
+          DateTime(2026, 2, 28),
+          1,
+          originalAnchorDay: 31,
+        ),
+        DateTime(2026, 3, 31),
+      );
+
+      // Leap-year clamp to Feb 29.
+      expect(
+        BillingCycleService.addRentalMonths(DateTime(2024, 1, 31), 1),
+        DateTime(2024, 2, 29),
+      );
+
+      // 30th and 29th anchors recover after February clamping.
+      expect(
+        BillingCycleService.addRentalMonths(
+          DateTime(2026, 2, 28),
+          1,
+          originalAnchorDay: 30,
+        ),
+        DateTime(2026, 3, 30),
+      );
+      expect(
+        BillingCycleService.addRentalMonths(
+          DateTime(2026, 2, 28),
+          1,
+          originalAnchorDay: 29,
+        ),
+        DateTime(2026, 3, 29),
+      );
+    });
+
+    test('getNextCycleAfter starts the day after the last cycle ended',
+        () async {
+      // Regular boundary and a year-boundary crossing.
+      final next = BillingCycleService.getNextCycleAfter(
+        DateTime(2026, 1, 15),
+        DateTime(2026, 2, 14),
+      );
+      expect(next.start, DateTime(2026, 2, 15));
+      expect(next.end, DateTime(2026, 3, 14));
+
+      final yearBoundary = BillingCycleService.getNextCycleAfter(
+        DateTime(2025, 12, 15),
+        DateTime(2026, 1, 14),
+      );
+      expect(yearBoundary.start, DateTime(2026, 1, 15));
+      expect(yearBoundary.end, DateTime(2026, 2, 14));
+    });
+
+    test('31st move-in: cycle numbers step through the clamped months',
+        () async {
+      final moveIn = DateTime(2026, 1, 31);
+      expect(BillingCycleService.getCycleNumber(moveIn, DateTime(2026, 2, 28)), 1);
+      expect(BillingCycleService.getCycleNumber(moveIn, DateTime(2026, 3, 31)), 2);
+
+      // The chain keeps tiling: cycle 2 runs Mar 31 – Apr 29.
+      final cycle2 = BillingCycleService.getCycleByNumber(moveIn, 2);
+      expect(cycle2.start, DateTime(2026, 3, 31));
+      expect(cycle2.end, DateTime(2026, 4, 29));
+    });
+
     test('getCycleForDate finds the right cycle for arbitrary dates', () {
       expect(
         _day(cycleFor('2026-01-15', '2026-01-20').start),

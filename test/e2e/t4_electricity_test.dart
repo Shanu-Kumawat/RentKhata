@@ -144,22 +144,39 @@ void main() {
       );
     });
 
-    test('rate history: adding a new effective rate changes current rate',
-        () async {
+    test('rate takes effect only when its effective date arrives', () async {
       final before = await app.billingRepo.getCurrentElectricityRate();
       expect(before, greaterThan(0));
 
+      // Future-dated rate: must NOT apply to bills until its day arrives.
       final newRate = before + 1.5;
-      final added =
-          await app.billingRepo.addElectricityRate(
-          newRate,
-          DateTime.now().add(const Duration(days: 1)),
-        );
+      final added = await app.billingRepo.addElectricityRate(
+        newRate,
+        DateTime.now().add(const Duration(days: 1)),
+      );
       expect(added, greaterThan(0));
 
       final after = await app.billingRepo.getCurrentElectricityRate();
-      expect(after, newRate,
-          reason: 'latest effective rate must become the current rate');
+      expect(after, before,
+          reason: 'a future-dated rate must not become current immediately — '
+              'it would silently change what new bills charge');
+    });
+
+    test('same-day rate correction: latest entry wins (deterministic)',
+        () async {
+      final before = await app.billingRepo.getCurrentElectricityRate();
+
+      // Two corrections with the SAME effectiveFrom: the later insert must
+      // win — the order is otherwise nondeterministic.
+      final day = DateTime.now();
+      final r1 = before + 1.0;
+      final r2 = before + 2.0;
+      await app.billingRepo.addElectricityRate(r1, day);
+      await app.billingRepo.addElectricityRate(r2, day);
+
+      final current = await app.billingRepo.getCurrentElectricityRate();
+      expect(current, r2,
+          reason: 'same-effectiveFrom tie must break by insertion order');
     });
 
     test('electricity bill without readings is allowed but has zero charge data',

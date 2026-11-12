@@ -138,12 +138,31 @@ class BillingDao extends DatabaseAccessor<AppDatabase> with _$BillingDaoMixin {
 
   // ========== Electricity Rate Operations ==========
 
-  /// Get current electricity rate
-  Future<ElectricityRateEntity?> getCurrentElectricityRate() =>
-      (select(electricityRates)
-            ..orderBy([(r) => OrderingTerm.desc(r.effectiveFrom)])
-            ..limit(1))
-          .getSingleOrNull();
+  /// Get current electricity rate.
+  ///
+  /// "Current" means the latest rate that has already taken effect
+  /// (effectiveFrom <= now): future-dated rates must not apply to bills
+  /// until their day arrives. Ties on effectiveFrom break on insertion
+  /// order (highest id wins), so re-entering a correction the same day is
+  /// deterministic. If every rate is future-dated (fresh edge case), fall
+  /// back to the earliest one so billing always has a rate.
+  Future<ElectricityRateEntity?> getCurrentElectricityRate() async {
+    final now = DateTime.now();
+    final effective = await (select(electricityRates)
+          ..where((r) => r.effectiveFrom.isSmallerOrEqualValue(now))
+          ..orderBy([
+            (r) => OrderingTerm.desc(r.effectiveFrom),
+            (r) => OrderingTerm.desc(r.id),
+          ])
+          ..limit(1))
+        .getSingleOrNull();
+    if (effective != null) return effective;
+
+    return (select(electricityRates)
+          ..orderBy([(r) => OrderingTerm.asc(r.effectiveFrom)])
+          ..limit(1))
+        .getSingleOrNull();
+  }
 
   /// Get all electricity rates
   Future<List<ElectricityRateEntity>> getAllElectricityRates() => (select(

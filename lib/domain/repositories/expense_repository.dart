@@ -6,6 +6,6 @@ abstract class ExpenseRepository {
   Stream<List<Expense>> watchAllExpenses();
   Future<int> addExpense(Expense expense);
   Future<bool> updateExpense(Expense expense);
-  Future<int> deleteExpense(int id);
+  Future<bool> deleteExpense(int id);
   Future<List<Expense>> getExpensesInDateRange(DateTime start, DateTime end);
 }

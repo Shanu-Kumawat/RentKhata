@@ -80,8 +80,9 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
   }
 
   @override
-  Future<int> deleteExpense(int id) async {
-    return _dao.deleteExpense(id);
+  Future<bool> deleteExpense(int id) async {
+    final rows = await _dao.deleteExpense(id);
+    return rows > 0;
   }
 
   @override
