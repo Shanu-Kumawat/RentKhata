@@ -81,7 +81,33 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 19;
+  int get schemaVersion => 20;
+
+  /// Adds [column] to [table] only when it doesn't already exist.
+  ///
+  /// Migration steps create tables with the CURRENT table definitions, so a
+  /// later addColumn for a column that definition already contains would
+  /// throw "duplicate column name" — e.g. a v1 database upgrading straight
+  /// to the latest version creates family_members with age/gender at step
+  /// 2, which step 4 would otherwise re-add and crash the upgrade.
+  Future<void> _addColumnIfAbsent(
+    Migrator m,
+    TableInfo table,
+    GeneratedColumn<Object> column,
+  ) async {
+    final cols =
+        await customSelect('PRAGMA table_info(${table.actualTableName})').get();
+    final exists = cols.any((row) => row.data['name'] == column.name);
+    if (!exists) {
+      await m.addColumn(table, column);
+    }
+  }
+
+  /// Returns true when [column] exists on [table].
+  Future<bool> _hasColumn(String tableName, String columnName) async {
+    final cols = await customSelect('PRAGMA table_info($tableName)').get();
+    return cols.any((row) => row.data['name'] == columnName);
+  }
 
   @override
   MigrationStrategy get migration {
@@ -146,41 +172,51 @@ Thank you for your payment.
           await m.createTable(notificationSettings);
 
           // Add new columns to bills
-          await m.addColumn(bills, bills.periodStartDate);
-          await m.addColumn(bills, bills.periodEndDate);
+          await _addColumnIfAbsent(m, bills, bills.periodStartDate);
+          await _addColumnIfAbsent(m, bills, bills.periodEndDate);
 
           // Add new columns to occupancies
-          await m.addColumn(occupancies, occupancies.depositStatus);
-          await m.addColumn(occupancies, occupancies.depositReceivedDate);
-          await m.addColumn(occupancies, occupancies.depositReturnedDate);
-          await m.addColumn(occupancies, occupancies.depositReturnedAmount);
+          await _addColumnIfAbsent(m, occupancies, occupancies.depositStatus);
+          await _addColumnIfAbsent(m, occupancies, occupancies.depositReceivedDate);
+          await _addColumnIfAbsent(m, occupancies, occupancies.depositReturnedDate);
+          await _addColumnIfAbsent(m, occupancies, occupancies.depositReturnedAmount);
         }
         if (from < 3) {
           // Add new tenant profile columns
-          await m.addColumn(tenants, tenants.fatherName);
-          await m.addColumn(tenants, tenants.age);
-          await m.addColumn(tenants, tenants.gender);
-          await m.addColumn(tenants, tenants.secondaryPhone);
-          await m.addColumn(tenants, tenants.permanentAddressLine);
-          await m.addColumn(tenants, tenants.permanentCity);
-          await m.addColumn(tenants, tenants.permanentState);
-          await m.addColumn(tenants, tenants.permanentPincode);
-          await m.addColumn(tenants, tenants.companyName);
-          await m.addColumn(tenants, tenants.officeAddress);
-          await m.addColumn(tenants, tenants.aadhaarFrontPhotoPath);
-          await m.addColumn(tenants, tenants.aadhaarBackPhotoPath);
-          await m.addColumn(tenants, tenants.introducerName);
-          await m.addColumn(tenants, tenants.introducerAddress);
-          await m.addColumn(tenants, tenants.introducerPhone);
+          await _addColumnIfAbsent(m, tenants, tenants.fatherName);
+          await _addColumnIfAbsent(m, tenants, tenants.age);
+          await _addColumnIfAbsent(m, tenants, tenants.gender);
+          await _addColumnIfAbsent(m, tenants, tenants.secondaryPhone);
+          await _addColumnIfAbsent(m, tenants, tenants.permanentAddressLine);
+          await _addColumnIfAbsent(m, tenants, tenants.permanentCity);
+          await _addColumnIfAbsent(m, tenants, tenants.permanentState);
+          await _addColumnIfAbsent(m, tenants, tenants.permanentPincode);
+          await _addColumnIfAbsent(m, tenants, tenants.companyName);
+          await _addColumnIfAbsent(m, tenants, tenants.officeAddress);
+          await _addColumnIfAbsent(m, tenants, tenants.aadhaarFrontPhotoPath);
+          await _addColumnIfAbsent(m, tenants, tenants.aadhaarBackPhotoPath);
+          await _addColumnIfAbsent(m, tenants, tenants.introducerName);
+          await _addColumnIfAbsent(m, tenants, tenants.introducerAddress);
+          await _addColumnIfAbsent(m, tenants, tenants.introducerPhone);
 
           // Add new family member columns
-          await m.addColumn(familyMembers, familyMembers.age);
-          await m.addColumn(familyMembers, familyMembers.gender);
+          await _addColumnIfAbsent(m, familyMembers, familyMembers.age);
+          await _addColumnIfAbsent(m, familyMembers, familyMembers.gender);
         }
         if (from < 4) {
-          // Migrate family_members from tenant-linked to occupancy-linked
-          // This is a major schema change for occupancy-centric architecture
+          // Migrate family_members from tenant-linked to occupancy-linked.
+          // This is a major schema change for occupancy-centric architecture.
+          //
+          // Only v2/v3 databases carry the tenant-linked layout: v1 predates
+          // the table entirely (step 2 just created it occupancy-linked with
+          // the current definition) and >=v4 is already occupancy-linked.
+          // Running this against either would reference fm.tenant_id, which
+          // does not exist there, and crash the whole upgrade.
+          final isTenantLinkedLayout =
+              await _hasColumn('family_members', 'tenant_id') &&
+              !await _hasColumn('family_members', 'occupancy_id');
 
+          if (isTenantLinkedLayout) {
           // Step 1: Create new table with occupancyId
           await customStatement('''
             CREATE TABLE family_members_new (
@@ -228,13 +264,14 @@ Thank you for your payment.
           await customStatement(
             'ALTER TABLE family_members_new RENAME TO family_members',
           );
+          }
         }
         if (from < 5) {
           // Add settlement columns to occupancies
-          await m.addColumn(occupancies, occupancies.deductionAmount);
-          await m.addColumn(occupancies, occupancies.deductionReason);
-          await m.addColumn(occupancies, occupancies.settlementNotes);
-          await m.addColumn(occupancies, occupancies.isSettled);
+          await _addColumnIfAbsent(m, occupancies, occupancies.deductionAmount);
+          await _addColumnIfAbsent(m, occupancies, occupancies.deductionReason);
+          await _addColumnIfAbsent(m, occupancies, occupancies.settlementNotes);
+          await _addColumnIfAbsent(m, occupancies, occupancies.isSettled);
         }
         if (from < 6) {
           // Create new billing system tables
@@ -243,13 +280,22 @@ Thank you for your payment.
           await m.createTable(billSettings);
 
           // Add new columns to bills
-          await m.addColumn(bills, bills.billNumber);
-          await m.addColumn(bills, bills.status);
+          await _addColumnIfAbsent(m, bills, bills.billNumber);
+          await _addColumnIfAbsent(m, bills, bills.status);
 
-          // Add new columns to payments for audit
-          await m.addColumn(payments, payments.createdAt);
-          await m.addColumn(payments, payments.updatedAt);
-          await m.addColumn(payments, payments.originalAmount);
+          // payments.created_at carries a non-constant default
+          // (currentDateAndTime); SQLite rejects that in ALTER TABLE ADD
+          // COLUMN, so recreate the table when the column is missing —
+          // TableMigration preserves every existing payment row.
+          if (!await _hasColumn('payments', 'created_at')) {
+            await m.alterTable(
+              TableMigration(payments, newColumns: [
+                payments.createdAt,
+                payments.updatedAt,
+                payments.originalAmount,
+              ]),
+            );
+          }
 
           // Insert default bill settings
           await into(billSettings).insert(BillSettingsCompanion.insert());
@@ -321,33 +367,36 @@ Thank you for your payment.
         }
         if (from < 7) {
           // Add new BillSettings columns for date_to_date billing
-          await m.addColumn(billSettings, billSettings.dueSoonThresholdDays);
-          await m.addColumn(billSettings, billSettings.rentUsesDateToDate);
-          await m.addColumn(
+          await _addColumnIfAbsent(m, billSettings, billSettings.dueSoonThresholdDays);
+          await _addColumnIfAbsent(m, billSettings, billSettings.rentUsesDateToDate);
+          await _addColumnIfAbsent(m, 
             billSettings,
             billSettings.electricityUsesDateToDate,
           );
-          await m.addColumn(billSettings, billSettings.waterUsesDateToDate);
-          await m.addColumn(
+          await _addColumnIfAbsent(m, billSettings, billSettings.waterUsesDateToDate);
+          await _addColumnIfAbsent(m, 
             billSettings,
             billSettings.maintenanceUsesDateToDate,
           );
-          await m.addColumn(billSettings, billSettings.otherUsesDateToDate);
+          await _addColumnIfAbsent(m, billSettings, billSettings.otherUsesDateToDate);
         }
         if (from < 8) {
           // Add billingStartDate to occupancies for existing tenant support
-          await m.addColumn(occupancies, occupancies.billingStartDate);
+          await _addColumnIfAbsent(m, occupancies, occupancies.billingStartDate);
         }
         if (from < 9) {
-          // Add notification_hour column to notification_settings table
-          await customStatement('''
-            ALTER TABLE notification_settings 
-            ADD COLUMN notification_hour INTEGER NOT NULL DEFAULT 9
-          ''');
+          // Add notification_hour column to notification_settings table.
+          // Guarded: step 2 creates the table with the current definition,
+          // which already contains this column for v1 upgraders.
+          await _addColumnIfAbsent(
+            m,
+            notificationSettings,
+            notificationSettings.notificationHour,
+          );
         }
         if (from < 10) {
           // Add signature_path to landlords table
-          await m.addColumn(landlords, landlords.signaturePath);
+          await _addColumnIfAbsent(m, landlords, landlords.signaturePath);
         }
         if (from < 12) {
           // Add Documents table for tenant document management
@@ -363,7 +412,7 @@ Thank you for your payment.
         }
         if (from < 14) {
           // Add agreementEndDate to occupancies
-          await m.addColumn(occupancies, occupancies.agreementEndDate);
+          await _addColumnIfAbsent(m, occupancies, occupancies.agreementEndDate);
         }
         if (from < 15) {
           // Add Expense Tracking table (initial migration)
@@ -384,18 +433,39 @@ Thank you for your payment.
           await customStatement('DELETE FROM message_templates');
         }
         if (from < 18) {
-          // Rename anniversary billing columns to date-to-date
-          await m.renameColumn(billSettings, 'rent_uses_anniversary', billSettings.rentUsesDateToDate);
-          await m.renameColumn(billSettings, 'electricity_uses_anniversary', billSettings.electricityUsesDateToDate);
-          await m.renameColumn(billSettings, 'water_uses_anniversary', billSettings.waterUsesDateToDate);
-          await m.renameColumn(billSettings, 'maintenance_uses_anniversary', billSettings.maintenanceUsesDateToDate);
-          await m.renameColumn(billSettings, 'other_uses_anniversary', billSettings.otherUsesDateToDate);
+          // Rename anniversary billing columns to date-to-date. Only
+          // v10-v17 databases carry the anniversary names: older ones got
+          // the date-to-date names directly (step 7 uses the current
+          // definition) and >=v18 already renamed them. Renaming a column
+          // that does not exist crashes the upgrade.
+          Future<void> renameIfPresent(
+              String fromCol,
+              GeneratedColumn<Object> toCol,
+            ) async {
+            if (await _hasColumn('bill_settings', fromCol)) {
+              await m.renameColumn(billSettings, fromCol, toCol);
+            }
+          }
+          await renameIfPresent('rent_uses_anniversary', billSettings.rentUsesDateToDate);
+          await renameIfPresent('electricity_uses_anniversary', billSettings.electricityUsesDateToDate);
+          await renameIfPresent('water_uses_anniversary', billSettings.waterUsesDateToDate);
+          await renameIfPresent('maintenance_uses_anniversary', billSettings.maintenanceUsesDateToDate);
+          await renameIfPresent('other_uses_anniversary', billSettings.otherUsesDateToDate);
         }
         if (from < 19) {
           // Add isArchived columns
-          await m.addColumn(properties, properties.isArchived);
-          await m.addColumn(rooms, rooms.isArchived);
-          await m.addColumn(tenants, tenants.isArchived);
+          await _addColumnIfAbsent(m, properties, properties.isArchived);
+          await _addColumnIfAbsent(m, rooms, rooms.isArchived);
+          await _addColumnIfAbsent(m, tenants, tenants.isArchived);
+        }
+        if (from < 20) {
+          // The water date-to-date default in the table definition changed
+          // from false to true, but SQLite cannot ALTER a column DEFAULT.
+          // Databases upgraded from <=v18 carry DEFAULT 0 while fresh
+          // installs get DEFAULT 1. Recreate the table so the DDL matches
+          // the current definition — TableMigration preserves every
+          // existing row/value (a user's explicit water toggle survives).
+          await m.alterTable(TableMigration(billSettings));
         }
       },
     );
