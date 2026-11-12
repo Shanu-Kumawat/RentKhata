@@ -304,6 +304,19 @@ class BillingRepositoryImpl implements BillingRepository {
     // Get old bill for diff logging
     final oldBill = await _billingDao.getBillById(bill.id);
 
+    // The UI guards this too, but every non-UI path must respect it as
+    // well: an amount below the collected total flips the bill to "paid"
+    // for money nobody received and makes pending go negative.
+    final collected = await _billingDao.getTotalPaidForBill(bill.id);
+    if (bill.amount < collected) {
+      throw ArgumentError.value(
+        bill.amount,
+        'amount',
+        'Bill amount cannot be less than the already collected amount '
+        '($collected). Delete payments first.',
+      );
+    }
+
     final entity = BillEntity(
       id: bill.id,
       occupancyId: bill.occupancyId,
