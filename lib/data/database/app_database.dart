@@ -81,7 +81,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.e);
 
   @override
-  int get schemaVersion => 20;
+  int get schemaVersion => 21;
 
   /// Adds [column] to [table] only when it doesn't already exist.
   ///
@@ -466,6 +466,34 @@ Thank you for your payment.
           // the current definition — TableMigration preserves every
           // existing row/value (a user's explicit water toggle survives).
           await m.alterTable(TableMigration(billSettings));
+        }
+        if (from < 21) {
+          // One-time conversion of B6: before v21 a negative settlement
+          // (tenant owes) was stored as depositReturnedAmount=0 with the
+          // owed figure living ONLY inside the free-text settlement notes
+          // ("...; Refund: ₹-N"). Backfill the structured columns from
+          // those notes once, so the UI can stop parsing free text.
+          final rows = await customSelect(
+            "SELECT id, settlement_notes FROM occupancies "
+            "WHERE is_settled = 1 "
+            "AND (deposit_returned_amount IS NULL OR deposit_returned_amount = 0) "
+            "AND settlement_notes LIKE '%Refund:%'",
+          ).get();
+          final regex = RegExp(r'-\s*[\d][\d.,]*');
+          for (final row in rows) {
+            final notes = row.data['settlement_notes'] as String?;
+            if (notes == null) continue;
+            final match = regex.firstMatch(notes.split('Refund:').last);
+            if (match == null) continue;
+            final owed =
+                double.tryParse(match.group(0)!.replaceAll(',', '')) ?? 0;
+            if (owed >= 0) continue;
+            await customStatement(
+              'UPDATE occupancies SET deposit_status = ?, '
+              'deposit_returned_amount = ? WHERE id = ?',
+              [DepositStatus.owes.name, owed, row.data['id']],
+            );
+          }
         }
       },
     );

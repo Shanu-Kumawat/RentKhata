@@ -7,7 +7,7 @@ part 'occupancy.freezed.dart';
 part 'occupancy.g.dart';
 
 /// Deposit status enumeration.
-enum DepositStatus { pending, received, partiallyReturned, returned }
+enum DepositStatus { pending, received, partiallyReturned, returned, owes }
 
 /// Represents a tenant's occupancy of a room.
 @freezed

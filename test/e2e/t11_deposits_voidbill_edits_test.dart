@@ -123,6 +123,43 @@ void main() {
       expect(occ.depositStatus, DepositStatus.returned);
     });
 
+    test('settlement where tenant OWES persists owes status with signed value',
+        () async {
+      final propertyId = await app.propertyRepo.createProperty(name: 'P');
+      final roomId = await app.propertyRepo.createRoom(
+        propertyId: propertyId,
+        roomNumber: '1104',
+      );
+      final tenantId = await app.tenantRepo.createTenant(name: 'Ower');
+      final occupancyId = await app.tenantRepo.createOccupancy(
+        roomId: roomId,
+        tenantId: tenantId,
+        moveInDate: DateTime(2026, 1, 1),
+        agreedRent: 10000,
+        securityDeposit: 20000,
+      );
+
+      // Tenant owes 7000: deductions exceeded the deposit (refund -7000).
+      final ok = await app.tenantRepo.endOccupancy(
+        occupancyId,
+        DateTime(2026, 6, 30),
+        deductionAmount: 3000,
+        deductionReason: 'Damage',
+        isSettled: true,
+        depositReturnedAmount: -7000,
+      );
+      expect(ok, isTrue);
+
+      final occ = (await app.tenantRepo.getOccupancyById(occupancyId))!;
+      expect(occ.depositStatus, DepositStatus.owes,
+          reason: 'the landlord cannot recover who owes money if the status '
+              'reads "returned" with a zero refund');
+      expect(occ.depositReturnedAmount, -7000,
+          reason: 'signed value: negative = tenant owes');
+      expect(occ.isSettled, isTrue);
+      expect(occ.depositReturnedDate, isNotNull);
+    });
+
     test('endOccupancy without settlement keeps deposit pending', () async {
       final propertyId = await app.propertyRepo.createProperty(name: 'P');
       final roomId = await app.propertyRepo.createRoom(

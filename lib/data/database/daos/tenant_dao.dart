@@ -167,6 +167,17 @@ class TenantDao extends DatabaseAccessor<AppDatabase> with _$TenantDaoMixin {
 
     if (occupancy == null) return false;
 
+    // depositReturnedAmount is SIGNED: a negative value means the
+    // deductions exceeded the deposit and the tenant still owes money.
+    final DepositStatus? settlementStatus;
+    if (!isSettled) {
+      settlementStatus = null;
+    } else {
+      settlementStatus = (depositReturnedAmount ?? 0) < 0
+          ? DepositStatus.owes
+          : DepositStatus.returned;
+    }
+
     return update(occupancies).replace(
       occupancy.copyWith(
         moveOutDate: Value(moveOutDate),
@@ -179,7 +190,7 @@ class TenantDao extends DatabaseAccessor<AppDatabase> with _$TenantDaoMixin {
         depositReturnedDate: isSettled
             ? Value(DateTime.now())
             : const Value.absent(),
-        depositStatus: isSettled ? DepositStatus.returned : null,
+        depositStatus: settlementStatus,
       ),
     );
   }

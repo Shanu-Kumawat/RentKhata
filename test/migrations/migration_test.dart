@@ -18,8 +18,8 @@ void main() {
   final verifier = SchemaVerifier(schema_helper.GeneratedHelper());
 
   group('T13: schema migrations', () {
-    for (final version in [1, 5, 10, 13, 16, 18, 19]) {
-      test('v$version → v20 migrates and validates cleanly', () async {
+    for (final version in [1, 5, 10, 13, 16, 18, 19, 20]) {
+      test('v$version → v21 migrates and validates cleanly', () async {
         final schema = await verifier.schemaAt(version);
         // ignore: avoid_print
         print('T13: schemaAt($version) ok, opening AppDatabase');
@@ -29,7 +29,7 @@ void main() {
           // the final schema against the v19 expectation.
           // ignore: avoid_print
           print('T13: v$version starting migrateAndValidate');
-          await verifier.migrateAndValidate(db, 20);
+          await verifier.migrateAndValidate(db, 21);
           // ignore: avoid_print
           print('T13: v$version migrated OK');
           await db.close();
@@ -39,7 +39,69 @@ void main() {
       });
     }
 
-    test('v1 → v20: user data survives the full journey', () async {
+    test('v20 → v21: legacy owes rows are backfilled from settlement notes',
+        () async {
+      final schema = await verifier.schemaAt(20);
+      try {
+        final raw = schema.rawDatabase;
+
+        // A pre-v21 row: settled, refund clamped to 0, owes-figure only in
+        // the notes text (exactly what the old move-out flow wrote).
+        final epoch = DateTime(2026, 1, 1).millisecondsSinceEpoch ~/ 1000;
+        raw.execute(
+          "INSERT INTO properties (id, name, created_at) VALUES (1, 'P', $epoch)",
+        );
+        raw.execute(
+          "INSERT INTO rooms (id, property_id, room_number, base_rent, "
+          "has_electricity_meter, current_electricity_rate, created_at) "
+          "VALUES (1, 1, '1', 10000.0, 0, 7.0, $epoch)",
+        );
+        raw.execute(
+          "INSERT INTO tenants (id, name, is_police_verified, created_at) "
+          "VALUES (1, 'T', 0, $epoch)",
+        );
+        raw.execute(
+          "INSERT INTO occupancies (id, room_id, tenant_id, move_in_date, "
+          "agreed_rent, security_deposit, is_active, deposit_status, "
+          "is_settled, deposit_returned_amount, settlement_notes) "
+          "VALUES (1, 1, 1, $epoch, 10000.0, 20000.0, 0, 'returned', 1, 0, "
+          "'Bill Deductions: ₹ 27,000; Refund: ₹ -7,000')",
+        );
+        // A genuinely-zero-refund row must NOT be touched.
+        raw.execute(
+          "INSERT INTO occupancies (id, room_id, tenant_id, move_in_date, "
+          "agreed_rent, security_deposit, is_active, deposit_status, "
+          "is_settled, deposit_returned_amount, settlement_notes) "
+          "VALUES (2, 1, 1, $epoch, 10000.0, 10000.0, 0, 'returned', 1, 0, "
+          "'Bill Deductions: ₹ 10,000; Refund: ₹ 0')",
+        );
+
+        final db = AppDatabase.forTesting(schema.newConnection().executor);
+        await verifier.migrateAndValidate(db, 21);
+
+        final owes = await db.customSelect(
+          'SELECT deposit_status, deposit_returned_amount FROM occupancies '
+          'WHERE id = 1',
+        ).getSingle();
+        expect(owes.data['deposit_status'], 'owes',
+            reason: 'the owes figure must become structured data');
+        expect(owes.data['deposit_returned_amount'], -7000.0);
+
+        final zero = await db.customSelect(
+          'SELECT deposit_status, deposit_returned_amount FROM occupancies '
+          'WHERE id = 2',
+        ).getSingle();
+        expect(zero.data['deposit_status'], 'returned',
+            reason: 'genuinely-zero refunds must stay returned');
+        expect(zero.data['deposit_returned_amount'], 0.0);
+
+        await db.close();
+      } finally {
+        schema.close();
+      }
+    });
+
+    test('v1 → v21: user data survives the full journey', () async {
       final schema = await verifier.schemaAt(1);
       final epoch = DateTime(2026, 1, 1).millisecondsSinceEpoch ~/ 1000;
       final epoch2 = DateTime(2026, 1, 8).millisecondsSinceEpoch ~/ 1000;
@@ -104,7 +166,7 @@ void main() {
 
       // Migrate with the REAL app database class.
       final db = AppDatabase.forTesting(schema.newConnection().executor);
-      await verifier.migrateAndValidate(db, 20);
+      await verifier.migrateAndValidate(db, 21);
 
       // Everything must still be here, unchanged.
       Future<int> count(String table) async {

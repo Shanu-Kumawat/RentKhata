@@ -37,6 +37,8 @@ class DepositService {
         return 'Partially Returned';
       case DepositStatus.returned:
         return 'Returned';
+      case DepositStatus.owes:
+        return 'Tenant Owes';
     }
   }
 
@@ -51,6 +53,8 @@ class DepositService {
         return 0xFF2196F3; // Blue
       case DepositStatus.returned:
         return 0xFF9E9E9E; // Grey
+      case DepositStatus.owes:
+        return 0xFFF44336; // Red — tenant still owes money
     }
   }
 

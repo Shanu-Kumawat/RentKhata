@@ -665,19 +665,12 @@ class _DepositSettlementCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final statusColor = _getStatusColor(occupancy.depositStatus);
     
+    // Read the structured columns only — depositReturnedAmount is SIGNED:
+    // negative means the tenant still owes (historic rows were backfilled
+    // by the v21 migration from their settlement notes). Parsing the free
+    // text here made structured and textual sources of truth compete.
     double exactRefundAmount = occupancy.depositReturnedAmount ?? 0;
     double exactTotalDeductions = occupancy.securityDeposit - exactRefundAmount;
-
-    if (occupancy.settlementNotes != null && occupancy.settlementNotes!.contains('Refund:')) {
-      try {
-        final refundStr = occupancy.settlementNotes!.split('Refund:').last;
-        final numStr = refundStr.replaceAll(RegExp(r'[^\d.-]'), '');
-        if (numStr.isNotEmpty) {
-          exactRefundAmount = double.parse(numStr);
-          exactTotalDeductions = occupancy.securityDeposit - exactRefundAmount;
-        }
-      } catch (_) {}
-    }
 
     final double manualDeductions = occupancy.deductionAmount > 0 ? occupancy.deductionAmount : 0;
     final double billDeductions = exactTotalDeductions > manualDeductions 
@@ -706,7 +699,7 @@ class _DepositSettlementCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    occupancy.depositStatus == DepositStatus.returned && exactRefundAmount < 0
+                    occupancy.depositStatus == DepositStatus.owes
                         ? l10n.settledStatusCap
                         : occupancy.depositStatus.toString().split('.').last.toUpperCase(),
                     style: Theme.of(context).textTheme.labelSmall?.copyWith(
@@ -817,19 +810,9 @@ class _DepositSettlementCard extends StatelessWidget {
           final landlordRepo = ref.read(landlordRepositoryProvider);
           final landlord = await landlordRepo.getLandlord();
 
+          // Structured columns only (signed value — see the settlement card).
           double exactRefundAmount = occupancy.depositReturnedAmount ?? 0;
           double exactTotalDeductions = occupancy.securityDeposit - exactRefundAmount;
-          
-          if (occupancy.settlementNotes != null && occupancy.settlementNotes!.contains('Refund:')) {
-            try {
-              final refundStr = occupancy.settlementNotes!.split('Refund:').last;
-              final numStr = refundStr.replaceAll(RegExp(r'[^\d.-]'), '');
-              if (numStr.isNotEmpty) {
-                exactRefundAmount = double.parse(numStr);
-                exactTotalDeductions = occupancy.securityDeposit - exactRefundAmount;
-              }
-            } catch (_) {}
-          }
 
           final billingRepo = ref.read(billingRepositoryProvider);
           final List<SettlementBillDeduction> settlementDeductions = [];
@@ -903,6 +886,8 @@ class _DepositSettlementCard extends StatelessWidget {
         return AppColors.warning;
       case DepositStatus.returned:
         return AppColors.onSurfaceVariant;
+      case DepositStatus.owes:
+        return AppColors.error;
       default:
         return AppColors.info;
     }
