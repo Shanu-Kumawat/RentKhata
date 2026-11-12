@@ -4225,12 +4225,6 @@ abstract class AppLocalizations {
   /// **'Add Room'**
   String get addRoomTitle;
 
-  /// No description provided for @roomNumberLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Room Number/Name *'**
-  String get roomNumberLabel;
-
   /// No description provided for @roomNumberHint.
   ///
   /// In en, this message translates to:
@@ -5478,6 +5472,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first.'**
   String get dataLossWarning;
+
+  /// No description provided for @selectTenantToGenerateBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a tenant below to generate their upcoming or overdue bill.'**
+  String get selectTenantToGenerateBill;
+
+  /// No description provided for @selectTenantToUpdateAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a tenant below to view their profile and update their agreement status.'**
+  String get selectTenantToUpdateAgreement;
+
+  /// No description provided for @createBillBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Create'**
+  String get createBillBtn;
+
+  /// No description provided for @renewBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renew'**
+  String get renewBtn;
+
+  /// No description provided for @tenantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenant'**
+  String get tenantLabel;
+
+  /// No description provided for @roomNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Room Number/Name *'**
+  String get roomNumberLabel;
+
+  /// No description provided for @roomNumberUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Room {roomNumber}'**
+  String roomNumberUnit(String roomNumber);
 }
 
 class _AppLocalizationsDelegate

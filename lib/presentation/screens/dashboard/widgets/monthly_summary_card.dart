@@ -24,9 +24,28 @@ class MonthlySummaryCard extends ConsumerWidget {
     final financialsAsync = ref.watch(filteredFinancialsProvider);
     final statusAsync = ref.watch(roomStatusListProvider);
 
+    // A failed provider must not silently hide the summary — surface it.
+    if (financialsAsync.hasError) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        child: Text(
+          '${AppLocalizations.of(context)!.errorPrefix}${financialsAsync.error}',
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: Theme.of(context)
+              .textTheme
+              .bodySmall
+              ?.copyWith(color: AppColors.errorOf(context)),
+        ),
+      );
+    }
+
     final financials = financialsAsync.value;
     final items = statusAsync.value ?? const <RoomStatusItem>[];
-    if (financials == null || items.isEmpty) {
+    // No data yet (initial async gap) — hide until the first snapshot.
+    // Zero occupied rooms, on the other hand, is a meaningful state: the
+    // card below renders with zero figures instead of vanishing.
+    if (financials == null) {
       return const SizedBox.shrink();
     }
 

@@ -56,7 +56,7 @@ class ExpiringAgreementsBottomSheet extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  'Renew Agreements',
+                  AppLocalizations.of(context)!.renewAgreements,
                   style: AppTypography.sectionTitle(color: theme.colorScheme.onSurface),
                 ),
               ],
@@ -68,7 +68,7 @@ class ExpiringAgreementsBottomSheet extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Select a tenant below to view their profile and update their agreement status.',
+                AppLocalizations.of(context)!.selectTenantToUpdateAgreement,
                 style: AppTypography.body(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
@@ -121,7 +121,8 @@ class _ExpiringAgreementTile extends StatelessWidget {
           ),
           Expanded(
             child: Text(
-              status.occupancy.tenantName ?? 'Tenant',
+              status.occupancy.tenantName ??
+                  AppLocalizations.of(context)!.tenantLabel,
               style: AppTypography.cardTitle(color: Theme.of(context).colorScheme.onSurface),
               overflow: TextOverflow.ellipsis,
             ),
@@ -147,7 +148,7 @@ class _ExpiringAgreementTile extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Renew',
+          AppLocalizations.of(context)!.renewBtn,
           style: AppTypography.badge(),
         ),
       ),

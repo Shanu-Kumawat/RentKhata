@@ -2297,9 +2297,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get addRoomTitle => 'कमरा जोड़ें';
 
   @override
-  String get roomNumberLabel => 'कमरा नंबर/नाम *';
-
-  @override
   String get roomNumberHint => 'उदा., 101, ग्राउंड फ्लोर बायां';
 
   @override
@@ -2961,4 +2958,29 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get dataLossWarning =>
       'आपका डेटा केवल इसी डिवाइस पर संग्रहीत है। ऐप अनइंस्टॉल करने या उसका डेटा साफ़ करने से आपका हिसाब-किताब हमेशा के लिए डिलीट हो जाता है — पहले बैकअप एक्सपोर्ट करें।';
+
+  @override
+  String get selectTenantToGenerateBill =>
+      'आगामी या बकाया बिल बनाने के लिए नीचे किरायेदार चुनें।';
+
+  @override
+  String get selectTenantToUpdateAgreement =>
+      'प्रोफ़ाइल देखने और अपनी अग्रीमेंट स्थिति अपडेट करने के लिए नीचे किरायेदार चुनें।';
+
+  @override
+  String get createBillBtn => 'बनाएँ';
+
+  @override
+  String get renewBtn => 'नवीनीकृत करें';
+
+  @override
+  String get tenantLabel => 'किरायेदार';
+
+  @override
+  String get roomNumberLabel => 'कमरा नंबर/नाम *';
+
+  @override
+  String roomNumberUnit(String roomNumber) {
+    return 'रूम $roomNumber';
+  }
 }

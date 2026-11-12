@@ -54,7 +54,7 @@ class AttentionBottomSheet extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  'Pending Invoices',
+                  AppLocalizations.of(context)!.pendingInvoices,
                   style: AppTypography.sectionTitle(color: theme.colorScheme.onSurface),
                 ),
               ],
@@ -66,7 +66,7 @@ class AttentionBottomSheet extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Select a tenant below to generate their upcoming or overdue bill.',
+                AppLocalizations.of(context)!.selectTenantToGenerateBill,
                 style: AppTypography.body(color: theme.colorScheme.onSurfaceVariant),
               ),
             ),
@@ -112,7 +112,8 @@ class _BillingAttentionTile extends StatelessWidget {
       BillingCycleStatus.overdue => AppColors.errorOf(context),
       BillingCycleStatus.dueSoon => AppColors.warningOf(context),
       BillingCycleStatus.pending => theme.colorScheme.onSurfaceVariant,
-      BillingCycleStatus.upToDate => Colors.transparent,
+      // A visible success tone — transparent rendered an invisible tile.
+      BillingCycleStatus.upToDate => AppColors.successOf(context),
     };
 
     return ListTile(
@@ -144,7 +145,7 @@ class _BillingAttentionTile extends StatelessWidget {
         ),
       ),
       title: Text(
-        'Room ${item.roomNumber} - ${item.tenantName}',
+        '${AppLocalizations.of(context)!.roomNumberUnit(item.roomNumber)} - ${item.tenantName}',
         style: AppTypography.cardTitle(color: theme.colorScheme.onSurface),
         overflow: TextOverflow.ellipsis,
       ),
@@ -170,7 +171,7 @@ class _BillingAttentionTile extends StatelessWidget {
           ),
         ),
         child: Text(
-          'Create',
+          AppLocalizations.of(context)!.createBillBtn,
           style: AppTypography.badge(),
         ),
       ),

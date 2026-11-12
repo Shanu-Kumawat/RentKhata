@@ -70,6 +70,11 @@ class _PrefsKeys {
 
 /// Theme settings notifier that persists preferences.
 class ThemeSettingsNotifier extends Notifier<AppTheme> {
+  /// Bumped on every user selection; the async prefs load only applies its
+  /// result if no selection happened meanwhile (otherwise a slow load
+  /// would clobber the user's choice with the stale persisted value).
+  int _selectionGeneration = 0;
+
   @override
   AppTheme build() {
     // Load saved settings asynchronously
@@ -80,13 +85,17 @@ class ThemeSettingsNotifier extends Notifier<AppTheme> {
   Future<void> _loadFromPrefs() async {
     final prefs = await SharedPreferences.getInstance();
     final themeIndex = prefs.getInt(_PrefsKeys.appTheme);
-    if (themeIndex != null && themeIndex < AppTheme.values.length) {
+    final generationAtStart = _selectionGeneration;
+    if (themeIndex != null &&
+        themeIndex < AppTheme.values.length &&
+        _selectionGeneration == generationAtStart) {
       state = AppTheme.values[themeIndex];
     }
   }
 
   /// Set the app theme and persist.
   Future<void> setTheme(AppTheme theme) async {
+    _selectionGeneration++;
     state = theme;
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_PrefsKeys.appTheme, theme.index);

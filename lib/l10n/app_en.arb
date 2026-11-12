@@ -18,7 +18,7 @@
   "termsOfService": "Terms of Service",
   "and": " and ",
   "privacyPolicy": "Privacy Policy",
-  "helpAndSupport": "Help & Support",
+  "helpAndSupport": "Help / Support",
   "openSourceLicenses": "Open Source Licenses",
   "couldNotOpenLink": "Could not open link: {error}",
   "@couldNotOpenLink": {
@@ -883,7 +883,6 @@
   "electricityMeterBills": "Electricity Meter Bills",
   "electricityMeterReadings": "Electricity Meter Readings",
   "electricityRateInfoText": "Set the default electricity rate applied to new bills.",
-  "electricityRates": "Electricity Rates",
   "electricityRatesSubtitle": "Configure default rate per unit for electricity",
   "enableAppLock": "Enable App Lock",
   "enterValidRate": "Enter Valid Rate",
@@ -895,7 +894,6 @@
   "lockOnExitSubtitle": "Instantly lock the app when you leave it",
   "maintenanceCharges": "Maintenance Charges",
   "messageBody": "Message Body",
-  "messageTemplates": "Message Templates",
   "messageTemplatesSubtitle": "Customize WhatsApp and SMS templates",
   "minutes": "{count} minutes",
   "@minutes": {
@@ -1325,7 +1323,6 @@
   "shareThankYouPayment": "Thank you for your payment!",
   "editRoomTitle": "Edit Room",
   "addRoomTitle": "Add Room",
-  "roomNumberLabel": "Room Number/Name *",
   "roomNumberHint": "e.g., 101, Ground Floor Left",
   "monthlyRentHint": "e.g., 5000",
   "electricityMeterToggleTitle": "Electricity Meter",
@@ -1525,8 +1522,8 @@
   "netProfit": "NET PROFIT",
   "netLoss": "NET LOSS",
   "statusPaid": "PAID",
-  "statusOverdue": "OVERDUE",
-  "statusDueSoon": "Due Soon",
+  "statusOverdue": "Overdue",
+  "statusDueSoon": "Due soon",
   "statusAdvance": "Advance",
   "statusPending": "Pending",
   "statusDueSoonCaps": "DUE SOON",
@@ -1572,15 +1569,31 @@
     }
   },
   "statusUpToDate": "Up to date",
-  "statusPending": "Pending",
-  "statusDueSoon": "Due soon",
-  "statusOverdue": "Overdue",
   "cannotEditPaidBill": "This bill has payments. To edit it, please delete the payments from the Payment History below first.",
   "cannotDeletePaidBill": "This bill has payments. To delete it, please delete the payments from the Payment History below first.",
   "privacyLabel": "Privacy",
   "analyticsOptInTitle": "Share anonymous usage data",
   "analyticsOptInSubtitle": "Helps improve the app. No financial data is collected.",
-  "helpAndSupport": "Help / Support",
   "supportEmail": "support@valgravia.com",
-  "dataLossWarning": "Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first."
+  "dataLossWarning": "Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first.",
+  "selectTenantToGenerateBill": "Select a tenant below to generate their upcoming or overdue bill.",
+  "selectTenantToUpdateAgreement": "Select a tenant below to view their profile and update their agreement status.",
+  "createBillBtn": "Create",
+  "renewBtn": "Renew",
+  "tenantLabel": "Tenant",
+  "@selectTenantToGenerateBill": {},
+  "@selectTenantToUpdateAgreement": {},
+  "@createBillBtn": {},
+  "@renewBtn": {},
+  "@tenantLabel": {},
+  "roomNumberLabel": "Room Number/Name *",
+  "@roomLabel": {},
+  "roomNumberUnit": "Room {roomNumber}",
+  "@roomNumberUnit": {
+    "placeholders": {
+      "roomNumber": {
+        "type": "String"
+      }
+    }
+  }
 }

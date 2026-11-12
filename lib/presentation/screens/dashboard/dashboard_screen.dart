@@ -139,6 +139,37 @@ class _ActionRequiredSection extends ConsumerWidget {
     final unpaidBills = unpaidBillsAsync.value ?? [];
     final expiring = expiringAgreementsAsync.value ?? [];
 
+    // A failed provider must never masquerade as "All caught up!" — surface
+    // the error and let the user retry.
+    final failedAsync = [billingAttentionAsync, unpaidBillsAsync, expiringAgreementsAsync]
+        .where((a) => a.hasError)
+        .toList();
+    if (failedAsync.isNotEmpty && !failedAsync.first.isLoading) {
+      final error = failedAsync.first.error;
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Card(
+          color: theme.colorScheme.errorContainer.withValues(alpha: 0.4),
+          child: ListTile(
+            leading: Icon(
+              Icons.cloud_off_rounded,
+              color: AppColors.errorOf(context),
+            ),
+            title: Text(l10n.errorPrefix),
+            subtitle: Text('$error', maxLines: 2, overflow: TextOverflow.ellipsis),
+            trailing: IconButton(
+              icon: const Icon(Icons.refresh_rounded),
+              onPressed: () {
+                ref.invalidate(unpaidBillsProvider);
+                ref.invalidate(billingAttentionListProvider);
+                ref.invalidate(expiringAgreementsProvider);
+              },
+            ),
+          ),
+        ),
+      );
+    }
+
     // If completely empty and finished loading, show empty state
     final isLoading =
         billingAttentionAsync.isLoading ||
@@ -520,11 +551,11 @@ class _LivePropertyStatusList extends ConsumerWidget {
           return const _SmartEmptyState();
         }
 
-        // Group items by propertyName
-        final Map<String, List<RoomStatusItem>> grouped = {};
+        // Group items by property ID — two distinct properties can share a
+        // name; the name is only a display label.
+        final Map<int, List<RoomStatusItem>> grouped = {};
         for (final item in items) {
-          final prop = item.propertyName.isEmpty ? l10n.property : item.propertyName;
-          grouped.putIfAbsent(prop, () => []).add(item);
+          grouped.putIfAbsent(item.propertyId, () => []).add(item);
         }
 
         final hasMultipleProperties = grouped.length > 1;
@@ -582,8 +613,11 @@ class _LivePropertyStatusList extends ConsumerWidget {
         final propertyEntries = grouped.entries.toList();
         return Column(
           children: propertyEntries.map((entry) {
+            final label = entry.value.first.propertyName.isEmpty
+                ? l10n.property
+                : entry.value.first.propertyName;
             return _PropertyGroupCard(
-              propertyName: entry.key,
+              propertyName: label,
               rooms: entry.value,
             );
           }).toList(),
@@ -720,17 +754,13 @@ class _SmartEmptyState extends ConsumerWidget {
                 FilledButton.icon(
                       onPressed: onAction,
                       icon: Icon(PhosphorIcons.arrowRight, size: 18)
-                          .animate(onPlay: (controller) => controller.repeat())
+                          .animate(
+                            onPlay: (controller) =>
+                                controller.repeat(reverse: true),
+                          )
                           .moveX(
                             begin: 0,
                             end: 4,
-                            duration: 1.seconds,
-                            curve: Curves.easeInOut,
-                          )
-                          .then()
-                          .moveX(
-                            begin: 4,
-                            end: 0,
                             duration: 1.seconds,
                             curve: Curves.easeInOut,
                           ),
@@ -922,10 +952,10 @@ class _RoomStatusTile extends StatelessWidget {
     this.isGrouped = false,
   });
 
-  String _formatRoomLabel(String roomNumber) {
+  String _formatRoomLabel(AppLocalizations l10n, String roomNumber) {
     final trimmed = roomNumber.trim();
     if (RegExp(r'^\d+$').hasMatch(trimmed)) {
-      return 'Room $trimmed';
+      return l10n.roomNumberUnit(trimmed);
     }
     return trimmed;
   }
@@ -936,7 +966,8 @@ class _RoomStatusTile extends StatelessWidget {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    final roomLabel = _formatRoomLabel(item.roomNumber);
+    final roomLabel = _formatRoomLabel(
+      AppLocalizations.of(context)!, item.roomNumber);
 
     final tileContent = Padding(
       padding: EdgeInsets.symmetric(

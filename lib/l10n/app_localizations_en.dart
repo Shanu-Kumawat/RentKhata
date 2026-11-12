@@ -2287,9 +2287,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addRoomTitle => 'Add Room';
 
   @override
-  String get roomNumberLabel => 'Room Number/Name *';
-
-  @override
   String get roomNumberHint => 'e.g., 101, Ground Floor Left';
 
   @override
@@ -2950,4 +2947,29 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dataLossWarning =>
       'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first.';
+
+  @override
+  String get selectTenantToGenerateBill =>
+      'Select a tenant below to generate their upcoming or overdue bill.';
+
+  @override
+  String get selectTenantToUpdateAgreement =>
+      'Select a tenant below to view their profile and update their agreement status.';
+
+  @override
+  String get createBillBtn => 'Create';
+
+  @override
+  String get renewBtn => 'Renew';
+
+  @override
+  String get tenantLabel => 'Tenant';
+
+  @override
+  String get roomNumberLabel => 'Room Number/Name *';
+
+  @override
+  String roomNumberUnit(String roomNumber) {
+    return 'Room $roomNumber';
+  }
 }
