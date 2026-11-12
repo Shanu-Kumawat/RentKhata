@@ -122,8 +122,11 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
         final landlordName = landlord?.name;
         final landlordPhone = landlord?.phone;
 
-        // Create updated bill with new payment amounts for receipt
-        final updatedBill = widget.bill.copyWith(
+        // Receipt must reflect the post-record DB truth (recalculateBillStatus
+        // may have set overdue/sent etc.) — refetch instead of guessing
+        // client-side from the sheet-open snapshot.
+        final savedBill = await repo.getBillById(widget.bill.id);
+        final updatedBill = savedBill ?? widget.bill.copyWith(
           paidAmount: widget.bill.paidAmount + amount,
           pendingAmount: widget.bill.pendingAmount - amount,
           status: (widget.bill.pendingAmount - amount) <= 0

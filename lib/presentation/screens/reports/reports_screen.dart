@@ -10,6 +10,7 @@ import 'widgets/animated_history_graphic.dart';
 import 'widgets/animated_expense_graphic.dart';
 import 'package:intl/intl.dart';
 import '../../../application/providers/billing_providers.dart';
+import '../../../application/providers/dashboard_providers.dart';
 import '../../../application/providers/repository_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
@@ -252,7 +253,7 @@ class _OverviewTab extends ConsumerWidget {
                                 icon: Icons.schedule_rounded,
                                 accentColor: AppColors.warning,
                                 subtitle:
-                                    '${unpaidBills.length} ${unpaidBills.length == 1 ? 'bill' : 'bills'}',
+                                    '${unpaidInYear.length} ${unpaidInYear.length == 1 ? 'bill' : 'bills'}',
                               ),
                             ),
                             const SizedBox(width: 12),
@@ -338,6 +339,9 @@ class _OverviewTab extends ConsumerWidget {
                 final typeBreakdown =
                     <BillType, ({int count, double amount})>{};
                 for (final bill in bills) {
+                  // Voided bills carry a struck-through amount everywhere
+                  // else — they must not inflate the financial breakdown.
+                  if (bill.status == BillStatus.voided) continue;
                   final current = typeBreakdown[bill.billType];
                   typeBreakdown[bill.billType] = (
                     count: (current?.count ?? 0) + 1,
@@ -1467,7 +1471,11 @@ class _BillDetailsSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final paymentsAsync = ref.watch(paymentsForBillProvider(bill.id));
+    // Re-watch the bill itself so Total/Paid/Pending stay fresh after
+    // in-sheet mutations (e.g. deleting a payment recalculates the status).
+    final billAsync = ref.watch(billByIdProvider(bill.id));
+    final currentBill = billAsync.value ?? bill;
+    final paymentsAsync = ref.watch(paymentsForBillProvider(currentBill.id));
 
     return DraggableScrollableSheet(
       initialChildSize: 0.7,
@@ -1527,46 +1535,46 @@ class _BillDetailsSheet extends ConsumerWidget {
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 12),
-                          _InfoRow('Bill #', bill.billNumber ?? '${bill.id}'),
-                          _InfoRow('Period', bill.billingPeriod),
-                          if (bill.roomNumber != null)
-                            _InfoRow('Room', bill.roomNumber!),
-                          if (bill.tenantName != null)
-                            _InfoRow('Tenant', bill.tenantName!),
-                          if (bill.dueDate != null)
+                          _InfoRow('Bill #', currentBill.billNumber ?? '${currentBill.id}'),
+                          _InfoRow('Period', currentBill.billingPeriod),
+                          if (currentBill.roomNumber != null)
+                            _InfoRow('Room', currentBill.roomNumber!),
+                          if (currentBill.tenantName != null)
+                            _InfoRow('Tenant', currentBill.tenantName!),
+                          if (currentBill.dueDate != null)
                             _InfoRow(
                               'Due Date',
-                              DateFormat('dd MMM yyyy').format(bill.dueDate!),
+                              DateFormat('dd MMM yyyy').format(currentBill.dueDate!),
                             ),
                           const Divider(),
-                          _InfoRow('Total Amount', formatCurrency(bill.amount)),
+                          _InfoRow('Total Amount', formatCurrency(currentBill.amount)),
                           _InfoRow(
                             'Paid',
-                            formatCurrency(bill.paidAmount),
+                            formatCurrency(currentBill.paidAmount),
                             color: AppColors.success,
                           ),
                           _InfoRow(
                             'Pending',
-                            formatCurrency(bill.pendingAmount),
-                            color: bill.pendingAmount > 0
+                            formatCurrency(currentBill.pendingAmount),
+                            color: currentBill.pendingAmount > 0
                                 ? AppColors.error
                                 : AppColors.success,
                           ),
-                          if (bill.electricityPrevReading != null) ...[
+                          if (currentBill.electricityPrevReading != null) ...[
                             const Divider(),
                             _InfoRow(
                               'Previous Reading',
-                              bill.electricityPrevReading!.toStringAsFixed(0),
+                              currentBill.electricityPrevReading!.toStringAsFixed(0),
                             ),
                             _InfoRow(
                               'Current Reading',
-                              bill.electricityCurrReading?.toStringAsFixed(0) ??
+                              currentBill.electricityCurrReading?.toStringAsFixed(0) ??
                                   'N/A',
                             ),
                             _InfoRow(
                               'Units Consumed',
-                              ((bill.electricityCurrReading ?? 0) -
-                                      (bill.electricityPrevReading ?? 0))
+                              ((currentBill.electricityCurrReading ?? 0) -
+                                      (currentBill.electricityPrevReading ?? 0))
                                   .toStringAsFixed(0),
                             ),
                           ],
@@ -1718,14 +1726,25 @@ class _BillDetailsSheet extends ConsumerWidget {
     );
 
     if (confirmed == true && context.mounted) {
-      final repo = ref.read(billingRepositoryProvider);
-      await repo.deletePayment(payment.id);
-      ref.invalidate(paymentsForBillProvider(bill.id));
-      ref.invalidate(billsStreamProvider);
-      if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.paymentDeletedSuccess)));
+      try {
+        final repo = ref.read(billingRepositoryProvider);
+        await repo.deletePayment(payment.id);
+        ref.invalidate(paymentsForBillProvider(bill.id));
+        ref.invalidate(billByIdProvider(bill.id));
+        ref.invalidate(billsStreamProvider);
+        ref.invalidate(unpaidBillsProvider);
+        ref.invalidate(dashboardSummaryProvider);
+        if (context.mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.paymentDeletedSuccess)));
+        }
+      } catch (e) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+          );
+        }
       }
     }
   }

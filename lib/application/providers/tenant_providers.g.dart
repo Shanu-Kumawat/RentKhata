@@ -1038,6 +1038,115 @@ final class FamilyMembersForOccupancyFamily extends $Family
   String toString() => r'familyMembersForOccupancyProvider';
 }
 
+/// Family members across ALL of a tenant's occupancies (past and present),
+/// deduplicated by name+relationship+phone. Used by the move-in sheet to
+/// carry returning family members into a new occupancy: a tenant who is not
+/// currently occupying has no active occupancy, so members can only come
+/// from history.
+
+@ProviderFor(familyMemberHistoryForTenant)
+final familyMemberHistoryForTenantProvider =
+    FamilyMemberHistoryForTenantFamily._();
+
+/// Family members across ALL of a tenant's occupancies (past and present),
+/// deduplicated by name+relationship+phone. Used by the move-in sheet to
+/// carry returning family members into a new occupancy: a tenant who is not
+/// currently occupying has no active occupancy, so members can only come
+/// from history.
+
+final class FamilyMemberHistoryForTenantProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<FamilyMemberEntityList>,
+          FamilyMemberEntityList,
+          FutureOr<FamilyMemberEntityList>
+        >
+    with
+        $FutureModifier<FamilyMemberEntityList>,
+        $FutureProvider<FamilyMemberEntityList> {
+  /// Family members across ALL of a tenant's occupancies (past and present),
+  /// deduplicated by name+relationship+phone. Used by the move-in sheet to
+  /// carry returning family members into a new occupancy: a tenant who is not
+  /// currently occupying has no active occupancy, so members can only come
+  /// from history.
+  FamilyMemberHistoryForTenantProvider._({
+    required FamilyMemberHistoryForTenantFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'familyMemberHistoryForTenantProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$familyMemberHistoryForTenantHash();
+
+  @override
+  String toString() {
+    return r'familyMemberHistoryForTenantProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<FamilyMemberEntityList> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<FamilyMemberEntityList> create(Ref ref) {
+    final argument = this.argument as int;
+    return familyMemberHistoryForTenant(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is FamilyMemberHistoryForTenantProvider &&
+        other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$familyMemberHistoryForTenantHash() =>
+    r'05062a4cf313c0b7d32429c75b30a036fd7fe11b';
+
+/// Family members across ALL of a tenant's occupancies (past and present),
+/// deduplicated by name+relationship+phone. Used by the move-in sheet to
+/// carry returning family members into a new occupancy: a tenant who is not
+/// currently occupying has no active occupancy, so members can only come
+/// from history.
+
+final class FamilyMemberHistoryForTenantFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<FamilyMemberEntityList>, int> {
+  FamilyMemberHistoryForTenantFamily._()
+    : super(
+        retry: null,
+        name: r'familyMemberHistoryForTenantProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Family members across ALL of a tenant's occupancies (past and present),
+  /// deduplicated by name+relationship+phone. Used by the move-in sheet to
+  /// carry returning family members into a new occupancy: a tenant who is not
+  /// currently occupying has no active occupancy, so members can only come
+  /// from history.
+
+  FamilyMemberHistoryForTenantProvider call(int tenantId) =>
+      FamilyMemberHistoryForTenantProvider._(argument: tenantId, from: this);
+
+  @override
+  String toString() => r'familyMemberHistoryForTenantProvider';
+}
+
 /// Get all occupancies (history) for a tenant.
 
 @ProviderFor(occupanciesForTenant)

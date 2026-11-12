@@ -76,8 +76,10 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
   String? _aadhaarFrontPath;
   String? _aadhaarBackPath;
 
-  // Family member selection for returning tenants
+  // Family member selection for returning tenants (id -> member row from
+  // the tenant's occupancy history, copied into the new occupancy on save).
   Set<int> _selectedFamilyMemberIds = {};
+  Map<int, FamilyMemberEntity> _selectedFamilyMembersById = {};
 
   // New family members to add during move-in
   final List<_NewFamilyMember> _newFamilyMembers = [];
@@ -302,6 +304,22 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
         agreementEndDate: _agreementEndDate,
       );
 
+      // Carry over returning family members selected from the tenant's
+      // history (members are keyed by occupancy, so each stay gets its own
+      // rows).
+      for (final member in _selectedFamilyMembersById.values) {
+        await db.tenantDao.insertFamilyMember(
+          FamilyMembersCompanion.insert(
+            occupancyId: occupancyId,
+            name: member.name,
+            relationship: member.relationship,
+            phone: Value(member.phone),
+            age: Value(member.age),
+            gender: Value(member.gender),
+          ),
+        );
+      }
+
       // Add family members to this occupancy
       for (final member in _newFamilyMembers) {
         await db.tenantDao.insertFamilyMember(
@@ -322,7 +340,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
       }
 
       final totalFamily =
-          _selectedFamilyMemberIds.length + _newFamilyMembers.length;
+          _selectedFamilyMembersById.length + _newFamilyMembers.length;
 
       if (mounted) {
         // Invalidate providers to refresh state across all screens
@@ -756,8 +774,10 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                       _FamilyMemberSelection(
                         tenantId: _selectedTenant!.id,
                         selectedIds: _selectedFamilyMemberIds,
-                        onSelectionChanged: (ids) =>
-                            setState(() => _selectedFamilyMemberIds = ids),
+                        onSelectionChanged: (ids, membersById) => setState(() {
+                          _selectedFamilyMemberIds = ids;
+                          _selectedFamilyMembersById = membersById;
+                        }),
                         newFamilyMembers: _newFamilyMembers,
                         onAddNew: _showAddFamilyMemberDialog,
                         onRemoveNew: (idx) =>
@@ -1584,7 +1604,7 @@ class _NewFamilyMember {
 class _FamilyMemberSelection extends ConsumerWidget {
   final int tenantId;
   final Set<int> selectedIds;
-  final Function(Set<int>) onSelectionChanged;
+  final Function(Set<int>, Map<int, FamilyMemberEntity>) onSelectionChanged;
   final List<_NewFamilyMember> newFamilyMembers;
   final VoidCallback onAddNew;
   final Function(int) onRemoveNew;
@@ -1601,8 +1621,12 @@ class _FamilyMemberSelection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final familyMembersAsync = ref.watch(
-      familyMembersForTenantProvider(tenantId),
+      familyMemberHistoryForTenantProvider(tenantId),
     );
+    final selectedMembersById = <int, FamilyMemberEntity>{
+      for (final m in familyMembersAsync.value ?? const <FamilyMemberEntity>[])
+        m.id: m,
+    };
 
     return Card(
       child: Padding(
@@ -1668,12 +1692,18 @@ class _FamilyMemberSelection extends ConsumerWidget {
                           value: selectedIds.contains(m.id),
                           onChanged: (checked) {
                             final newSet = Set<int>.from(selectedIds);
+                            final newMembersById =
+                                Map<int, FamilyMemberEntity>.from(
+                                  selectedMembersById,
+                                );
                             if (checked ?? false) {
                               newSet.add(m.id);
+                              newMembersById[m.id] = m;
                             } else {
                               newSet.remove(m.id);
+                              newMembersById.remove(m.id);
                             }
-                            onSelectionChanged(newSet);
+                            onSelectionChanged(newSet, newMembersById);
                           },
                           title: Text(m.name),
                           subtitle: Text(

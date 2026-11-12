@@ -94,6 +94,7 @@ class _OccupancyDetailContent extends StatelessWidget {
           else
             _BillList(
               bills: detail.bills,
+              lastPaymentDateByBillId: detail.lastPaymentDateByBillId,
               propertyName: occupancy.propertyName,
               roomNumber: occupancy.roomNumber,
             ),
@@ -434,13 +435,20 @@ class _StatCard extends StatelessWidget {
 
 class _BillCard extends StatelessWidget {
   final Bill bill;
+  final DateTime? lastPaymentDate;
   final String? propertyName;
   final String? roomNumber;
 
-  const _BillCard({required this.bill, this.propertyName, this.roomNumber});
+  const _BillCard({
+    required this.bill,
+    this.lastPaymentDate,
+    this.propertyName,
+    this.roomNumber,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final paidOn = lastPaymentDate;
     final statusColor = bill.isFullyPaid
         ? AppColors.success
         : bill.isOverdue
@@ -556,7 +564,9 @@ class _BillCard extends StatelessWidget {
                   children: [
                     Text(
                       bill.isFullyPaid
-                          ? 'Paid on ${DateFormat('dd MMM').format(bill.dueDate ?? DateTime.now())}'
+                          ? (paidOn != null
+                              ? 'Paid on ${DateFormat('dd MMM').format(paidOn)}'
+                              : 'Paid')
                           : 'Due ${bill.dueDate != null ? DateFormat('dd MMM').format(bill.dueDate!) : 'N/A'}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: bill.isOverdue && !bill.isFullyPaid
@@ -1035,10 +1045,16 @@ class _EmptyState extends StatelessWidget {
 
 class _BillList extends StatefulWidget {
   final List<Bill> bills;
+  final Map<int, DateTime> lastPaymentDateByBillId;
   final String? propertyName;
   final String? roomNumber;
 
-  const _BillList({required this.bills, this.propertyName, this.roomNumber});
+  const _BillList({
+    required this.bills,
+    required this.lastPaymentDateByBillId,
+    this.propertyName,
+    this.roomNumber,
+  });
 
   @override
   State<_BillList> createState() => _BillListState();
@@ -1060,6 +1076,7 @@ class _BillListState extends State<_BillList> {
         ...displayBills.map(
           (bill) => _BillCard(
             bill: bill,
+            lastPaymentDate: widget.lastPaymentDateByBillId[bill.id],
             propertyName: widget.propertyName,
             roomNumber: widget.roomNumber,
           ),

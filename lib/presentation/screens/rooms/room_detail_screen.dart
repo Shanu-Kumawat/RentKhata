@@ -1513,8 +1513,9 @@ class _BillTile extends ConsumerWidget {
     final landlordName = landlord?.name ?? l10n.landlord;
 
     final billingRepo = ref.read(billingRepositoryProvider);
+    // getPaymentsForBill returns newest-first; the latest payment is first.
     final payments = await billingRepo.getPaymentsForBill(bill.id);
-    final latestPayment = payments.isNotEmpty ? payments.last : null;
+    final latestPayment = payments.isNotEmpty ? payments.first : null;
 
     if (!context.mounted) return;
 

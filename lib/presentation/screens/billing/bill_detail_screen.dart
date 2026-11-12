@@ -398,13 +398,17 @@ class _BillDetailContent extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final repo = ref.read(billingRepositoryProvider);
     final isPaid = bill.isFullyPaid;
-    final payments = await repo.getPaymentsForBill(bill.id);
-    final latestPayment = payments.isNotEmpty ? payments.last : null;
 
     if (!context.mounted) return;
 
     try {
+      // getPaymentsForBill returns newest-first; the latest payment is first.
+      // Inside the try so a DB failure surfaces as a snackbar, not an
+      // unhandled async exception.
+      final payments = await repo.getPaymentsForBill(bill.id);
+      final latestPayment = payments.isNotEmpty ? payments.first : null;
       final pdfService = InvoicePdfService();
+      if (!context.mounted) return;
       final file = await withLoadingOverlay(
         context: context,
         action: () {
@@ -472,7 +476,7 @@ class _BillDetailContent extends ConsumerWidget {
     }
   }
 
-  void _sendReminder(
+  Future<void> _sendReminder(
     BuildContext context,
     WidgetRef ref,
     String? landlordName,
@@ -482,13 +486,21 @@ class _BillDetailContent extends ConsumerWidget {
     final landlordAsync = ref.read(landlordProvider);
     final landlord = landlordAsync.value;
 
-    _openPdfPreview(
-      context,
-      ref,
-      landlordName ?? landlord?.name,
-      landlord?.phone,
-      landlord?.upiId,
-    );
+    try {
+      await _openPdfPreview(
+        context,
+        ref,
+        landlordName ?? landlord?.name,
+        landlord?.phone,
+        landlord?.upiId,
+      );
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+        );
+      }
+    }
   }
 
   void _confirmVoid(BuildContext context, WidgetRef ref) async {
@@ -546,6 +558,7 @@ class _BillDetailContent extends ConsumerWidget {
         );
         ref.invalidate(billByIdProvider(bill.id));
         ref.invalidate(billingRepositoryProvider);
+        ref.invalidate(auditLogsForBillProvider(bill.id));
       }
     }
   }
@@ -585,6 +598,7 @@ class _BillDetailContent extends ConsumerWidget {
                   );
                   ref.invalidate(unpaidBillsProvider);
                   ref.invalidate(dashboardSummaryProvider);
+                  ref.invalidate(auditLogsForBillProvider(bill.id));
 
                   Navigator.pop(context); // Go back to room/occupancy screen
                   ScaffoldMessenger.of(context).showSnackBar(
@@ -1191,6 +1205,7 @@ class _ElectricityDetailsCard extends ConsumerWidget {
             ref.invalidate(billByIdProvider(bill.id));
             ref.invalidate(billsForOccupancyProvider(bill.occupancyId));
             ref.invalidate(billsForOccupancyStreamProvider(bill.occupancyId));
+            ref.invalidate(auditLogsForBillProvider(bill.id));
 
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
@@ -1424,6 +1439,7 @@ class _PaymentTile extends ConsumerWidget {
                   ref.invalidate(billsForOccupancyProvider(bill.occupancyId));
                   ref.invalidate(unpaidBillsProvider);
                   ref.invalidate(dashboardSummaryProvider);
+                  ref.invalidate(auditLogsForBillProvider(bill.id));
 
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(

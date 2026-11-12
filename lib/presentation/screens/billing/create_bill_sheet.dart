@@ -630,6 +630,9 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
     if (units > 0) {
       _electricityCharges = units * _electricityRate;
       _amountController.text = _electricityCharges.toStringAsFixed(0);
+      // amount is stored rounded (toStringAsFixed(0)); keep the charges
+      // column identical so the detail card can never contradict the total.
+      _electricityCharges = double.tryParse(_amountController.text) ?? _electricityCharges;
     } else {
       _electricityCharges = 0;
     }

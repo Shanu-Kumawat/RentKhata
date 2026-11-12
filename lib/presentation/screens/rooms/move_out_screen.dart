@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../application/providers/billing_providers.dart';
+import '../../../application/providers/database_provider.dart';
 import '../../../application/providers/dashboard_providers.dart';
 import '../../../application/providers/property_providers.dart';
 import '../../../application/providers/repository_providers.dart';
@@ -442,57 +443,72 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
     setState(() => _isLoading = true);
 
     try {
+      final db = ref.read(appDatabaseProvider);
       final billingRepo = ref.read(billingRepositoryProvider);
+      final tenantRepo = ref.read(tenantRepositoryProvider);
 
       final bills =
           ref.read(billsForOccupancyProvider(widget.occupancy.id)).value ?? [];
 
       final List<SettlementBillDeduction> billDeductions = [];
 
-      // 0. Mark voided bills
-      for (final billId in _selectedBillIdsToVoid) {
-        await billingRepo.voidBill(billId, 'Voided during move-out settlement');
-      }
-
-      // 1. Mark selected bills as PAID (settled via deposit)
-      for (final billId in _selectedBillIdsToDeduct) {
-        final bill = bills.firstWhere((b) => b.id == billId);
-        // Only pay what is pending
-        if (bill.pendingAmount > 0) {
-          billDeductions.add(
-            SettlementBillDeduction(
-              billTypeLabel: getBillTypeLabel(
-                l10n,
-                bill.billType,
-              ).toUpperCase(),
-              period: bill.billingPeriod,
-              amount: bill.pendingAmount,
-            ),
+      // Everything from here to endOccupancy runs in ONE database
+      // transaction: a mid-way failure (stale bill snapshot, void
+      // rejection) rolls back the voids/payments instead of leaving the
+      // ledger half-settled with the occupancy still active.
+      await db.transaction(() async {
+        // 0. Mark voided bills
+        for (final billId in _selectedBillIdsToVoid) {
+          final voided = await billingRepo.voidBill(
+            billId,
+            'Voided during move-out settlement',
           );
-
-          await billingRepo.recordPayment(
-            billId: billId,
-            amount: bill.pendingAmount,
-            paymentMode: PaymentMode.other,
-            notes: l10n.settledViaDeposit,
-            paymentDate: DateTime.now(),
-          );
+          if (!voided) {
+            throw StateError(
+              'Bill #$billId could not be voided (it may already be paid or '
+              'partially paid).',
+            );
+          }
         }
-      }
 
-      // 2. End Occupancy
-      await ref
-          .read(tenantRepositoryProvider)
-          .endOccupancy(
-            widget.occupancy.id,
-            _moveOutDate,
-            deductionAmount: _manualDeduction,
-            deductionReason: _reasonController.text,
-            settlementNotes:
-                'Bill Deductions: ${formatCurrency(totalDeduction - _manualDeduction)}; Refund: ${formatCurrency(refundAmount)}',
-            isSettled: true,
-            depositReturnedAmount: refundAmount > 0 ? refundAmount : 0,
-          );
+        // 1. Mark selected bills as PAID (settled via deposit)
+        for (final billId in _selectedBillIdsToDeduct) {
+          final bill = bills.firstWhere((b) => b.id == billId);
+          // Only pay what is pending
+          if (bill.pendingAmount > 0) {
+            billDeductions.add(
+              SettlementBillDeduction(
+                billTypeLabel: getBillTypeLabel(
+                  l10n,
+                  bill.billType,
+                ).toUpperCase(),
+                period: bill.billingPeriod,
+                amount: bill.pendingAmount,
+              ),
+            );
+
+            await billingRepo.recordPayment(
+              billId: billId,
+              amount: bill.pendingAmount,
+              paymentMode: PaymentMode.other,
+              notes: l10n.settledViaDeposit,
+              paymentDate: DateTime.now(),
+            );
+          }
+        }
+
+        // 2. End Occupancy
+        await tenantRepo.endOccupancy(
+          widget.occupancy.id,
+          _moveOutDate,
+          deductionAmount: _manualDeduction,
+          deductionReason: _reasonController.text,
+          settlementNotes:
+              'Bill Deductions: ${formatCurrency(totalDeduction - _manualDeduction)}; Refund: ${formatCurrency(refundAmount)}',
+          isSettled: true,
+          depositReturnedAmount: refundAmount > 0 ? refundAmount : 0,
+        );
+      });
 
       // 3. Generate Settlement PDF
       final landlordRepo = ref.read(landlordRepositoryProvider);

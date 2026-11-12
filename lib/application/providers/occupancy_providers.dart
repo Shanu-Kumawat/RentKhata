@@ -21,6 +21,10 @@ class OccupancyDetail {
   final double totalPaid;
   final double totalPending;
 
+  /// Most recent payment date per bill id — the real "paid on" date
+  /// (bill.dueDate is the due date, not when it was actually settled).
+  final Map<int, DateTime> lastPaymentDateByBillId;
+
   const OccupancyDetail({
     required this.occupancy,
     required this.bills,
@@ -28,6 +32,7 @@ class OccupancyDetail {
     required this.totalBilled,
     required this.totalPaid,
     required this.totalPending,
+    this.lastPaymentDateByBillId = const {},
   });
 }
 
@@ -95,10 +100,21 @@ Future<OccupancyDetail?> occupancyDetail(Ref ref, int occupancyId) async {
   // Calculate totals
   double totalBilled = 0;
   double totalPaid = 0;
+  final lastPaymentDateByBillId = <int, DateTime>{};
   for (final bill in bills) {
     if (bill.status == BillStatus.voided) continue;
     totalBilled += bill.amount;
     totalPaid += bill.paidAmount;
+
+    // Resolve the real payment date for settled bills.
+    if (bill.paidAmount > 0) {
+      final payments = await db.billingDao.getPaymentsForBill(bill.id);
+      if (payments.isNotEmpty) {
+        lastPaymentDateByBillId[bill.id] = payments
+            .map((p) => p.paymentDate)
+            .reduce((a, b) => a.isAfter(b) ? a : b);
+      }
+    }
   }
 
   return OccupancyDetail(
@@ -108,5 +124,6 @@ Future<OccupancyDetail?> occupancyDetail(Ref ref, int occupancyId) async {
     totalBilled: totalBilled,
     totalPaid: totalPaid,
     totalPending: totalBilled - totalPaid,
+    lastPaymentDateByBillId: lastPaymentDateByBillId,
   );
 }

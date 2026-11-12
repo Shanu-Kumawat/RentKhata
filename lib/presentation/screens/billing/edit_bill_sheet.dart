@@ -194,6 +194,12 @@ class _EditBillSheetState extends ConsumerState<EditBillSheet> {
         electricityRateAtBilling: widget.bill.billType == BillType.electricity
             ? double.tryParse(_rateController.text)
             : widget.bill.electricityRateAtBilling,
+        // Charges must stay in lockstep with the effective amount — at
+        // creation amount == charges (rounded), and the detail card shows
+        // both; letting charges go stale makes the card contradict the total.
+        electricityCharges: widget.bill.billType == BillType.electricity
+            ? (_canEditAmount ? amount : widget.bill.amount)
+            : widget.bill.electricityCharges,
         // Recalculate pending amount if amount changed
         pendingAmount: _canEditAmount
             ? amount - widget.bill.paidAmount
@@ -211,6 +217,8 @@ class _EditBillSheetState extends ConsumerState<EditBillSheet> {
         );
         ref.invalidate(unpaidBillsProvider);
         ref.invalidate(dashboardSummaryProvider);
+        // updateBill writes an audit row; refresh the history section.
+        ref.invalidate(auditLogsForBillProvider(widget.bill.id));
 
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(

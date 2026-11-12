@@ -151,7 +151,7 @@ final class OccupancyDetailProvider
   }
 }
 
-String _$occupancyDetailHash() => r'e4333167ecb77a130eb344d1956bb3cfdfa31f9e';
+String _$occupancyDetailHash() => r'76517bbadcfa6016f05b262a8016f1f6fa206514';
 
 /// Get complete occupancy detail with all related data.
 

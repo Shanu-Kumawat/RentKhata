@@ -54,7 +54,7 @@ final class ScheduleAllNotificationsProvider
 }
 
 String _$scheduleAllNotificationsHash() =>
-    r'f6520d4b4926ef3f7aa5267f53618ed8a05dbc81';
+    r'ca26d49ea2a72561ff0aaf6a0fbc02e7b7e4b27e';
 
 /// Provider that ensures notifications are scheduled on app startup.
 ///
@@ -95,7 +95,7 @@ final class NotificationStartupSchedulerProvider
 }
 
 String _$notificationStartupSchedulerHash() =>
-    r'90a57e9f5b67cc34f6fd5db68f0959cc4e9ba1c2';
+    r'cfa560df0a60b9c83238bef9c9792fedb8e7f671';
 
 /// Provider that ensures notifications are scheduled on app startup.
 ///

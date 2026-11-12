@@ -406,6 +406,15 @@ class _TemplateEditorState extends ConsumerState<_TemplateEditor> {
           id: template.id,
           body: _controller.text,
         );
+      } else {
+        // No default row exists yet (e.g. the startup seeding hasn't landed
+        // for this type) — create it instead of silently reporting success.
+        await repo.createMessageTemplate(
+          templateType: widget.type,
+          name: 'Default ${widget.type.name}',
+          body: _controller.text,
+          isDefault: true,
+        );
       }
 
       ref.invalidate(defaultTemplateProvider(widget.type));

@@ -121,6 +121,33 @@ Stream<FamilyMemberEntityList> familyMembersForOccupancy(
   return db.tenantDao.watchFamilyMembersForOccupancy(occupancyId);
 }
 
+/// Family members across ALL of a tenant's occupancies (past and present),
+/// deduplicated by name+relationship+phone. Used by the move-in sheet to
+/// carry returning family members into a new occupancy: a tenant who is not
+/// currently occupying has no active occupancy, so members can only come
+/// from history.
+@riverpod
+Future<FamilyMemberEntityList> familyMemberHistoryForTenant(
+  Ref ref,
+  int tenantId,
+) async {
+  final db = ref.watch(appDatabaseProvider);
+  // Watch tenants stream so occupancy edits refresh this list.
+  await ref.watch(tenantsStreamProvider().future);
+  final occupancies = await db.tenantDao.getOccupanciesForTenant(tenantId);
+  final seen = <String>{};
+  final members = <FamilyMemberEntity>[];
+  for (final occ in occupancies) {
+    for (final m in await db.tenantDao.getFamilyMembersForOccupancy(occ.id)) {
+      final key = m.phone == null
+          ? m.name
+          : '${m.name}|${m.phone}';
+      if (seen.add(key)) members.add(m);
+    }
+  }
+  return members;
+}
+
 /// Get all occupancies (history) for a tenant.
 @riverpod
 Future<List<Occupancy>> occupanciesForTenant(Ref ref, int tenantId) async {
