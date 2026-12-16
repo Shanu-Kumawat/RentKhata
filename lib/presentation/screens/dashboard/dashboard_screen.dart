@@ -25,9 +25,9 @@ import '../../widgets/staggered_fade_in.dart';
 import 'widgets/attention_bottom_sheet.dart';
 import 'widgets/expiring_agreements_bottom_sheet.dart';
 import 'widgets/monthly_summary_card.dart';
-import 'widgets/premium_animated_orb.dart';
+import 'widgets/animated_status_orb.dart';
 import 'widgets/unpaid_bills_bottom_sheet.dart';
-import '../onboarding/widgets/premium_permission_sheet.dart';
+import '../onboarding/widgets/permission_prompt_sheet.dart';
 
 /// Main dashboard screen showing financial overview and actionable items.
 class DashboardScreen extends ConsumerWidget {
@@ -687,7 +687,7 @@ class _SmartEmptyState extends ConsumerWidget {
         final result = await context.push('/tenants/add');
         if (result == true) {
           if (!context.mounted) return;
-          await PremiumPermissionSheet.showBiometrics(context, ref);
+          await PermissionPromptSheet.showBiometrics(context, ref);
         }
       },
     );
@@ -729,7 +729,7 @@ class _SmartEmptyState extends ConsumerWidget {
             padding: const EdgeInsets.all(32.0),
             child: Column(
               children: [
-                PremiumAnimatedOrb(
+                AnimatedStatusOrb(
                   icon: icon,
                   primaryColor: theme.colorScheme.primary,
                   secondaryColor: theme.colorScheme.secondary,

@@ -2,13 +2,13 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
-class PremiumAnimatedOrb extends StatelessWidget {
+class AnimatedStatusOrb extends StatelessWidget {
   final IconData icon;
   final Color primaryColor;
   final Color secondaryColor;
   final double size;
 
-  const PremiumAnimatedOrb({
+  const AnimatedStatusOrb({
     super.key,
     required this.icon,
     required this.primaryColor,

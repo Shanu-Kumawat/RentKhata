@@ -27,7 +27,7 @@ import '../../../services/ledger_service.dart';
 import '../../../services/pdf_service.dart';
 import '../billing/create_bill_sheet.dart';
 import '../billing/bill_detail_screen.dart';
-import '../onboarding/widgets/premium_permission_sheet.dart';
+import '../onboarding/widgets/permission_prompt_sheet.dart';
 import '../onboarding/widgets/date_to_date_onboarding_sheet.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'move_in_sheet.dart';
@@ -377,7 +377,7 @@ class _RoomDetailContentState extends ConsumerState<_RoomDetailContent> {
     );
 
     if (result == true && mounted) {
-      await PremiumPermissionSheet.showBiometrics(context, ref);
+      await PermissionPromptSheet.showBiometrics(context, ref);
     }
   }
 
@@ -456,7 +456,7 @@ class _RoomDetailContentState extends ConsumerState<_RoomDetailContent> {
       if (allBills.length == 1) {
         didShowNotificationSheet = true;
         // Await the entire notification permission workflow
-        await PremiumPermissionSheet.showNotifications(currentContext, ref);
+        await PermissionPromptSheet.showNotifications(currentContext, ref);
       }
       
       if (!currentContext.mounted) return;

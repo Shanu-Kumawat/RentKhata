@@ -14,10 +14,10 @@ import '../../../router/app_router.dart';
 
 enum PermissionVariant { biometrics, notifications }
 
-class PremiumPermissionSheet extends ConsumerWidget {
+class PermissionPromptSheet extends ConsumerWidget {
   final PermissionVariant variant;
 
-  const PremiumPermissionSheet({super.key, required this.variant});
+  const PermissionPromptSheet({super.key, required this.variant});
 
   /// Check and show biometrics prompt bottom sheet if never shown before.
   static Future<void> showBiometrics(BuildContext context, WidgetRef ref) async {
@@ -59,7 +59,7 @@ class PremiumPermissionSheet extends ConsumerWidget {
       barrierColor: Colors.black.withValues(alpha: 0.6),
       isDismissible: false,
       enableDrag: false,
-      builder: (context) => const PremiumPermissionSheet(
+      builder: (context) => const PermissionPromptSheet(
         variant: PermissionVariant.biometrics,
       ),
     );
@@ -82,7 +82,7 @@ class PremiumPermissionSheet extends ConsumerWidget {
         barrierColor: Colors.black.withValues(alpha: 0.6),
         isDismissible: false,
         enableDrag: false,
-        builder: (context) => const PremiumPermissionSheet(
+        builder: (context) => const PermissionPromptSheet(
           variant: PermissionVariant.notifications,
         ),
       );

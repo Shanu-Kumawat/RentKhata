@@ -14,15 +14,14 @@ import 'app_colors.dart';
 /// the semantic color roles defined in each palette.
 ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
   final isLight = brightness == Brightness.light;
-  final isGold = palette == AppColors.darkGold;
 
   final semanticError = isLight
       ? const Color(0xFFB91C1C)
-      : (isGold ? const Color(0xFFFB7185) : const Color(0xFFF87171));
+      : const Color(0xFFF87171);
 
   final semanticSuccess = isLight
       ? const Color(0xFF15803D)
-      : (isGold ? const Color(0xFF34D399) : const Color(0xFF4ADE80));
+      : const Color(0xFF4ADE80);
 
   final baseTextTheme = isLight
       ? ThemeData.light().textTheme
@@ -87,23 +86,27 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
     colorScheme: ColorScheme(
       brightness: brightness,
       primary: palette.primary,
-      onPrimary: isLight ? Colors.white : palette.heading,
+      onPrimary: palette.onPrimary,
+      primaryContainer: palette.secondary,
+      onPrimaryContainer: palette.primary,
       secondary: palette.secondary,
       onSecondary: palette.heading,
+      secondaryContainer: palette.secondary,
+      onSecondaryContainer: palette.heading,
       tertiary: semanticSuccess,
-      onTertiary: Colors.white,
-      surface: palette.background,
+      onTertiary: isLight ? Colors.white : const Color(0xFF052E16),
+      surface: palette.surface,
       onSurface: palette.heading,
       onSurfaceVariant: palette.bodyText,
       surfaceContainerHighest: palette.secondary,
-      surfaceContainer: palette.background,
-      surfaceContainerHigh: palette.background,
-      surfaceContainerLow: palette.background,
+      surfaceContainerHigh: palette.secondary,
+      surfaceContainer: palette.surface,
+      surfaceContainerLow: palette.surface,
       surfaceContainerLowest: palette.background,
       outline: palette.border,
       outlineVariant: palette.border,
       error: semanticError,
-      onError: Colors.white,
+      onError: isLight ? Colors.white : const Color(0xFF450A0A),
     ),
 
     scaffoldBackgroundColor: palette.background,
@@ -132,14 +135,25 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: palette.border),
       ),
-      color: palette.background,
+      color: palette.surface,
       surfaceTintColor: Colors.transparent,
     ),
 
     elevatedButtonTheme: ElevatedButtonThemeData(
       style: ElevatedButton.styleFrom(
         backgroundColor: palette.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: palette.onPrimary,
+        elevation: 0,
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        textStyle: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600),
+      ),
+    ),
+
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: palette.primary,
+        foregroundColor: palette.onPrimary,
         elevation: 0,
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -166,7 +180,7 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
 
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: palette.background,
+      fillColor: palette.surface,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
@@ -196,13 +210,13 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
     // Floating action button theme
     floatingActionButtonTheme: FloatingActionButtonThemeData(
       backgroundColor: palette.primary,
-      foregroundColor: Colors.white,
+      foregroundColor: palette.onPrimary,
       elevation: 4,
     ),
 
     // Bottom navigation bar theme
     bottomNavigationBarTheme: BottomNavigationBarThemeData(
-      backgroundColor: palette.background,
+      backgroundColor: palette.surface,
       selectedItemColor: palette.primary,
       unselectedItemColor: palette.bodyText,
       type: BottomNavigationBarType.fixed,
@@ -211,8 +225,8 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
 
     // Navigation bar theme (Material 3)
     navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: palette.background,
-      indicatorColor: palette.primary.withAlpha(30),
+      backgroundColor: palette.surface,
+      indicatorColor: palette.primary.withAlpha(24),
       surfaceTintColor: Colors.transparent,
       labelTextStyle: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
@@ -241,14 +255,14 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
 
     // Dialog theme
     dialogTheme: DialogThemeData(
-      backgroundColor: palette.background,
+      backgroundColor: palette.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
     ),
 
     // Bottom sheet theme
     bottomSheetTheme: BottomSheetThemeData(
-      backgroundColor: palette.background,
+      backgroundColor: palette.surface,
       surfaceTintColor: Colors.transparent,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
@@ -257,7 +271,7 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
 
     // Chip theme
     chipTheme: ChipThemeData(
-      backgroundColor: palette.background,
+      backgroundColor: palette.surface,
       side: BorderSide(color: palette.border),
       labelStyle: GoogleFonts.inter(color: palette.heading),
     ),
@@ -275,7 +289,7 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStateProperty.resolveWith((states) {
         if (states.contains(WidgetState.selected)) {
-          return Colors.white;
+          return palette.onPrimary;
         }
         return palette.bodyText;
       }),
@@ -295,7 +309,7 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
         }
         return Colors.transparent;
       }),
-      checkColor: WidgetStateProperty.all(Colors.white),
+      checkColor: WidgetStateProperty.all(palette.onPrimary),
       side: BorderSide(color: palette.border, width: 2),
     ),
 
@@ -338,7 +352,7 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
 
     // Popup menu theme
     popupMenuTheme: PopupMenuThemeData(
-      color: palette.background,
+      color: palette.surface,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
@@ -360,17 +374,18 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
   );
 }
 
-/// Light theme using the light color palette.
-ThemeData lightTheme() {
-  return _buildTheme(AppColors.light, Brightness.light);
+/// Light theme using the selected [palette].
+ThemeData lightTheme({AppColorPalette palette = AppColorPalette.ink}) {
+  return _buildTheme(
+    AppColors.resolvePalette(palette, Brightness.light),
+    Brightness.light,
+  );
 }
 
-/// Dark theme using the blue accent palette (default dark theme).
-ThemeData darkTheme() {
-  return _buildTheme(AppColors.dark, Brightness.dark);
-}
-
-/// Optional dark theme using the gold/beige accent palette.
-ThemeData darkGoldTheme() {
-  return _buildTheme(AppColors.darkGold, Brightness.dark);
+/// Dark theme using the selected [palette].
+ThemeData darkTheme({AppColorPalette palette = AppColorPalette.ink}) {
+  return _buildTheme(
+    AppColors.resolvePalette(palette, Brightness.dark),
+    Brightness.dark,
+  );
 }

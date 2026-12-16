@@ -22,6 +22,7 @@ class RentKhataApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
     final appTheme = ref.watch(themeSettingsProvider);
+    final colorPalette = ref.watch(colorPaletteProvider);
 
     // Ensure default templates exist on startup
     ref.watch(ensureDefaultTemplatesProvider);
@@ -32,32 +33,20 @@ class RentKhataApp extends ConsumerWidget {
     // Watch Locale
     final locale = ref.watch(localeNotifierProvider);
 
-    // Determine theme mode and dark theme based on selection
-    final ThemeMode themeMode;
-    final ThemeData darkThemeData;
-
-    switch (appTheme) {
-      case AppTheme.system:
-        themeMode = ThemeMode.system;
-        darkThemeData = darkTheme();
-      case AppTheme.light:
-        themeMode = ThemeMode.light;
-        darkThemeData = darkTheme();
-      case AppTheme.midnightBlue:
-        themeMode = ThemeMode.dark;
-        darkThemeData = darkTheme();
-      case AppTheme.classicGold:
-        themeMode = ThemeMode.dark;
-        darkThemeData = darkGoldTheme();
-    }
+    // Determine theme mode based on selection
+    final ThemeMode themeMode = switch (appTheme) {
+      AppTheme.system => ThemeMode.system,
+      AppTheme.light => ThemeMode.light,
+      AppTheme.dark => ThemeMode.dark,
+    };
 
     // Wrap with ActivityTracker for inactivity-based locking
     return ActivityTracker(
       child: MaterialApp.router(
         title: 'RentKhata',
         debugShowCheckedModeBanner: false,
-        theme: lightTheme(),
-        darkTheme: darkThemeData,
+        theme: lightTheme(palette: colorPalette),
+        darkTheme: darkTheme(palette: colorPalette),
         themeMode: themeMode,
         locale: locale,
         localizationsDelegates: const [

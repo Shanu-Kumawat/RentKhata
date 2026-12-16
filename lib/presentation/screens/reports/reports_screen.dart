@@ -857,7 +857,7 @@ class _PendingBillsTab extends ConsumerWidget {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
       itemCount: sorted.length,
-      itemBuilder: (context, index) => _PremiumBillCard(bill: sorted[index]),
+      itemBuilder: (context, index) => _ReportBillCard(bill: sorted[index]),
     );
   }
 }
@@ -923,7 +923,7 @@ class _HistoryTab extends ConsumerWidget {
     return ListView.builder(
       padding: const EdgeInsets.all(16),
       itemCount: sorted.length,
-      itemBuilder: (context, index) => _PremiumBillCard(bill: sorted[index]),
+      itemBuilder: (context, index) => _ReportBillCard(bill: sorted[index]),
     );
   }
 }
@@ -932,10 +932,10 @@ class _HistoryTab extends ConsumerWidget {
 // Premium Bill Card (Redesigned)
 // ═══════════════════════════════════════════════════════════════════════════
 
-class _PremiumBillCard extends ConsumerWidget {
+class _ReportBillCard extends ConsumerWidget {
   final Bill bill;
 
-  const _PremiumBillCard({required this.bill});
+  const _ReportBillCard({required this.bill});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

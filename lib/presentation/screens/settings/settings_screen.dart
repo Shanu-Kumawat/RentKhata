@@ -34,6 +34,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final landlordAsync = ref.watch(landlordProvider);
     final appTheme = ref.watch(themeSettingsProvider);
+    final colorPalette = ref.watch(colorPaletteProvider);
     final currentLocale = ref.watch(localeNotifierProvider);
     final analyticsEnabled = ref.watch(analyticsConsentProvider);
     final l10n = AppLocalizations.of(context)!;
@@ -92,9 +93,11 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                   ),
                   title: Text(l10n.theme),
-                  subtitle: Text(appTheme.displayName),
+                  subtitle: Text(
+                    '${appTheme.displayName} · ${colorPalette.displayName}',
+                  ),
                   trailing: const Icon(Icons.chevron_right),
-                  onTap: () => _showThemeSheet(context, ref, appTheme, l10n),
+                  onTap: () => _showThemeSheet(context, ref, l10n),
                 ),
               ),
               // Language selector
@@ -317,57 +320,139 @@ class SettingsScreen extends ConsumerWidget {
   void _showThemeSheet(
     BuildContext context,
     WidgetRef ref,
-    AppTheme currentTheme,
     AppLocalizations l10n,
   ) {
     showModalBottomSheet(
       context: context,
-      builder: (context) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const SizedBox(height: 8),
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Theme.of(context).colorScheme.outline,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Text(
-                l10n.chooseTheme,
-                style: AppTypography.sectionTitle(color: Theme.of(context).colorScheme.onSurface),
-              ),
-            ),
-            const SizedBox(height: 8),
-            ...AppTheme.values.map((theme) {
-              final isSelected = currentTheme == theme;
-              return ListTile(
-                onTap: () {
-                  ref.read(themeSettingsProvider.notifier).setTheme(theme);
-                  Navigator.pop(context);
-                },
-                title: Text(theme.displayName, style: AppTypography.cardTitle(color: Theme.of(context).colorScheme.onSurface)),
-                subtitle: Text(theme.subtitle, style: AppTypography.body(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-                leading: _ThemePreviewSwatch(theme: theme),
-                trailing: isSelected
-                    ? Icon(
-                        PhosphorIcons.checkCircle,
-                        color: Theme.of(context).colorScheme.primary,
-                      )
-                    : Icon(
-                        PhosphorIcons.circle,
-                        color: Theme.of(context).colorScheme.outlineVariant,
+      isScrollControlled: true,
+      builder: (context) => Consumer(
+        builder: (context, ref, _) {
+          final currentTheme = ref.watch(themeSettingsProvider);
+          final currentPalette = ref.watch(colorPaletteProvider);
+          final cs = Theme.of(context).colorScheme;
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Center(
+                    child: Container(
+                      width: 40,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: cs.outline,
+                        borderRadius: BorderRadius.circular(2),
                       ),
-              );
-            }),
-            const SizedBox(height: 16),
-          ],
-        ),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    l10n.chooseTheme,
+                    style: AppTypography.sectionTitle(color: cs.onSurface),
+                  ),
+                  const SizedBox(height: 16),
+                  // Brightness mode segmented selector
+                  Row(
+                    children: AppTheme.values.map((mode) {
+                      final isSelected = currentTheme == mode;
+                      return Expanded(
+                        child: Padding(
+                          padding: EdgeInsets.only(
+                            right: mode == AppTheme.values.last ? 0 : 8,
+                          ),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () => ref
+                                .read(themeSettingsProvider.notifier)
+                                .setTheme(mode),
+                            child: AnimatedContainer(
+                              duration: const Duration(milliseconds: 180),
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 12,
+                                horizontal: 8,
+                              ),
+                              decoration: BoxDecoration(
+                                color: isSelected
+                                    ? cs.primary
+                                    : cs.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: isSelected ? cs.primary : cs.outline,
+                                ),
+                              ),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    mode.icon,
+                                    size: 18,
+                                    color: isSelected
+                                        ? cs.onPrimary
+                                        : cs.onSurfaceVariant,
+                                  ),
+                                  const SizedBox(height: 6),
+                                  Text(
+                                    mode.displayName,
+                                    style: AppTypography.caption(
+                                      color: isSelected
+                                          ? cs.onPrimary
+                                          : cs.onSurface,
+                                    ).copyWith(fontWeight: FontWeight.w600),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    'COLOR PALETTE',
+                    style: AppTypography.overline(color: cs.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 8),
+                  ...AppColorPalette.values.map((palette) {
+                    final isSelected = currentPalette == palette;
+                    return ListTile(
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 8,
+                        vertical: 2,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      onTap: () => ref
+                          .read(colorPaletteProvider.notifier)
+                          .setPalette(palette),
+                      leading: _PalettePreviewSwatch(palette: palette),
+                      title: Text(
+                        palette.displayName,
+                        style: AppTypography.cardTitle(color: cs.onSurface),
+                      ),
+                      subtitle: Text(
+                        palette.subtitle,
+                        style: AppTypography.body(color: cs.onSurfaceVariant),
+                      ),
+                      trailing: Icon(
+                        isSelected
+                            ? PhosphorIcons.checkCircle
+                            : PhosphorIcons.circle,
+                        color: isSelected ? cs.primary : cs.outlineVariant,
+                      ),
+                    );
+                  }),
+                ],
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -627,126 +712,62 @@ class _SettingsTile extends StatelessWidget {
   }
 }
 
-class _ThemePreviewSwatch extends StatelessWidget {
-  final AppTheme theme;
+class _PalettePreviewSwatch extends StatelessWidget {
+  final AppColorPalette palette;
 
-  const _ThemePreviewSwatch({required this.theme});
+  const _PalettePreviewSwatch({required this.palette});
 
   @override
   Widget build(BuildContext context) {
-    switch (theme) {
-      case AppTheme.system:
-        return Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: Theme.of(context).colorScheme.outlineVariant,
-              width: 1.5,
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8.5),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    color: const Color(0xFFFFFFFF),
-                    alignment: Alignment.center,
-                    child: const Icon(
-                      PhosphorIcons.sun,
-                      size: 13,
-                      color: Color(0xFF2563EB),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    color: const Color(0xFF0A0C16),
-                    alignment: Alignment.center,
-                    child: const Icon(
-                      PhosphorIcons.moon,
-                      size: 13,
-                      color: Color(0xFF3580FF),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
+    final light = palette.lightPalette;
+    final dark = palette.darkPalette;
 
-      case AppTheme.light:
-        return Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: const Color(0xFFFFFFFF),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: const Color(0xFFE2E8F0),
-              width: 1.5,
-            ),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x0A000000),
-                blurRadius: 4,
-                offset: Offset(0, 2),
+    return Container(
+      width: 40,
+      height: 40,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(
+          color: Theme.of(context).colorScheme.outline,
+          width: 1.5,
+        ),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(8.5),
+        child: Row(
+          children: [
+            Expanded(
+              child: Container(
+                color: light.background,
+                alignment: Alignment.center,
+                child: Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: light.primary,
+                    shape: BoxShape.circle,
+                  ),
+                ),
               ),
-            ],
-          ),
-          child: const Center(
-            child: Icon(
-              PhosphorIcons.sun,
-              size: 18,
-              color: Color(0xFF2563EB),
             ),
-          ),
-        );
-
-      case AppTheme.midnightBlue:
-        return Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: const Color(0xFF0A0C16),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: const Color(0xFF1E293B),
-              width: 1.5,
+            Expanded(
+              child: Container(
+                color: dark.background,
+                alignment: Alignment.center,
+                child: Container(
+                  width: 10,
+                  height: 10,
+                  decoration: BoxDecoration(
+                    color: dark.primary,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+              ),
             ),
-          ),
-          child: const Center(
-            child: Icon(
-              PhosphorIcons.moon,
-              size: 18,
-              color: Color(0xFF3580FF),
-            ),
-          ),
-        );
-
-      case AppTheme.classicGold:
-        return Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            color: const Color(0xFF0C0A09),
-            borderRadius: BorderRadius.circular(10),
-            border: Border.all(
-              color: const Color(0xFF292524),
-              width: 1.5,
-            ),
-          ),
-          child: const Center(
-            child: Icon(
-              PhosphorIcons.sparkle,
-              size: 18,
-              color: Color(0xFFE5B869),
-            ),
-          ),
-        );
-    }
+          ],
+        ),
+      ),
+    );
   }
 }
 
