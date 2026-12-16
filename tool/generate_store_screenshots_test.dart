@@ -81,43 +81,67 @@ Future<void> _loadAllRealFonts() async {
     }
   }
 
-  // Noto Sans Devanagari for crisp Hindi glyphs
-  final devLoader = FontLoader('NotoSansDevanagari');
-  for (final p in [
+  // Preload EVERY GoogleFonts variant family name explicitly so zero Ahem
+  // fallback blocks can appear on the first frame (including w800/w900 weights
+  // not separately bundled in assets/google_fonts/).
+  const googleFontVariants = {
+    'Inter_regular': 'assets/google_fonts/Inter-Regular.ttf',
+    'Inter_500': 'assets/google_fonts/Inter-Medium.ttf',
+    'Inter_600': 'assets/google_fonts/Inter-SemiBold.ttf',
+    'Inter_700': 'assets/google_fonts/Inter-Bold.ttf',
+    'Inter_800': 'assets/google_fonts/Inter-Bold.ttf',
+    'Inter_900': 'assets/google_fonts/Inter-Bold.ttf',
+    'PlusJakartaSans_regular': 'assets/google_fonts/PlusJakartaSans-Regular.ttf',
+    'PlusJakartaSans_500': 'assets/google_fonts/PlusJakartaSans-Medium.ttf',
+    'PlusJakartaSans_600': 'assets/google_fonts/PlusJakartaSans-SemiBold.ttf',
+    'PlusJakartaSans_700': 'assets/google_fonts/PlusJakartaSans-Bold.ttf',
+    'PlusJakartaSans_800': 'assets/google_fonts/PlusJakartaSans-ExtraBold.ttf',
+    'PlusJakartaSans_900': 'assets/google_fonts/PlusJakartaSans-ExtraBold.ttf',
+  };
+  for (final entry in googleFontVariants.entries) {
+    final fl = FontLoader(entry.key);
+    await _loadFontFile(fl, entry.value);
+    await fl.load();
+  }
+
+  const devanagariFiles = [
     '/usr/share/fonts/noto/NotoSansDevanagari-Regular.ttf',
     '/usr/share/fonts/noto/NotoSansDevanagari-Medium.ttf',
     '/usr/share/fonts/noto/NotoSansDevanagari-Bold.ttf',
-  ]) {
-    await _loadFontFile(devLoader, p);
-  }
-  await devLoader.load();
+    '/usr/share/fonts/noto/NotoSansDevanagari-Black.ttf',
+  ];
 
-  // Also bind Inter & PlusJakartaSans into Roboto/Inter/PlusJakartaSans so
-  // nothing ever falls back to Ahem tofu boxes.
-  for (final family in ['Roboto', 'Inter']) {
-    final l = FontLoader(family);
-    for (final f in [
-      'assets/google_fonts/Inter-Regular.ttf',
-      'assets/google_fonts/Inter-Medium.ttf',
-      'assets/google_fonts/Inter-SemiBold.ttf',
-      'assets/google_fonts/Inter-Bold.ttf',
-    ]) {
-      await _loadFontFile(l, f);
+  // GoogleFonts sets fontFamily='Inter_600' with fontFamilyFallback=['Inter']
+  // (and 'PlusJakartaSans_800' with fontFamilyFallback=['PlusJakartaSans']).
+  // Registering NotoSansDevanagari ONLY into the fallback family names
+  // ('Inter', 'PlusJakartaSans', 'NotoSansDevanagari') lets GoogleFonts serve
+  // crisp Latin/₹ glyphs from assets/google_fonts/*.ttf while every Devanagari
+  // glyph cleanly resolves from NotoSansDevanagari instead of colliding at the
+  // same weight with Inter-Regular.ttf.
+  for (final family in [
+    'NotoSansDevanagari',
+    'Inter',
+    'PlusJakartaSans',
+  ]) {
+    final loader = FontLoader(family);
+    for (final p in devanagariFiles) {
+      await _loadFontFile(loader, p);
     }
-    await l.load();
+    await loader.load();
   }
 
-  final pjs = FontLoader('PlusJakartaSans');
+  // Bind Inter into Roboto so any plain ThemeData / Material text without
+  // GoogleFonts uses Inter (and falls back to NotoSansDevanagari via theme).
+  final roboto = FontLoader('Roboto');
   for (final f in [
-    'assets/google_fonts/PlusJakartaSans-Regular.ttf',
-    'assets/google_fonts/PlusJakartaSans-Medium.ttf',
-    'assets/google_fonts/PlusJakartaSans-SemiBold.ttf',
-    'assets/google_fonts/PlusJakartaSans-Bold.ttf',
-    'assets/google_fonts/PlusJakartaSans-ExtraBold.ttf',
+    'assets/google_fonts/Inter-Regular.ttf',
+    'assets/google_fonts/Inter-Medium.ttf',
+    'assets/google_fonts/Inter-SemiBold.ttf',
+    'assets/google_fonts/Inter-Bold.ttf',
   ]) {
-    await _loadFontFile(pjs, f);
+    await _loadFontFile(roboto, f);
   }
-  await pjs.load();
+  await roboto.load();
 }
 
 ThemeData _withHindiFallback(ThemeData base) {
@@ -300,35 +324,35 @@ void main() {
       final occ1 = await app.tenantRepo.createOccupancy(
         roomId: r101,
         tenantId: t1,
-        moveInDate: DateTime(now.year, now.month - 4, 15),
+        moveInDate: DateTime(prevMonthDate.year, prevMonthDate.month, 15),
         agreedRent: 12000,
         securityDeposit: 24000,
       );
       final occ2 = await app.tenantRepo.createOccupancy(
         roomId: r102,
         tenantId: t2,
-        moveInDate: DateTime(now.year, now.month - 3, 5),
+        moveInDate: DateTime(prevMonthDate.year, prevMonthDate.month, 5),
         agreedRent: 10500,
         securityDeposit: 21000,
       );
       final occ3 = await app.tenantRepo.createOccupancy(
         roomId: r103,
         tenantId: t3,
-        moveInDate: DateTime(now.year, now.month - 2, 10),
+        moveInDate: DateTime(prevMonthDate.year, prevMonthDate.month, 10),
         agreedRent: 9500,
         securityDeposit: 19000,
       );
       final occ4 = await app.tenantRepo.createOccupancy(
         roomId: r201,
         tenantId: t4,
-        moveInDate: DateTime(now.year, now.month - 5, 1),
+        moveInDate: DateTime(prevMonthDate.year, prevMonthDate.month, 1),
         agreedRent: 8500,
         securityDeposit: 17000,
       );
       final occ5 = await app.tenantRepo.createOccupancy(
         roomId: r202,
         tenantId: t5,
-        moveInDate: DateTime(now.year, now.month - 1, 1),
+        moveInDate: DateTime(currYear, currMonth, 1),
         agreedRent: 8000,
         securityDeposit: 16000,
       );
@@ -492,6 +516,12 @@ void main() {
               debugShowCheckedModeBanner: false,
               theme: _withHindiFallback(theme),
               locale: locale,
+              builder: (context, widget) => DefaultTextStyle.merge(
+                style: const TextStyle(
+                  fontFamilyFallback: ['NotoSansDevanagari'],
+                ),
+                child: widget ?? const SizedBox.shrink(),
+              ),
               localizationsDelegates: const [
                 AppLocalizations.delegate,
                 GlobalMaterialLocalizations.delegate,
@@ -505,10 +535,13 @@ void main() {
         ),
       );
 
-      // Let async Drift queries and entrance animations settle cleanly
+      // Let async Drift queries, GoogleFonts, and entrance animations settle
+      await tester.runAsync(() => GoogleFonts.pendingFonts());
       for (int i = 0; i < 20; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
+      await tester.runAsync(() => GoogleFonts.pendingFonts());
+      await tester.pump(const Duration(milliseconds: 100));
 
       await tester.runAsync(() async {
         final boundary =
