@@ -3,24 +3,14 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-import '../../../core/theme/app_colors.dart';
-
 /// Centralized template utility for unified PDF generation.
 class PdfTemplate {
-  // Theme Colors sourced from AppColors
-  static final primaryColor = PdfColor.fromInt(
-    AppColors.primaryLight.toARGB32(),
-  ); // Brand Blue (#3580FF)
-  static final accentColor = PdfColor.fromInt(
-    AppColors.onSurfaceVariant.toARGB32(),
-  ); // Slate Grey
-  static final dividerColor = PdfColor.fromInt(
-    AppColors.surfaceVariant.toARGB32(),
-  ); // Light Grey
-  static final successColor = PdfColor.fromInt(
-    AppColors.success.toARGB32(),
-  ); // Green
-  static final errorColor = PdfColor.fromInt(AppColors.error.toARGB32()); // Red
+  // Print-safe colors for white paper invoices & receipts
+  static const primaryColor = PdfColor.fromInt(0xFF18181B); // Charcoal Ink
+  static const accentColor = PdfColor.fromInt(0xFF52525B); // Muted Slate
+  static const dividerColor = PdfColor.fromInt(0xFFE4E4E7); // Hairline Grey
+  static const successColor = PdfColor.fromInt(0xFF15803D); // Forest Emerald
+  static const errorColor = PdfColor.fromInt(0xFFB91C1C); // Crimson
 
   /// Loads the standard theme with bundled offline fonts
   static Future<pw.ThemeData> loadTheme() async {

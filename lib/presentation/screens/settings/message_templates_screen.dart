@@ -116,12 +116,9 @@ class _TemplateEditorState extends ConsumerState<_TemplateEditor> {
   }
 
   Color _getTypeColor(BuildContext context) {
-    // Use theme aware or semantic colors
     return switch (widget.type) {
-      TemplateType.invoice => Theme.of(
-        context,
-      ).colorScheme.primary, // Or AppColors.info
-      TemplateType.receipt => AppColors.moneyReceived, // Green via AppColors
+      TemplateType.invoice => context.primaryColor,
+      TemplateType.receipt => context.successColor,
     };
   }
 
@@ -294,7 +291,7 @@ class _TemplateEditorState extends ConsumerState<_TemplateEditor> {
                                 _confirmResetToDefault(template?.body, l10n),
                             icon: const Icon(Icons.restart_alt, size: 18),
                             style: TextButton.styleFrom(
-                              foregroundColor: AppColors.warning,
+                              foregroundColor: context.warningColor,
                             ),
                             label: Text(l10n.resetToDefault),
                           ),

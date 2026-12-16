@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:drift/drift.dart' show Value;
 import '../../../application/providers/billing_providers.dart';
 import '../../../application/providers/database_provider.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../data/database/app_database.dart';
 import '../../../application/providers/billing_cycle_providers.dart';
 import 'dart:async';
@@ -183,7 +184,7 @@ class _BillingCycleSettingsScreenState
         _SaveStatus.saved => Icon(
           Icons.check_circle_outline,
           key: const ValueKey('saved'),
-          color: Colors.green.shade600,
+          color: context.successColor,
         ),
         _SaveStatus.error => Icon(
           Icons.error_outline,
@@ -314,7 +315,7 @@ class _BillingCycleSettingsScreenState
             value: _waterUsesDateToDate ?? false,
             onChanged: (v) => _updateBillType('water', v),
             icon: Icons.water_drop_outlined,
-            color: Colors.blue,
+            color: context.infoColor,
           ),
           _buildBillTypeToggle(
             label: l10n.maintenance,
@@ -322,7 +323,7 @@ class _BillingCycleSettingsScreenState
             value: _maintenanceUsesDateToDate ?? false,
             onChanged: (v) => _updateBillType('maintenance', v),
             icon: Icons.build_outlined,
-            color: Colors.green,
+            color: context.successColor,
           ),
           _buildBillTypeToggle(
             label: l10n.other,
@@ -330,7 +331,7 @@ class _BillingCycleSettingsScreenState
             value: _otherUsesDateToDate ?? false,
             onChanged: (v) => _updateBillType('other', v),
             icon: Icons.receipt_outlined,
-            color: Colors.grey,
+            color: context.textMuted,
           ),
           const SizedBox(height: 16),
         ],

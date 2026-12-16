@@ -36,41 +36,43 @@ Welcome, Agent! This guide serves as the single source of truth for architecture
 
 ## 3. Design System & UI Standards
 
-RentKhata uses a polished, Apple/fintech-grade design system supporting 3 curated themes:
+RentKhata uses a grounded fintech design system with **Light & Dark modes** (`AppTheme`: `system`, `light`, `dark`) paired with selectable color palettes (`AppColorPalette`):
 
-1. **Light Theme**: Clean crisp white background (`#FFFFFF`) with Royal Blue brand accent (`#2563EB`).
-2. **Midnight Blue (Default Dark)**: Modern dark navy (`#0A0C16`) with luminous blue accents (`#3580FF`).
-3. **Classic Gold (Optional Dark)**: Warm obsidian stone (`#0C0A09`) with radiant champagne gold (`#E5B869`).
+1. **Monochrome Ink (`ink`)**: Warm off-white (`#F7F7F5`) / charcoal ink (`#18181B`) in Light; graphite (`#111113`) / soft off-white (`#F4F4F5`) in Dark.
+2. **Deep Teal (`teal`)**: Neutral stone (`#F7F9F8`) / petrol teal (`#0F766E`) in Light; dark charcoal (`#101313`) / luminous teal (`#2DD4BF`) in Dark.
+3. **Warm Khata (`khata`)**: Ledger paper (`#FAF9F6`) / heritage forest (`#1B4332`) in Light; warm obsidian (`#121110`) / muted sage (`#52B788`) in Dark.
 
 ---
 
 ### A. Dynamic Colors & Theming (`app_colors.dart`)
 
 > [!CAUTION]
-> **NEVER use deprecated static constants** (e.g., `AppColors.error`, `AppColors.warning`, `AppColors.primary`, `AppColors.moneyReceived`). They break dark and gold modes.
+> **NEVER hardcode static colors** (e.g., `Colors.white` on primary buttons or raw `Colors.grey`/`Colors.red`). Always use semantic tokens so Light, Dark, and all palette presets maintain WCAG contrast.
 
-Always use the **`BuildContext` extension** or theme getters:
+Always use the **`BuildContext` extension** or `Theme.of(context).colorScheme`:
 
 ```dart
 import 'package:rent_khata/core/theme/app_colors.dart';
 
 // Brand & Surface
-context.primaryColor       // Dynamic Brand Blue (Royal in Light, Luminous in Dark)
-context.surfaceColor       // Card / surface background
-context.outlineBorder      // Hairline border (Slate 200 in Light, Slate 800 in Dark)
+context.primaryColor       // Dynamic palette primary CTA color
+context.onPrimaryColor     // Contrast-safe foreground on top of primaryColor
+context.surfaceColor       // Card / elevated surface background
+context.canvasColor        // Page scaffold canvas background
+context.outlineBorder      // Hairline border
 
 // Typography Contrast
-context.headingColor       // High-contrast text (Slate 900 in Light, White in Dark, Ivory in Gold)
-context.textMuted          // Muted secondary text (Slate 500 in Light, Slate 400 in Dark)
+context.headingColor       // High-contrast text
+context.textMuted          // Muted secondary text
 
 // Dynamic Status & Financial Colors
-context.errorColor         // Overdue / Danger (Crimson in Light, Coral in Dark, Rose in Gold)
+context.errorColor         // Overdue / Danger (Crimson in Light, Coral in Dark)
 context.errorContainer     // Subtle tint background for error badges
-context.successColor       // Paid / Active (Forest Emerald in Light, Mint in Dark, Sage in Gold)
+context.successColor       // Paid / Active (Forest Emerald in Light, Mint in Dark)
 context.successContainer   // Subtle tint background for success badges
 context.warningColor       // Pending / Due Soon (Ochre in Light, Honey Amber in Dark)
 context.warningContainer   // Subtle tint background for warning badges
-context.infoColor          // Notice / Brand accent
+context.infoColor          // Notice / Info (Deep Sky in Light, Soft Sky in Dark)
 context.infoContainer      // Subtle tint background for info badges
 ```
 

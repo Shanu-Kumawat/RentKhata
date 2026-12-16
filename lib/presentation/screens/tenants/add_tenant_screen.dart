@@ -765,12 +765,12 @@ labelText: AppLocalizations.of(context)!.stateLabel),
               child: ElevatedButton(
                 onPressed: _isLoading ? null : _saveTenant,
                 child: _isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         height: 20,
                         width: 20,
                         child: CircularProgressIndicator(
                           strokeWidth: 2,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.onPrimary,
                         ),
                       )
                     : Text(isEditing ? AppLocalizations.of(context)!.saveChangesBtn : AppLocalizations.of(context)!.addTenantTitle),

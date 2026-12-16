@@ -220,7 +220,7 @@ class _AddDocumentSheetState extends ConsumerState<AddDocumentSheet> {
                     Icon(
                       Icons.picture_as_pdf,
                       size: 48,
-                      color: Colors.red.shade400,
+                      color: Theme.of(context).colorScheme.error,
                     ),
                     const SizedBox(height: 8),
                     Text(
@@ -273,7 +273,10 @@ class _AddDocumentSheetState extends ConsumerState<AddDocumentSheet> {
               },
             ),
             ListTile(
-              leading: Icon(Icons.picture_as_pdf, color: Colors.red.shade400),
+              leading: Icon(
+                Icons.picture_as_pdf,
+                color: Theme.of(context).colorScheme.error,
+              ),
               title: Text(AppLocalizations.of(context)!.selectPdf),
               onTap: () {
                 Navigator.pop(context);

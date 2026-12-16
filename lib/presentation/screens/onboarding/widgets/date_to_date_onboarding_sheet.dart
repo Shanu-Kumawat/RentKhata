@@ -237,10 +237,13 @@ class _DateToDateOnboardingSheetState extends ConsumerState<DateToDateOnboarding
                   ),
                 ),
                 child: _isLoading
-                    ? const SizedBox(
+                    ? SizedBox(
                         height: 20,
                         width: 20,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: theme.colorScheme.onPrimary,
+                        ),
                       )
                     : Text(
                         AppLocalizations.of(context)!.saveAndContinueBtn,
@@ -273,7 +276,7 @@ class _DateToDateOnboardingSheetState extends ConsumerState<DateToDateOnboarding
       ),
       value: value,
       onChanged: onChanged,
-      activeThumbColor: Colors.white,
+      activeThumbColor: theme.colorScheme.onPrimary,
       activeTrackColor: theme.colorScheme.primary,
       inactiveThumbColor: theme.colorScheme.surface,
       inactiveTrackColor: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.3),

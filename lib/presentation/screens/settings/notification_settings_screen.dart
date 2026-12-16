@@ -8,6 +8,7 @@ import '../../../services/local_notification_service.dart';
 import '../../../services/notification_scheduler.dart';
 import 'dart:async';
 import 'package:rent_khata/l10n/app_localizations.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/app_settings_helper.dart';
 
 enum _SaveStatus { idle, saving, saved, error }
@@ -510,7 +511,7 @@ class _NotificationSettingsScreenState
         _SaveStatus.saved => Icon(
           Icons.check_circle_outline,
           key: const ValueKey('saved'),
-          color: Colors.green.shade600,
+          color: context.successColor,
         ),
         _SaveStatus.error => Icon(
           Icons.error_outline,
@@ -721,21 +722,23 @@ class _NotificationSettingsScreenState
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                                       decoration: BoxDecoration(
-                                        color: Colors.green.withAlpha(26), // 0.1 opacity
+                                        color: context.successContainer,
                                         borderRadius: BorderRadius.circular(4),
-                                        border: Border.all(color: Colors.green.withAlpha(77)), // 0.3 opacity
+                                        border: Border.all(
+                                          color: context.successColor.withValues(alpha: 0.3),
+                                        ),
                                       ),
                                       child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          const Icon(Icons.schedule, size: 14, color: Colors.green),
+                                          Icon(Icons.schedule, size: 14, color: context.successColor),
                                           const SizedBox(width: 4),
                                           Text(
                                             'Fires on: $formattedTime',
-                                            style: const TextStyle(
+                                            style: TextStyle(
                                               fontSize: 12,
                                               fontWeight: FontWeight.w600,
-                                              color: Colors.green,
+                                              color: context.successColor,
                                             ),
                                           ),
                                         ],
@@ -745,14 +748,14 @@ class _NotificationSettingsScreenState
                                     Text(
                                       'ID: ${req.id}',
                                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                            color: Colors.grey,
+                                            color: context.textMuted,
                                           ),
                                     ),
                                     if (displayPayload != null)
                                       Text(
                                         'Payload: $displayPayload',
                                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                              color: Colors.blueGrey,
+                                              color: context.textMuted,
                                             ),
                                       ),
                                   ],

@@ -136,7 +136,11 @@ class _ImagePickerWidgetState extends State<ImagePickerWidget> {
                 color: Theme.of(context).colorScheme.primary,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.edit, size: 16, color: Colors.white),
+              child: Icon(
+                Icons.edit,
+                size: 16,
+                color: Theme.of(context).colorScheme.onPrimary,
+              ),
             ),
           ),
         ],

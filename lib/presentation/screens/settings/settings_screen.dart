@@ -65,9 +65,12 @@ class SettingsScreen extends ConsumerWidget {
               title: Text(l10n.loading),
             ),
             error: (e, s) => ListTile(
-              leading: const CircleAvatar(
-                backgroundColor: AppColors.error,
-                child: Icon(Icons.error, color: Colors.white),
+              leading: CircleAvatar(
+                backgroundColor: context.errorColor,
+                child: Icon(
+                  Icons.error,
+                  color: Theme.of(context).colorScheme.onError,
+                ),
               ),
               title: Text(l10n.error(e.toString())),
             ),
@@ -503,7 +506,7 @@ class SettingsScreen extends ConsumerWidget {
                       Icons.check_circle,
                       color: Theme.of(context).colorScheme.primary,
                     )
-                  : const Icon(Icons.circle_outlined, color: Colors.grey),
+                  : Icon(Icons.circle_outlined, color: context.textMuted),
             ),
             ListTile(
               onTap: () {
@@ -519,7 +522,7 @@ class SettingsScreen extends ConsumerWidget {
                       Icons.check_circle,
                       color: Theme.of(context).colorScheme.primary,
                     )
-                  : const Icon(Icons.circle_outlined, color: Colors.grey),
+                  : Icon(Icons.circle_outlined, color: context.textMuted),
             ),
             const SizedBox(height: 16),
           ],

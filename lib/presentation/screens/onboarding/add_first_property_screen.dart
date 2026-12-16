@@ -307,7 +307,7 @@ class _AddFirstPropertyScreenState
                             borderRadius: BorderRadius.circular(20),
                           ),
                           backgroundColor: _isSuccess
-                              ? Colors.green
+                              ? colorScheme.tertiary
                               : colorScheme.primary,
                         ),
                         onPressed: (_isLoading || _isSuccess)
@@ -325,20 +325,20 @@ class _AddFirstPropertyScreenState
                             );
                           },
                           child: _isSuccess
-                              ? const Icon(
+                              ? Icon(
                                   Icons.check_circle_outline_rounded,
-                                  color: Colors.white,
+                                  color: colorScheme.onTertiary,
                                   size: 32,
-                                  key: ValueKey('success'),
+                                  key: const ValueKey('success'),
                                 )
                               : _isLoading
-                              ? const SizedBox(
+                              ? SizedBox(
                                   height: 24,
                                   width: 24,
-                                  key: ValueKey('loading'),
+                                  key: const ValueKey('loading'),
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2.5,
-                                    color: Colors.white,
+                                    color: colorScheme.onPrimary,
                                   ),
                                 )
                               : Text(
