@@ -5,14 +5,11 @@ import 'package:flutter/material.dart';
 
 /// Available visual color palettes (each provides a Light and Dark pair).
 enum AppColorPalette {
+  /// Brand Blue — crisp blue accent on neutral warm paper & true graphite
+  blue,
+
   /// Monochrome Ink — timeless charcoal & warm off-white, status colors lead
   ink,
-
-  /// Deep Teal — calm modern fintech petrol teal on neutral stone
-  teal,
-
-  /// Warm Khata — heritage forest green on warm ledger paper / obsidian
-  khata,
 }
 
 /// Semantic contract for app color palettes.
@@ -43,7 +40,67 @@ abstract class AppPalette {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// 1. Monochrome Ink
+// 1. Brand Blue (Default — matches app logo on neutral paper & graphite)
+// ─────────────────────────────────────────────────────────────────────────────
+
+class BlueLightPalette implements AppPalette {
+  const BlueLightPalette();
+
+  @override
+  Color get heading => const Color(0xFF18181B);
+
+  @override
+  Color get primary => const Color(0xFF1D4ED8);
+
+  @override
+  Color get onPrimary => const Color(0xFFFFFFFF);
+
+  @override
+  Color get surface => const Color(0xFFFFFFFF);
+
+  @override
+  Color get secondary => const Color(0xFFEEF2F8);
+
+  @override
+  Color get border => const Color(0xFFE4E4E7);
+
+  @override
+  Color get bodyText => const Color(0xFF52525B);
+
+  @override
+  Color get background => const Color(0xFFF7F7F5);
+}
+
+class BlueDarkPalette implements AppPalette {
+  const BlueDarkPalette();
+
+  @override
+  Color get heading => const Color(0xFFF4F4F5);
+
+  @override
+  Color get primary => const Color(0xFF4D8EFF);
+
+  @override
+  Color get onPrimary => const Color(0xFF08152E);
+
+  @override
+  Color get surface => const Color(0xFF1A1A1E);
+
+  @override
+  Color get secondary => const Color(0xFF202430);
+
+  @override
+  Color get border => const Color(0xFF2C2C32);
+
+  @override
+  Color get bodyText => const Color(0xFFA1A1AA);
+
+  @override
+  Color get background => const Color(0xFF111113);
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 2. Monochrome Ink (Optional minimalist palette)
 // ─────────────────────────────────────────────────────────────────────────────
 
 class InkLightPalette implements AppPalette {
@@ -102,140 +159,18 @@ class InkDarkPalette implements AppPalette {
   Color get background => const Color(0xFF111113);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// 2. Deep Teal
-// ─────────────────────────────────────────────────────────────────────────────
-
-class TealLightPalette implements AppPalette {
-  const TealLightPalette();
-
-  @override
-  Color get heading => const Color(0xFF141919);
-
-  @override
-  Color get primary => const Color(0xFF0F766E);
-
-  @override
-  Color get onPrimary => const Color(0xFFFFFFFF);
-
-  @override
-  Color get surface => const Color(0xFFFFFFFF);
-
-  @override
-  Color get secondary => const Color(0xFFEEF5F4);
-
-  @override
-  Color get border => const Color(0xFFE2E8E7);
-
-  @override
-  Color get bodyText => const Color(0xFF52605E);
-
-  @override
-  Color get background => const Color(0xFFF7F9F8);
-}
-
-class TealDarkPalette implements AppPalette {
-  const TealDarkPalette();
-
-  @override
-  Color get heading => const Color(0xFFF2F6F5);
-
-  @override
-  Color get primary => const Color(0xFF2DD4BF);
-
-  @override
-  Color get onPrimary => const Color(0xFF042F2E);
-
-  @override
-  Color get surface => const Color(0xFF181C1C);
-
-  @override
-  Color get secondary => const Color(0xFF1F2827);
-
-  @override
-  Color get border => const Color(0xFF27302F);
-
-  @override
-  Color get bodyText => const Color(0xFF98A6A4);
-
-  @override
-  Color get background => const Color(0xFF101313);
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 3. Warm Khata
-// ─────────────────────────────────────────────────────────────────────────────
-
-class KhataLightPalette implements AppPalette {
-  const KhataLightPalette();
-
-  @override
-  Color get heading => const Color(0xFF1C1917);
-
-  @override
-  Color get primary => const Color(0xFF1B4332);
-
-  @override
-  Color get onPrimary => const Color(0xFFFFFFFF);
-
-  @override
-  Color get surface => const Color(0xFFFFFFFF);
-
-  @override
-  Color get secondary => const Color(0xFFF1F3EE);
-
-  @override
-  Color get border => const Color(0xFFE6E4DD);
-
-  @override
-  Color get bodyText => const Color(0xFF57534E);
-
-  @override
-  Color get background => const Color(0xFFFAF9F6);
-}
-
-class KhataDarkPalette implements AppPalette {
-  const KhataDarkPalette();
-
-  @override
-  Color get heading => const Color(0xFFF5F5F4);
-
-  @override
-  Color get primary => const Color(0xFF52B788);
-
-  @override
-  Color get onPrimary => const Color(0xFF091C13);
-
-  @override
-  Color get surface => const Color(0xFF1C1B19);
-
-  @override
-  Color get secondary => const Color(0xFF242622);
-
-  @override
-  Color get border => const Color(0xFF2E2C28);
-
-  @override
-  Color get bodyText => const Color(0xFFA8A29E);
-
-  @override
-  Color get background => const Color(0xFF121110);
-}
-
 /// Central access point for color tokens and theme-aware status getters.
 class AppColors {
   AppColors._();
 
+  static const AppPalette blueLight = BlueLightPalette();
+  static const AppPalette blueDark = BlueDarkPalette();
   static const AppPalette inkLight = InkLightPalette();
   static const AppPalette inkDark = InkDarkPalette();
-  static const AppPalette tealLight = TealLightPalette();
-  static const AppPalette tealDark = TealDarkPalette();
-  static const AppPalette khataLight = KhataLightPalette();
-  static const AppPalette khataDark = KhataDarkPalette();
 
   /// Default light/dark palettes.
-  static const AppPalette light = inkLight;
-  static const AppPalette dark = inkDark;
+  static const AppPalette light = blueLight;
+  static const AppPalette dark = blueDark;
 
   /// Resolves the concrete [AppPalette] for a palette preset and brightness.
   static AppPalette resolvePalette(
@@ -244,9 +179,8 @@ class AppColors {
   ) {
     final isDark = brightness == Brightness.dark;
     return switch (preset) {
+      AppColorPalette.blue => isDark ? blueDark : blueLight,
       AppColorPalette.ink => isDark ? inkDark : inkLight,
-      AppColorPalette.teal => isDark ? tealDark : tealLight,
-      AppColorPalette.khata => isDark ? khataDark : khataLight,
     };
   }
 
@@ -259,13 +193,10 @@ class AppColors {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final primary = theme.colorScheme.primary;
-    if (primary == tealLight.primary || primary == tealDark.primary) {
-      return isDark ? tealDark : tealLight;
+    if (primary == inkLight.primary || primary == inkDark.primary) {
+      return isDark ? inkDark : inkLight;
     }
-    if (primary == khataLight.primary || primary == khataDark.primary) {
-      return isDark ? khataDark : khataLight;
-    }
-    return isDark ? inkDark : inkLight;
+    return isDark ? blueDark : blueLight;
   }
 
   /// Primary brand accent color.

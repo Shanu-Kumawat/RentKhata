@@ -36,11 +36,10 @@ Welcome, Agent! This guide serves as the single source of truth for architecture
 
 ## 3. Design System & UI Standards
 
-RentKhata uses a grounded fintech design system with **Light & Dark modes** (`AppTheme`: `system`, `light`, `dark`) paired with selectable color palettes (`AppColorPalette`):
+RentKhata uses a grounded fintech design system with **Light & Dark modes** (`AppTheme`: `system`, `light`, `dark`) paired with 2 selectable color palettes (`AppColorPalette`):
 
-1. **Monochrome Ink (`ink`)**: Warm off-white (`#F7F7F5`) / charcoal ink (`#18181B`) in Light; graphite (`#111113`) / soft off-white (`#F4F4F5`) in Dark.
-2. **Deep Teal (`teal`)**: Neutral stone (`#F7F9F8`) / petrol teal (`#0F766E`) in Light; dark charcoal (`#101313`) / luminous teal (`#2DD4BF`) in Dark.
-3. **Warm Khata (`khata`)**: Ledger paper (`#FAF9F6`) / heritage forest (`#1B4332`) in Light; warm obsidian (`#121110`) / muted sage (`#52B788`) in Dark.
+1. **Brand Blue (`blue`, default)**: Neutral warm paper (`#F7F7F5`) / crisp blue (`#1D4ED8`) in Light; true graphite (`#111113`) / luminous blue (`#4D8EFF`) in Dark — matches the app logo without dark-navy bloat.
+2. **Monochrome Ink (`ink`, optional)**: Warm off-white (`#F7F7F5`) / charcoal ink (`#18181B`) in Light; graphite (`#111113`) / soft off-white (`#F4F4F5`) in Dark.
 
 ---
 

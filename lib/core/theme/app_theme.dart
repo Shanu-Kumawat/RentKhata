@@ -375,7 +375,7 @@ ThemeData _buildTheme(AppPalette palette, Brightness brightness) {
 }
 
 /// Light theme using the selected [palette].
-ThemeData lightTheme({AppColorPalette palette = AppColorPalette.ink}) {
+ThemeData lightTheme({AppColorPalette palette = AppColorPalette.blue}) {
   return _buildTheme(
     AppColors.resolvePalette(palette, Brightness.light),
     Brightness.light,
@@ -383,7 +383,7 @@ ThemeData lightTheme({AppColorPalette palette = AppColorPalette.ink}) {
 }
 
 /// Dark theme using the selected [palette].
-ThemeData darkTheme({AppColorPalette palette = AppColorPalette.ink}) {
+ThemeData darkTheme({AppColorPalette palette = AppColorPalette.blue}) {
   return _buildTheme(
     AppColors.resolvePalette(palette, Brightness.dark),
     Brightness.dark,

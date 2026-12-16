@@ -1,7 +1,7 @@
 /// Theme settings provider.
 ///
 /// Manages app theme mode (System / Light / Dark) and color palette
-/// (Monochrome Ink / Deep Teal / Warm Khata). Persisted via SharedPreferences.
+/// (Brand Blue / Monochrome Ink). Persisted via SharedPreferences.
 library;
 
 import 'package:flutter/material.dart';
@@ -54,16 +54,14 @@ extension AppThemeExtension on AppTheme {
 extension AppColorPaletteExtension on AppColorPalette {
   /// Display name for the color palette.
   String get displayName => switch (this) {
+    AppColorPalette.blue => 'Brand Blue',
     AppColorPalette.ink => 'Monochrome Ink',
-    AppColorPalette.teal => 'Deep Teal',
-    AppColorPalette.khata => 'Warm Khata',
   };
 
   /// Subtitle description for the color palette.
   String get subtitle => switch (this) {
+    AppColorPalette.blue => 'Crisp blue accent on neutral paper & graphite',
     AppColorPalette.ink => 'Charcoal ink & warm paper, status colors lead',
-    AppColorPalette.teal => 'Calm petrol teal on neutral stone',
-    AppColorPalette.khata => 'Heritage forest green on warm ledger paper',
   };
 
   /// Light palette preview instance.
@@ -123,7 +121,7 @@ class ColorPaletteNotifier extends Notifier<AppColorPalette> {
   @override
   AppColorPalette build() {
     _loadFromPrefs();
-    return AppColorPalette.ink;
+    return AppColorPalette.blue;
   }
 
   Future<void> _loadFromPrefs() async {
