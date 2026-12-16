@@ -251,7 +251,7 @@ class _OverviewTab extends ConsumerWidget {
                                 )!.outstanding,
                                 amount: data.pending,
                                 icon: Icons.schedule_rounded,
-                                accentColor: AppColors.warning,
+                                accentColor: context.warningColor,
                                 subtitle:
                                     '${unpaidInYear.length} ${unpaidInYear.length == 1 ? 'bill' : 'bills'}',
                               ),
@@ -262,7 +262,7 @@ class _OverviewTab extends ConsumerWidget {
                                 label: AppLocalizations.of(context)!.overdue,
                                 amount: overdueAmount,
                                 icon: Icons.warning_amber_rounded,
-                                accentColor: AppColors.error,
+                                accentColor: context.errorColor,
                                 subtitle: overdueCount > 0
                                     ? AppLocalizations.of(
                                         context,
@@ -282,7 +282,7 @@ class _OverviewTab extends ConsumerWidget {
                                 label: AppLocalizations.of(context)!.collected,
                                 amount: data.collected,
                                 icon: Icons.arrow_downward_rounded,
-                                accentColor: AppColors.success,
+                                accentColor: context.successColor,
                                 subtitle: '${AppLocalizations.of(context)!.financialYearPrefix}$yearStr',
                               ),
                             ),
@@ -292,7 +292,7 @@ class _OverviewTab extends ConsumerWidget {
                                 label: AppLocalizations.of(context)!.expenses,
                                 amount: totalExpenses,
                                 icon: Icons.upload_rounded,
-                                accentColor: Colors.orange,
+                                accentColor: context.warningColor,
                                 subtitle: AppLocalizations.of(
                                   context,
                                 )!.items(expensesInYear.length),
@@ -305,16 +305,19 @@ class _OverviewTab extends ConsumerWidget {
                   },
                   loading: () => _buildLoadingCards(),
                   error: (_, __) => _buildErrorCard(
+                    context,
                     AppLocalizations.of(context)!.errorLoadingBills,
                   ),
                 ),
                 loading: () => _buildLoadingCards(),
                 error: (_, __) => _buildErrorCard(
+                  context,
                   AppLocalizations.of(context)!.errorLoadingExpenses,
                 ),
               ),
               loading: () => _buildLoadingCards(),
               error: (_, __) => _buildErrorCard(
+                context,
                 AppLocalizations.of(context)!.errorLoadingFinancials,
               ),
             ),
@@ -392,7 +395,7 @@ class _OverviewTab extends ConsumerWidget {
                   child: Center(child: CircularProgressIndicator()),
                 ),
               ),
-              error: (_, __) => _buildErrorCard('Error loading bills'),
+              error: (_, __) => _buildErrorCard(context, 'Error loading bills'),
             ),
           ),
         ],
@@ -422,14 +425,14 @@ class _OverviewTab extends ConsumerWidget {
     );
   }
 
-  Widget _buildErrorCard(String message) {
+  Widget _buildErrorCard(BuildContext context, String message) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.error_outline, color: AppColors.error),
+            Icon(Icons.error_outline, color: context.errorColor),
             const SizedBox(width: 8),
             Text(message),
           ],
@@ -477,29 +480,27 @@ class _NetProfitCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = isProfitable
-        ? const Color(0xFF1DB954)
-        : const Color(0xFFE53935);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final accentColor = isProfitable
+        ? context.successColor
+        : context.errorColor;
+    final cardBg = isProfitable
+        ? (isDark ? const Color(0xFF0E291A) : const Color(0xFF14532D))
+        : (isDark ? const Color(0xFF2D1214) : const Color(0xFF991B1B));
+    final fgColor = isDark ? accentColor : Colors.white;
+    final mutedFg = isDark
+        ? context.headingColor.withValues(alpha: 0.72)
+        : Colors.white.withValues(alpha: 0.75);
 
     return BouncingScaleWrapper(
       child: Container(
         width: double.infinity,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: isProfitable
-                ? [const Color(0xFF0D7A3E), const Color(0xFF1DB954)]
-                : [const Color(0xFFA31515), const Color(0xFFE53935)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
+          color: cardBg,
           borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: primaryColor.withValues(alpha: 0.35),
-              blurRadius: 20,
-              offset: const Offset(0, 8),
-            ),
-          ],
+          border: isDark
+              ? Border.all(color: accentColor.withValues(alpha: 0.25))
+              : null,
         ),
         padding: const EdgeInsets.all(26),
         child: Column(
@@ -513,8 +514,8 @@ class _NetProfitCard extends StatelessWidget {
                   children: [
                     Text(
                       isProfitable ? AppLocalizations.of(context)!.netProfit : AppLocalizations.of(context)!.netLoss,
-                      style: const TextStyle(
-                        color: Colors.white70,
+                      style: TextStyle(
+                        color: mutedFg,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
                         letterSpacing: 1.2,
@@ -534,8 +535,8 @@ class _NetProfitCard extends StatelessWidget {
                         );
                         return Text(
                           formatter.format(val),
-                          style: const TextStyle(
-                            color: Colors.white,
+                          style: TextStyle(
+                            color: fgColor,
                             fontSize: 36,
                             fontWeight: FontWeight.bold,
                             letterSpacing: -0.5,
@@ -546,8 +547,8 @@ class _NetProfitCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${AppLocalizations.of(context)!.financialYearPrefix}$yearStr',
-                      style: const TextStyle(
-                        color: Colors.white60,
+                      style: TextStyle(
+                        color: mutedFg,
                         fontSize: 13,
                       ),
                     ),
@@ -556,14 +557,14 @@ class _NetProfitCard extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.15),
+                    color: fgColor.withValues(alpha: 0.14),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Icon(
                     isProfitable
                         ? Icons.trending_up_rounded
                         : Icons.trending_down_rounded,
-                    color: Colors.white,
+                    color: fgColor,
                     size: 32,
                   ),
                 ),
@@ -727,7 +728,7 @@ class _BillTypeRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = _getTypeColor(type);
+    final color = _getTypeColor(context, type);
     final icon = _getTypeIcon(type);
 
     return Padding(
@@ -781,12 +782,12 @@ class _BillTypeRow extends StatelessWidget {
     BillType.other => Icons.receipt_long_outlined,
   };
 
-  Color _getTypeColor(BillType type) => switch (type) {
-    BillType.rent => AppColors.primary,
-    BillType.electricity => Colors.amber.shade700,
-    BillType.water => Colors.blue,
-    BillType.maintenance => Colors.orange,
-    BillType.other => AppColors.secondary,
+  Color _getTypeColor(BuildContext context, BillType type) => switch (type) {
+    BillType.rent => context.primaryColor,
+    BillType.electricity => context.warningColor,
+    BillType.water => context.infoColor,
+    BillType.maintenance => context.warningColor,
+    BillType.other => context.textMuted,
   };
 }
 
@@ -941,10 +942,10 @@ class _ReportBillCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final statusColor = bill.isFullyPaid
-        ? AppColors.success
+        ? context.successColor
         : bill.isOverdue
-        ? AppColors.error
-        : AppColors.warning;
+        ? context.errorColor
+        : context.warningColor;
 
     // Calculate days until due or overdue
     String? dueInfo;
@@ -998,13 +999,14 @@ class _ReportBillCard extends ConsumerWidget {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
                         color: _getBillTypeColor(
+                          context,
                           bill.billType,
                         ).withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(
                         _getBillTypeIcon(bill.billType),
-                        color: _getBillTypeColor(bill.billType),
+                        color: _getBillTypeColor(context, bill.billType),
                         size: 22,
                       ),
                     ),
@@ -1144,14 +1146,14 @@ class _ReportBillCard extends ConsumerWidget {
                         Icon(
                           Icons.timer_outlined,
                           size: 14,
-                          color: AppColors.error,
+                          color: context.errorColor,
                         ),
                         const SizedBox(width: 4),
                         Text(
                           dueInfo,
                           style: theme.textTheme.bodySmall?.copyWith(
                             fontWeight: FontWeight.bold,
-                            color: AppColors.error,
+                            color: context.errorColor,
                           ),
                         ),
                       ],
@@ -1180,7 +1182,7 @@ class _ReportBillCard extends ConsumerWidget {
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.error.withValues(alpha: 0.1),
+                                color: context.errorContainer,
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Row(
@@ -1189,7 +1191,7 @@ class _ReportBillCard extends ConsumerWidget {
                                   Icon(
                                     Icons.timer_outlined,
                                     size: 12,
-                                    color: AppColors.error,
+                                    color: context.errorColor,
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
@@ -1197,7 +1199,7 @@ class _ReportBillCard extends ConsumerWidget {
                                     style: theme.textTheme.bodySmall?.copyWith(
                                       fontSize: 11,
                                       fontWeight: FontWeight.bold,
-                                      color: AppColors.error,
+                                      color: context.errorColor,
                                     ),
                                   ),
                                 ],
@@ -1213,7 +1215,7 @@ class _ReportBillCard extends ConsumerWidget {
                         style: theme.textTheme.headlineLarge?.copyWith(
                           fontWeight: FontWeight.w900,
                           color: bill.isFullyPaid
-                              ? AppColors.success
+                              ? context.successColor
                               : theme.colorScheme.onSurface,
                           letterSpacing: -1.0,
                         ),
@@ -1281,10 +1283,10 @@ class _ReportBillCard extends ConsumerWidget {
                             children: [
                               Icon(
                                 Icons.message_outlined,
-                                color: Colors.blue,
+                                color: context.infoColor,
                                 size: 20,
                               ),
-                              SizedBox(width: 12),
+                              const SizedBox(width: 12),
                               Text(AppLocalizations.of(context)!.shareTextBtn),
                             ],
                           ),
@@ -1295,10 +1297,10 @@ class _ReportBillCard extends ConsumerWidget {
                             children: [
                               Icon(
                                 Icons.picture_as_pdf_outlined,
-                                color: Colors.red,
+                                color: context.errorColor,
                                 size: 20,
                               ),
-                              SizedBox(width: 12),
+                              const SizedBox(width: 12),
                               Text(AppLocalizations.of(context)!.pdfInvoiceBtn),
                             ],
                           ),
@@ -1338,7 +1340,9 @@ class _ReportBillCard extends ConsumerWidget {
                         },
                         style: FilledButton.styleFrom(
                           backgroundColor: statusColor,
-                          foregroundColor: Colors.white,
+                          foregroundColor: statusColor.computeLuminance() > 0.5
+                              ? const Color(0xFF111113)
+                              : Colors.white,
                           padding: const EdgeInsets.symmetric(
                             horizontal: 16,
                             vertical: 10,
@@ -1451,12 +1455,12 @@ class _ReportBillCard extends ConsumerWidget {
     BillType.other => Icons.receipt_long_outlined,
   };
 
-  Color _getBillTypeColor(BillType type) => switch (type) {
-    BillType.rent => AppColors.primary,
-    BillType.electricity => Colors.amber.shade700,
-    BillType.water => Colors.blue,
-    BillType.maintenance => Colors.orange,
-    BillType.other => AppColors.secondary,
+  Color _getBillTypeColor(BuildContext context, BillType type) => switch (type) {
+    BillType.rent => context.primaryColor,
+    BillType.electricity => context.warningColor,
+    BillType.water => context.infoColor,
+    BillType.maintenance => context.warningColor,
+    BillType.other => context.textMuted,
   };
 }
 
@@ -1551,14 +1555,14 @@ class _BillDetailsSheet extends ConsumerWidget {
                           _InfoRow(
                             'Paid',
                             formatCurrency(currentBill.paidAmount),
-                            color: AppColors.success,
+                            color: context.successColor,
                           ),
                           _InfoRow(
                             'Pending',
                             formatCurrency(currentBill.pendingAmount),
                             color: currentBill.pendingAmount > 0
-                                ? AppColors.error
-                                : AppColors.success,
+                                ? context.errorColor
+                                : context.successColor,
                           ),
                           if (currentBill.electricityPrevReading != null) ...[
                             const Divider(),
@@ -1621,11 +1625,10 @@ class _BillDetailsSheet extends ConsumerWidget {
                                 margin: const EdgeInsets.only(bottom: 8),
                                 child: ListTile(
                                   leading: CircleAvatar(
-                                    backgroundColor: AppColors.success
-                                        .withAlpha(25),
-                                    child: const Icon(
+                                    backgroundColor: context.successContainer,
+                                    child: Icon(
                                       Icons.check,
-                                      color: AppColors.success,
+                                      color: context.successColor,
                                     ),
                                   ),
                                   title: Text(formatCurrency(payment.amount)),
@@ -1651,20 +1654,20 @@ class _BillDetailsSheet extends ConsumerWidget {
                                           ],
                                         ),
                                       ),
-                                      const PopupMenuItem(
+                                      PopupMenuItem(
                                         value: 'delete',
                                         child: Row(
                                           children: [
                                             Icon(
                                               Icons.delete_outline,
                                               size: 20,
-                                              color: Colors.red,
+                                              color: context.errorColor,
                                             ),
-                                            SizedBox(width: 8),
+                                            const SizedBox(width: 8),
                                             Text(
                                               'Delete',
                                               style: TextStyle(
-                                                color: Colors.red,
+                                                color: context.errorColor,
                                               ),
                                             ),
                                           ],
@@ -1718,7 +1721,10 @@ class _BillDetailsSheet extends ConsumerWidget {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: context.errorColor,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             child: Text(AppLocalizations.of(context)!.deleteBtn),
           ),
         ],

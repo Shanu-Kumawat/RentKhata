@@ -63,7 +63,7 @@ class _PropertiesScreenState extends ConsumerState<PropertiesScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.error_outline, size: 48, color: AppColors.error),
+              Icon(Icons.error_outline, size: 48, color: context.errorColor),
               const SizedBox(height: 16),
               Text(AppLocalizations.of(context)!.error(error.toString())),
               const SizedBox(height: 16),
@@ -222,9 +222,9 @@ class _PropertyCard extends StatelessWidget {
                             context,
                           )!.occupiedPercent(occupancyPercent),
                           color: occupancyPercent >= 80
-                              ? AppColors.success
+                              ? context.successColor
                               : occupancyPercent >= 50
-                              ? AppColors.warning
+                              ? context.warningColor
                               : Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ],
@@ -232,9 +232,9 @@ class _PropertyCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
+              Icon(
                 Icons.chevron_right,
-                color: AppColors.onSurfaceVariant,
+                color: context.textMuted,
               ),
             ],
           ),

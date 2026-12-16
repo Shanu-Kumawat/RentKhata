@@ -96,12 +96,12 @@ class _ElectricityRatesScreenState
                   Container(
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
-                      color: AppColors.warning.withValues(alpha: 0.1),
+                      color: context.warningContainer,
                       shape: BoxShape.circle,
                     ),
-                    child: const Icon(
+                    child: Icon(
                       Icons.bolt,
-                      color: AppColors.warning,
+                      color: context.warningColor,
                       size: 32,
                     ),
                   ),
@@ -109,7 +109,7 @@ class _ElectricityRatesScreenState
                   Text(
                     l10n.currentRate,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.onSurfaceVariant,
+                      color: context.textMuted,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -119,7 +119,7 @@ class _ElectricityRatesScreenState
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
                             fontWeight: FontWeight.bold,
-                            color: AppColors.primary,
+                            color: context.primaryColor,
                           ),
                     ),
                     loading: () => const CircularProgressIndicator(),
@@ -175,12 +175,12 @@ class _ElectricityRatesScreenState
                         FilledButton(
                           onPressed: _isSaving ? null : _addNewRate,
                           child: _isSaving
-                              ? const SizedBox(
+                              ? SizedBox(
                                   width: 20,
                                   height: 20,
                                   child: CircularProgressIndicator(
                                     strokeWidth: 2,
-                                    color: Colors.white,
+                                    color: context.onPrimaryColor,
                                   ),
                                 )
                               : Text(l10n.save),
@@ -218,14 +218,14 @@ class _ElectricityRatesScreenState
                 return Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: AppColors.surfaceVariant,
+                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Center(
                     child: Text(
                       l10n.noRateHistory,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textMuted,
                       ),
                     ),
                   ),
@@ -246,15 +246,17 @@ class _ElectricityRatesScreenState
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                           color: isCurrentRate
-                              ? AppColors.success.withValues(alpha: 0.1)
-                              : AppColors.surfaceVariant,
+                              ? context.successContainer
+                              : Theme.of(context)
+                                  .colorScheme
+                                  .surfaceContainerHighest,
                           shape: BoxShape.circle,
                         ),
                         child: Icon(
                           Icons.bolt,
                           color: isCurrentRate
-                              ? AppColors.success
-                              : AppColors.onSurfaceVariant,
+                              ? context.successColor
+                              : context.textMuted,
                           size: 20,
                         ),
                       ),
@@ -265,13 +267,13 @@ class _ElectricityRatesScreenState
                               fontWeight: isCurrentRate
                                   ? FontWeight.bold
                                   : null,
-                              color: isCurrentRate ? AppColors.success : null,
+                              color: isCurrentRate ? context.successColor : null,
                             ),
                       ),
                       subtitle: Text(
                         l10n.effectiveFrom(_formatDate(rate.effectiveFrom)),
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                          color: context.textMuted,
                         ),
                       ),
                       trailing: isCurrentRate
@@ -281,14 +283,14 @@ class _ElectricityRatesScreenState
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: AppColors.success.withValues(alpha: 0.1),
+                                color: context.successContainer,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 l10n.currentLabel.toUpperCase(),
                                 style: Theme.of(context).textTheme.labelSmall
                                     ?.copyWith(
-                                      color: AppColors.success,
+                                      color: context.successColor,
                                       fontWeight: FontWeight.bold,
                                     ),
                               ),
@@ -306,19 +308,19 @@ class _ElectricityRatesScreenState
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AppColors.info.withValues(alpha: 0.1),
+              color: context.infoContainer,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
               children: [
-                const Icon(Icons.info_outline, color: AppColors.info),
+                Icon(Icons.info_outline, color: context.infoColor),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
                     l10n.electricityRateInfoText,
                     style: Theme.of(
                       context,
-                    ).textTheme.bodySmall?.copyWith(color: AppColors.info),
+                    ).textTheme.bodySmall?.copyWith(color: context.infoColor),
                   ),
                 ),
               ],
