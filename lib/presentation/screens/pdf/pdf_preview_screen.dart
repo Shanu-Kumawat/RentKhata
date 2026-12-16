@@ -4,16 +4,22 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
+import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:printing/printing.dart';
 import 'package:rent_khata/l10n/app_localizations.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:file_picker/file_picker.dart';
+import '../../../application/providers/dashboard_providers.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../widgets/share_bottom_sheet.dart';
+import '../billing/widgets/upi_setup_tip_sheet.dart';
 import '../../../services/share_service.dart';
 
-/// Unified in-app PDF preview with share and save actions.
-class PdfPreviewScreen extends StatefulWidget {
+/// Unified in-app PDF preview with share, save, and optional first-time UPI QR tip.
+class PdfPreviewScreen extends ConsumerStatefulWidget {
   final File pdfFile;
   final String title;
   final String? shareSubject;
@@ -21,6 +27,10 @@ class PdfPreviewScreen extends StatefulWidget {
   final String? suggestedFileName;
   final ShareContentType? shareContentType;
   final Future<void> Function()? onShareAsMessage;
+
+  /// Optional callback invoked when the user adds their UPI ID from the
+  /// first-time invoice tip banner; regenerates the PDF in place with QR.
+  final Future<File> Function(String newUpiId)? onRegenerateWithUpi;
 
   const PdfPreviewScreen({
     super.key,
@@ -31,21 +41,83 @@ class PdfPreviewScreen extends StatefulWidget {
     this.suggestedFileName,
     this.shareContentType,
     this.onShareAsMessage,
+    this.onRegenerateWithUpi,
   });
 
   @override
-  State<PdfPreviewScreen> createState() => _PdfPreviewScreenState();
+  ConsumerState<PdfPreviewScreen> createState() => _PdfPreviewScreenState();
 }
 
-class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
-  late final Future<Uint8List> _bytesFuture;
+class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
+  static const _upiTipPrefKey = 'has_seen_upi_pdf_tip';
+
+  late File _currentPdfFile;
+  late Future<Uint8List> _bytesFuture;
+  int _pdfRevision = 0;
   bool _isSharing = false;
   bool _isSaving = false;
+  bool _showUpiTip = false;
 
   @override
   void initState() {
     super.initState();
-    _bytesFuture = widget.pdfFile.readAsBytes();
+    _currentPdfFile = widget.pdfFile;
+    _bytesFuture = _currentPdfFile.readAsBytes();
+    _checkUpiTipEligibility();
+  }
+
+  Future<void> _checkUpiTipEligibility() async {
+    if (widget.shareContentType != ShareContentType.invoice ||
+        widget.onRegenerateWithUpi == null) {
+      return;
+    }
+
+    final prefs = await SharedPreferences.getInstance();
+    final hasSeen = prefs.getBool(_upiTipPrefKey) ?? false;
+    if (hasSeen || !mounted) return;
+
+    final landlord = await ref.read(landlordProvider.future);
+    final hasUpi = landlord?.upiId != null && landlord!.upiId!.trim().isNotEmpty;
+    if (!hasUpi && mounted) {
+      setState(() => _showUpiTip = true);
+    }
+  }
+
+  Future<void> _dismissUpiTip() async {
+    setState(() => _showUpiTip = false);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_upiTipPrefKey, true);
+  }
+
+  Future<void> _openUpiSetupSheet() async {
+    final savedUpi = await UpiSetupTipSheet.show(context);
+    if (savedUpi == null || savedUpi.isEmpty || !mounted) return;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_upiTipPrefKey, true);
+
+    final regenerate = widget.onRegenerateWithUpi;
+    if (regenerate == null) return;
+
+    await _withLoading(() async {
+      final updatedFile = await regenerate(savedUpi);
+      if (!mounted) return;
+      setState(() {
+        _currentPdfFile = updatedFile;
+        _bytesFuture = updatedFile.readAsBytes();
+        _pdfRevision++;
+        _showUpiTip = false;
+      });
+    });
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.upiTipAddedSuccess),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
   }
 
   Future<void> _sharePdfFile() async {
@@ -55,7 +127,7 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
     try {
       final shareService = ShareService();
       await shareService.shareFiles(
-        files: [widget.pdfFile],
+        files: [_currentPdfFile],
         text: widget.shareText,
         subject: widget.shareSubject ?? widget.title,
       );
@@ -154,13 +226,13 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
 
     final l10n = AppLocalizations.of(context)!;
     final defaultName = _normalizedPdfFileName(
-      widget.suggestedFileName ?? p.basename(widget.pdfFile.path),
+      widget.suggestedFileName ?? p.basename(_currentPdfFile.path),
       l10n.documentPdf,
     );
 
     await _withLoading(() async {
       try {
-        final bytes = await widget.pdfFile.readAsBytes();
+        final bytes = await _currentPdfFile.readAsBytes();
         
         // Let user choose directory & filename via native picker (SAF on Android, Files app on iOS)
         final outputUri = await FilePicker.saveFile(
@@ -236,6 +308,7 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
           final bytes = snapshot.data!;
 
           return PdfPreview(
+            key: ValueKey(_pdfRevision),
             build: (format) async => bytes,
             canChangePageFormat: false,
             canChangeOrientation: false,
@@ -248,43 +321,146 @@ class _PdfPreviewScreenState extends State<PdfPreviewScreen> {
         },
       ),
       bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-          child: Row(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_showUpiTip) _buildUpiTipBanner(context, l10n),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      onPressed: _isSaving ? null : _savePdf,
+                      icon: _isSaving
+                          ? const SizedBox(
+                              height: 16,
+                              width: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Icon(Icons.download_outlined),
+                      label: Text(l10n.save),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton.icon(
+                      onPressed: _isSharing ? null : _handleShareTap,
+                      icon: _isSharing
+                          ? SizedBox(
+                              height: 16,
+                              width: 16,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Theme.of(context).colorScheme.onPrimary,
+                              ),
+                            )
+                          : const Icon(Icons.send),
+                      label: Text(l10n.share),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUpiTipBanner(BuildContext context, AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+
+    return Container(
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: cs.secondary,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: cs.primary.withValues(alpha: 0.25)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
             children: [
+              Icon(PhosphorIcons.qrCode, size: 18, color: cs.primary),
+              const SizedBox(width: 8),
               Expanded(
-                child: OutlinedButton.icon(
-                  onPressed: _isSaving ? null : _savePdf,
-                  icon: _isSaving
-                      ? const SizedBox(
-                          height: 16,
-                          width: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : const Icon(Icons.download_outlined),
-                  label: Text(l10n.save),
+                child: Text(
+                  l10n.upiTipBannerTitle,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: cs.onSurface,
+                  ),
                 ),
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: FilledButton.icon(
-                  onPressed: _isSharing ? null : _handleShareTap,
-                  icon: _isSharing
-                      ? const SizedBox(
-                          height: 16,
-                          width: 16,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: Colors.white,
-                          ),
-                        )
-                      : const Icon(Icons.send),
-                  label: Text(l10n.share),
+              InkWell(
+                onTap: _dismissUpiTip,
+                borderRadius: BorderRadius.circular(12),
+                child: Padding(
+                  padding: const EdgeInsets.all(4),
+                  child: Icon(
+                    Icons.close,
+                    size: 16,
+                    color: context.textMuted,
+                  ),
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.upiTipBannerSubtitle,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: cs.onSurfaceVariant,
+              height: 1.4,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              FilledButton.tonal(
+                onPressed: _openUpiSetupSheet,
+                style: FilledButton.styleFrom(
+                  backgroundColor: cs.primary,
+                  foregroundColor: cs.onPrimary,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  l10n.upiTipAddBtn,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              TextButton(
+                onPressed: _dismissUpiTip,
+                style: TextButton.styleFrom(
+                  foregroundColor: cs.onSurfaceVariant,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                  minimumSize: Size.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                child: Text(
+                  l10n.notNowBtn,
+                  style: const TextStyle(fontSize: 12.5),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

@@ -9,7 +9,6 @@ import '../../domain/entities/bill.dart';
 import '../screens/onboarding/splash_screen.dart';
 import '../screens/onboarding/language_selection_screen.dart';
 import '../screens/onboarding/welcome_screen.dart';
-import '../screens/onboarding/profile_setup_screen.dart';
 import '../screens/onboarding/add_first_property_screen.dart';
 import '../screens/dashboard/dashboard_screen.dart';
 import '../screens/properties/properties_screen.dart';
@@ -33,7 +32,6 @@ class AppRoutes {
   static const String splash = '/';
   static const String language = '/language';
   static const String welcome = '/welcome';
-  static const String profileSetup = '/profile-setup';
   static const String addFirstProperty = '/add-first-property';
   static const String dashboard = '/dashboard';
   static const String properties = '/properties';
@@ -102,11 +100,6 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoutes.welcome,
         pageBuilder: (context, state) =>
             _onboardingTransition(const WelcomeScreen()),
-      ),
-      GoRoute(
-        path: AppRoutes.profileSetup,
-        pageBuilder: (context, state) =>
-            _onboardingTransition(const ProfileSetupScreen()),
       ),
       GoRoute(
         path: AppRoutes.addFirstProperty,

@@ -5514,6 +5514,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Room {roomNumber}'**
   String roomNumberUnit(String roomNumber);
+
+  /// No description provided for @languageChangeLaterHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime in Settings'**
+  String get languageChangeLaterHint;
+
+  /// No description provided for @englishSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'India · Default'**
+  String get englishSubtitle;
+
+  /// No description provided for @hindiSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'भारत · अपनी भाषा में'**
+  String get hindiSubtitle;
+
+  /// No description provided for @onboardingStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String onboardingStepOf(int step, int total);
+
+  /// No description provided for @onboardingSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Room & Rent in One View'**
+  String get onboardingSlide1Title;
+
+  /// No description provided for @onboardingSlide1Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Know who has paid, who is due, and which rooms are vacant at a single glance.'**
+  String get onboardingSlide1Subtitle;
+
+  /// No description provided for @onboardingSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp Bills & Electricity in 1 Tap'**
+  String get onboardingSlide2Title;
+
+  /// No description provided for @onboardingSlide2Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter meter readings, generate clean PDF invoices with UPI QR, and share directly on WhatsApp.'**
+  String get onboardingSlide2Subtitle;
+
+  /// No description provided for @onboardingSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Offline & Private'**
+  String get onboardingSlide3Title;
+
+  /// No description provided for @onboardingSlide3Subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No login, no cloud, no ads. Your rent ledger stays safely on your phone.'**
+  String get onboardingSlide3Subtitle;
+
+  /// No description provided for @nextBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextBtn;
+
+  /// No description provided for @getStartedBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStartedBtn;
+
+  /// No description provided for @propertyChipPg.
+  ///
+  /// In en, this message translates to:
+  /// **'PG / Hostel'**
+  String get propertyChipPg;
+
+  /// No description provided for @propertyChipApartment.
+  ///
+  /// In en, this message translates to:
+  /// **'Apartment / Flats'**
+  String get propertyChipApartment;
+
+  /// No description provided for @propertyChipShop.
+  ///
+  /// In en, this message translates to:
+  /// **'Commercial Shops'**
+  String get propertyChipShop;
+
+  /// No description provided for @propertyChipHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home / Rooms'**
+  String get propertyChipHome;
+
+  /// No description provided for @yourNameOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Name (Optional)'**
+  String get yourNameOptionalLabel;
+
+  /// No description provided for @yourNameOptionalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Rajesh Sharma — printed on bills'**
+  String get yourNameOptionalHint;
+
+  /// No description provided for @requiredToGenerateBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Required to generate bills'**
+  String get requiredToGenerateBills;
+
+  /// No description provided for @upiSafetyShortNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to share: your UPI ID can only receive payments, never withdraw money. Stored offline on your phone.'**
+  String get upiSafetyShortNote;
+
+  /// No description provided for @upiTipBannerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get paid faster with a UPI QR code'**
+  String get upiTipBannerTitle;
+
+  /// No description provided for @upiTipBannerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your UPI ID so tenants can scan & pay right from this bill. It can only receive money — never withdraw.'**
+  String get upiTipBannerSubtitle;
+
+  /// No description provided for @upiTipAddBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Add UPI ID'**
+  String get upiTipAddBtn;
+
+  /// No description provided for @upiTipSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add UPI ID for Instant QR'**
+  String get upiTipSheetTitle;
+
+  /// No description provided for @upiTipSheetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your UPI ID prints a scannable payment QR on PDF invoices. Tenants scan with GPay, PhonePe, or Paytm and pay in seconds.'**
+  String get upiTipSheetSubtitle;
+
+  /// No description provided for @upiTipWhereToFindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t know your UPI ID?'**
+  String get upiTipWhereToFindTitle;
+
+  /// No description provided for @upiTipWhereToFindBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open GPay, PhonePe, or Paytm → tap your profile photo at the top → look for an ID like yourname@okaxis, 9876543210@ybl, or name@paytm.'**
+  String get upiTipWhereToFindBody;
+
+  /// No description provided for @upiTipSafetyBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'100% offline · Only receives money · Never asks for PIN or OTP'**
+  String get upiTipSafetyBadge;
+
+  /// No description provided for @upiTipLivePreviewLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Live QR Preview'**
+  String get upiTipLivePreviewLabel;
+
+  /// No description provided for @upiTipSaveAndUpdateBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Add QR to Bill'**
+  String get upiTipSaveAndUpdateBtn;
+
+  /// No description provided for @upiTipAddedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI QR added to your invoice!'**
+  String get upiTipAddedSuccess;
 }
 
 class _AppLocalizationsDelegate

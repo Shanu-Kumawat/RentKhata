@@ -1595,5 +1595,46 @@
         "type": "String"
       }
     }
-  }
+  },
+  "languageChangeLaterHint": "You can change this anytime in Settings",
+  "englishSubtitle": "India · Default",
+  "hindiSubtitle": "भारत · अपनी भाषा में",
+  "onboardingStepOf": "Step {step} of {total}",
+  "@onboardingStepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingSlide1Title": "Every Room & Rent in One View",
+  "onboardingSlide1Subtitle": "Know who has paid, who is due, and which rooms are vacant at a single glance.",
+  "onboardingSlide2Title": "WhatsApp Bills & Electricity in 1 Tap",
+  "onboardingSlide2Subtitle": "Enter meter readings, generate clean PDF invoices with UPI QR, and share directly on WhatsApp.",
+  "onboardingSlide3Title": "100% Offline & Private",
+  "onboardingSlide3Subtitle": "No login, no cloud, no ads. Your rent ledger stays safely on your phone.",
+  "nextBtn": "Next",
+  "getStartedBtn": "Get Started",
+  "propertyChipPg": "PG / Hostel",
+  "propertyChipApartment": "Apartment / Flats",
+  "propertyChipShop": "Commercial Shops",
+  "propertyChipHome": "Home / Rooms",
+  "yourNameOptionalLabel": "Your Name (Optional)",
+  "yourNameOptionalHint": "e.g., Rajesh Sharma — printed on bills",
+  "requiredToGenerateBills": "Required to generate bills",
+  "upiSafetyShortNote": "Safe to share: your UPI ID can only receive payments, never withdraw money. Stored offline on your phone.",
+  "upiTipBannerTitle": "Get paid faster with a UPI QR code",
+  "upiTipBannerSubtitle": "Add your UPI ID so tenants can scan & pay right from this bill. It can only receive money — never withdraw.",
+  "upiTipAddBtn": "Add UPI ID",
+  "upiTipSheetTitle": "Add UPI ID for Instant QR",
+  "upiTipSheetSubtitle": "Your UPI ID prints a scannable payment QR on PDF invoices. Tenants scan with GPay, PhonePe, or Paytm and pay in seconds.",
+  "upiTipWhereToFindTitle": "Don't know your UPI ID?",
+  "upiTipWhereToFindBody": "Open GPay, PhonePe, or Paytm → tap your profile photo at the top → look for an ID like yourname@okaxis, 9876543210@ybl, or name@paytm.",
+  "upiTipSafetyBadge": "100% offline · Only receives money · Never asks for PIN or OTP",
+  "upiTipLivePreviewLabel": "Live QR Preview",
+  "upiTipSaveAndUpdateBtn": "Save & Add QR to Bill",
+  "upiTipAddedSuccess": "UPI QR added to your invoice!"
 }

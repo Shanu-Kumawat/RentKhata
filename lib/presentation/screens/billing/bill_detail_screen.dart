@@ -450,20 +450,42 @@ class _BillDetailContent extends ConsumerWidget {
             shareContentType: isPaid
                 ? ShareContentType.receipt
                 : ShareContentType.invoice,
+            onRegenerateWithUpi: isPaid
+                ? null
+                : (newUpiId) async {
+                    final latestLandlord = await ref
+                        .read(landlordRepositoryProvider)
+                        .getLandlord();
+                    return pdfService.generateInvoice(
+                      bill: bill,
+                      landlordName:
+                          latestLandlord?.name ?? landlordName ?? l10n.landlord,
+                      landlordPhone:
+                          latestLandlord?.phone ?? landlordPhone ?? '',
+                      landlordUpiId: newUpiId,
+                      l10n: l10n,
+                    );
+                  },
             onShareAsMessage: () async {
               final shareService = ShareService(repo);
+              final latestLandlord = await ref
+                  .read(landlordRepositoryProvider)
+                  .getLandlord();
+              final currentName =
+                  latestLandlord?.name ?? landlordName ?? l10n.landlord;
+              final currentUpi = latestLandlord?.upiId ?? landlordUpi;
               if (isPaid && latestPayment != null) {
                 await shareService.shareReceipt(
                   bill: bill,
                   payment: latestPayment,
-                  landlordName: landlordName ?? l10n.landlord,
+                  landlordName: currentName,
                   l10n: l10n,
                 );
               } else {
                 await shareService.shareInvoice(
                   bill: bill,
-                  landlordName: landlordName ?? l10n.landlord,
-                  landlordUpi: landlordUpi,
+                  landlordName: currentName,
+                  landlordUpi: currentUpi,
                   l10n: l10n,
                 );
                 await repo.markBillAsSent(bill.id);

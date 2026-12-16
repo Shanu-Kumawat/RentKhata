@@ -2983,4 +2983,108 @@ class AppLocalizationsHi extends AppLocalizations {
   String roomNumberUnit(String roomNumber) {
     return 'रूम $roomNumber';
   }
+
+  @override
+  String get languageChangeLaterHint =>
+      'आप इसे कभी भी सेटिंग्स में बदल सकते हैं';
+
+  @override
+  String get englishSubtitle => 'India · Default';
+
+  @override
+  String get hindiSubtitle => 'भारत · अपनी भाषा में';
+
+  @override
+  String onboardingStepOf(int step, int total) {
+    return 'चरण $step / $total';
+  }
+
+  @override
+  String get onboardingSlide1Title => 'हर कमरा और किराया एक नज़र में';
+
+  @override
+  String get onboardingSlide1Subtitle =>
+      'तुरंत देखें किसका किराया आ गया, किसका बाकी है और कौन सा कमरा खाली है।';
+
+  @override
+  String get onboardingSlide2Title => 'व्हाट्सएप बिल और बिजली 1 टैप में';
+
+  @override
+  String get onboardingSlide2Subtitle =>
+      'मीटर रीडिंग डालें, UPI QR के साथ साफ PDF बिल बनाएं और सीधे व्हाट्सएप पर भेजें।';
+
+  @override
+  String get onboardingSlide3Title => '100% ऑफ़लाइन और सुरक्षित';
+
+  @override
+  String get onboardingSlide3Subtitle =>
+      'कोई लॉगिन नहीं, कोई क्लाउड नहीं, कोई विज्ञापन नहीं। आपका खाता केवल आपके फ़ोन में रहता है।';
+
+  @override
+  String get nextBtn => 'आगे बढ़ें';
+
+  @override
+  String get getStartedBtn => 'शुरू करें';
+
+  @override
+  String get propertyChipPg => 'पीजी / हॉस्टल';
+
+  @override
+  String get propertyChipApartment => 'अपार्टमेंट / फ्लैट';
+
+  @override
+  String get propertyChipShop => 'दुकानें / कॉमर्शियल';
+
+  @override
+  String get propertyChipHome => 'घर / कमरे';
+
+  @override
+  String get yourNameOptionalLabel => 'आपका नाम (वैकल्पिक)';
+
+  @override
+  String get yourNameOptionalHint => 'जैसे, राजेश शर्मा — बिल पर छपेगा';
+
+  @override
+  String get requiredToGenerateBills => 'बिल बनाने के लिए नाम आवश्यक है';
+
+  @override
+  String get upiSafetyShortNote =>
+      'पूरी तरह सुरक्षित: UPI ID से केवल पैसे आ सकते हैं, निकल नहीं सकते। यह सिर्फ आपके फ़ोन में सेव होती है।';
+
+  @override
+  String get upiTipBannerTitle => 'UPI QR कोड से जल्दी भुगतान पाएं';
+
+  @override
+  String get upiTipBannerSubtitle =>
+      'अपनी UPI ID जोड़ें ताकि किरायेदार इस बिल को स्कैन करके तुरंत पैसे भेज सकें। इससे केवल पैसे आ सकते हैं, निकल नहीं सकते।';
+
+  @override
+  String get upiTipAddBtn => 'UPI ID जोड़ें';
+
+  @override
+  String get upiTipSheetTitle => 'तुरंत QR के लिए UPI ID जोड़ें';
+
+  @override
+  String get upiTipSheetSubtitle =>
+      'आपकी UPI ID से PDF बिल पर स्कैन करने वाला QR कोड छपता है। किरायेदार GPay, PhonePe या Paytm से सेकंडों में भुगतान कर सकते हैं।';
+
+  @override
+  String get upiTipWhereToFindTitle => 'अपनी UPI ID नहीं पता?';
+
+  @override
+  String get upiTipWhereToFindBody =>
+      'GPay, PhonePe या Paytm खोलें → ऊपर अपनी प्रोफ़ाइल फ़ोटो पर टैप करें → वहां yourname@okaxis, 9876543210@ybl या name@paytm जैसी ID दिखेगी।';
+
+  @override
+  String get upiTipSafetyBadge =>
+      '100% ऑफ़लाइन · केवल पैसे आते हैं · कभी PIN या OTP नहीं मांगता';
+
+  @override
+  String get upiTipLivePreviewLabel => 'लाइव QR प्रीव्यू';
+
+  @override
+  String get upiTipSaveAndUpdateBtn => 'सेव करें और बिल में QR जोड़ें';
+
+  @override
+  String get upiTipAddedSuccess => 'आपके बिल में UPI QR जोड़ दिया गया!';
 }

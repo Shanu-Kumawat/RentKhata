@@ -2972,4 +2972,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String roomNumberUnit(String roomNumber) {
     return 'Room $roomNumber';
   }
+
+  @override
+  String get languageChangeLaterHint =>
+      'You can change this anytime in Settings';
+
+  @override
+  String get englishSubtitle => 'India · Default';
+
+  @override
+  String get hindiSubtitle => 'भारत · अपनी भाषा में';
+
+  @override
+  String onboardingStepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get onboardingSlide1Title => 'Every Room & Rent in One View';
+
+  @override
+  String get onboardingSlide1Subtitle =>
+      'Know who has paid, who is due, and which rooms are vacant at a single glance.';
+
+  @override
+  String get onboardingSlide2Title => 'WhatsApp Bills & Electricity in 1 Tap';
+
+  @override
+  String get onboardingSlide2Subtitle =>
+      'Enter meter readings, generate clean PDF invoices with UPI QR, and share directly on WhatsApp.';
+
+  @override
+  String get onboardingSlide3Title => '100% Offline & Private';
+
+  @override
+  String get onboardingSlide3Subtitle =>
+      'No login, no cloud, no ads. Your rent ledger stays safely on your phone.';
+
+  @override
+  String get nextBtn => 'Next';
+
+  @override
+  String get getStartedBtn => 'Get Started';
+
+  @override
+  String get propertyChipPg => 'PG / Hostel';
+
+  @override
+  String get propertyChipApartment => 'Apartment / Flats';
+
+  @override
+  String get propertyChipShop => 'Commercial Shops';
+
+  @override
+  String get propertyChipHome => 'Home / Rooms';
+
+  @override
+  String get yourNameOptionalLabel => 'Your Name (Optional)';
+
+  @override
+  String get yourNameOptionalHint => 'e.g., Rajesh Sharma — printed on bills';
+
+  @override
+  String get requiredToGenerateBills => 'Required to generate bills';
+
+  @override
+  String get upiSafetyShortNote =>
+      'Safe to share: your UPI ID can only receive payments, never withdraw money. Stored offline on your phone.';
+
+  @override
+  String get upiTipBannerTitle => 'Get paid faster with a UPI QR code';
+
+  @override
+  String get upiTipBannerSubtitle =>
+      'Add your UPI ID so tenants can scan & pay right from this bill. It can only receive money — never withdraw.';
+
+  @override
+  String get upiTipAddBtn => 'Add UPI ID';
+
+  @override
+  String get upiTipSheetTitle => 'Add UPI ID for Instant QR';
+
+  @override
+  String get upiTipSheetSubtitle =>
+      'Your UPI ID prints a scannable payment QR on PDF invoices. Tenants scan with GPay, PhonePe, or Paytm and pay in seconds.';
+
+  @override
+  String get upiTipWhereToFindTitle => 'Don\'t know your UPI ID?';
+
+  @override
+  String get upiTipWhereToFindBody =>
+      'Open GPay, PhonePe, or Paytm → tap your profile photo at the top → look for an ID like yourname@okaxis, 9876543210@ybl, or name@paytm.';
+
+  @override
+  String get upiTipSafetyBadge =>
+      '100% offline · Only receives money · Never asks for PIN or OTP';
+
+  @override
+  String get upiTipLivePreviewLabel => 'Live QR Preview';
+
+  @override
+  String get upiTipSaveAndUpdateBtn => 'Save & Add QR to Bill';
+
+  @override
+  String get upiTipAddedSuccess => 'UPI QR added to your invoice!';
 }

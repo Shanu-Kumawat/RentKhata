@@ -51,7 +51,9 @@ class LandlordRepositoryImpl implements LandlordRepository {
     String? phone,
     String? photoPath,
   }) async {
+    final existing = await _landlordDao.getLandlord();
     final landlord = LandlordsCompanion(
+      id: existing != null ? Value(existing.id) : const Value.absent(),
       name: Value(name),
       upiId: Value(upiId),
       phone: Value(phone),

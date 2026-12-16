@@ -21,6 +21,7 @@ import 'package:rent_khata/core/constants/app_constants.dart';
 import 'package:rent_khata/data/database/app_database.dart';
 import 'package:rent_khata/data/repositories/billing_repository_impl.dart';
 import 'package:rent_khata/data/repositories/expense_repository_impl.dart';
+import 'package:rent_khata/data/repositories/landlord_repository_impl.dart';
 import 'package:rent_khata/data/repositories/property_repository_impl.dart';
 import 'package:rent_khata/data/repositories/tenant_repository_impl.dart';
 import 'package:rent_khata/services/backup_service.dart';
@@ -116,6 +117,9 @@ class E2eApp {
       );
 
   ExpenseRepositoryImpl get expenseRepo => ExpenseRepositoryImpl(db.expenseDao);
+
+  LandlordRepositoryImpl get landlordRepo =>
+      LandlordRepositoryImpl(db.landlordDao);
 
   // ── Services ──
 

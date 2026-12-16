@@ -26,15 +26,15 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   }
 
   Future<void> _navigateToNext() async {
-    // Wait for the gorgeous animation to play
-    await Future.delayed(const Duration(milliseconds: 2500));
+    // Run startup checks in parallel with a snappy minimum splash duration
+    // so returning landlords reach their ledger fast.
+    final results = await Future.wait<dynamic>([
+      Future<void>.delayed(const Duration(milliseconds: 900)),
+      ref.read(isFirstLaunchProvider.future),
+    ]);
     if (!mounted) return;
 
-    // Check if this is the first launch (no landlord profile)
-    final isFirstLaunch = await ref.read(isFirstLaunchProvider.future);
-
-    if (!mounted) return;
-
+    final isFirstLaunch = results[1] as bool;
     if (isFirstLaunch) {
       context.go('/language');
       return;
@@ -49,7 +49,6 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     if (!mounted) return;
 
     if (isBiometricEnabled) {
-      // Lock the app and navigate to lock screen
       ref.read(appLockStateProvider.notifier).lock();
       context.go('/lock');
     } else {
@@ -59,132 +58,60 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
+    final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: colorScheme.surface, // Matches the WelcomeScreen
-      body: Stack(
-        children: [
-          // Background ambient blurs/glows matching WelcomeScreen
-          Positioned(
-            top: -100,
-            left: -100,
-            child:
-                Container(
-                      width: 300,
-                      height: 300,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: colorScheme.primary.withValues(alpha: 0.15),
-                      ),
-                    )
-                    .animate(
-                      onPlay: (controller) => controller.repeat(reverse: true),
-                    )
-                    .scaleXY(
-                      begin: 1.0,
-                      end: 1.2,
-                      duration: 4.seconds,
-                      curve: Curves.easeInOut,
-                    ),
-          ),
-          Positioned(
-            bottom: -50,
-            right: -100,
-            child:
-                Container(
-                      width: 400,
-                      height: 400,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: colorScheme.secondary.withValues(alpha: 0.1),
-                      ),
-                    )
-                    .animate(
-                      onPlay: (controller) => controller.repeat(reverse: true),
-                    )
-                    .scaleXY(
-                      begin: 1.0,
-                      end: 1.3,
-                      duration: 5.seconds,
-                      curve: Curves.easeInOut,
-                    ),
-          ),
-
-          Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                // Logo Container
-                Container(
-                      width: 140,
-                      height: 140,
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            color: colorScheme.primary.withValues(alpha: 0.25),
-                            blurRadius: 40,
-                            spreadRadius: 10,
-                            offset: const Offset(0, 10),
-                          ),
-                        ],
-                        borderRadius: BorderRadius.circular(32),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(32),
-                        child: Image.asset(
-                          'assets/logo/logo_primary_with_bg.png',
-                          fit: BoxFit.cover,
+      body: SafeArea(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // App Logo
+              Container(
+                    width: 112,
+                    height: 112,
+                    decoration: BoxDecoration(
+                      boxShadow: [
+                        BoxShadow(
+                          color: colorScheme.primary.withValues(alpha: 0.18),
+                          blurRadius: 28,
+                          offset: const Offset(0, 10),
                         ),
-                      ),
-                    )
-                    .animate()
-                    .scale(
-                      delay: 200.ms,
-                      duration: 800.ms,
-                      curve: Curves.elasticOut,
-                    )
-                    .shimmer(
-                      delay: 1.seconds,
-                      duration: 1500.ms,
-                      color: Colors.white.withValues(alpha: 0.5),
+                      ],
+                      borderRadius: BorderRadius.circular(28),
                     ),
-
-                const SizedBox(height: 32),
-
-                // Title
-                Text(
-                      'RentKhata',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 38,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: -0.5,
-                        color: colorScheme.onSurface,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(28),
+                      child: Image.asset(
+                        'assets/logo/logo_primary_with_bg.png',
+                        fit: BoxFit.cover,
                       ),
-                    )
-                    .animate()
-                    .fadeIn(delay: 600.ms, duration: 600.ms)
-                    .slideY(begin: 0.3, end: 0, curve: Curves.easeOutCubic),
+                    ),
+                  )
+                  .animate()
+                  .scale(
+                    duration: 500.ms,
+                    curve: Curves.easeOutBack,
+                  ),
 
-                const SizedBox(height: 12),
+              const SizedBox(height: 24),
 
-                // Subtitle
-                Text(
-                      'Manage your rentals with ease',
-                      style: GoogleFonts.inter(
-                        fontSize: 16,
-                        color: colorScheme.onSurfaceVariant,
-                        letterSpacing: 0.2,
-                      ),
-                    )
-                    .animate()
-                    .fadeIn(delay: 800.ms, duration: 600.ms)
-                    .slideY(begin: 0.3, end: 0, curve: Curves.easeOutCubic),
-              ],
-            ),
+              // Title
+              Text(
+                    'RentKhata',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 32,
+                      fontWeight: FontWeight.w800,
+                      color: colorScheme.onSurface,
+                      letterSpacing: -0.8,
+                    ),
+                  )
+                  .animate()
+                  .fadeIn(delay: 150.ms, duration: 400.ms)
+                  .slideY(begin: 0.15, end: 0, curve: Curves.easeOutCubic),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }

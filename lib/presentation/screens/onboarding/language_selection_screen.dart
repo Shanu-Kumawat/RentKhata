@@ -19,26 +19,52 @@ class LanguageSelectionScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: colorScheme.surface,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 28.0, vertical: 32.0),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
           child: Column(
             children: [
+              // Step progress bar (1 of 3)
+              Row(
+                children: [
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: LinearProgressIndicator(
+                        value: 1 / 3,
+                        minHeight: 4,
+                        backgroundColor: colorScheme.outline.withValues(
+                          alpha: 0.4,
+                        ),
+                        valueColor: AlwaysStoppedAnimation(colorScheme.primary),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Text(
+                    l10n.onboardingStepOf(1, 3),
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ),
               const Spacer(),
               // Icon Header
               const AnimatedLanguageGraphic().animate().scale(
-                delay: 200.ms,
-                duration: 600.ms,
+                delay: 150.ms,
+                duration: 500.ms,
                 curve: Curves.easeOutBack,
               ),
 
-              const SizedBox(height: 32),
+              const SizedBox(height: 28),
 
               SizedBox(
-                    height: 80,
+                    height: 72,
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 400),
+                      duration: const Duration(milliseconds: 300),
                       switchInCurve: Curves.easeOutCubic,
                       switchOutCurve: Curves.easeInCubic,
                       layoutBuilder: (currentChild, previousChildren) => Stack(
@@ -70,12 +96,12 @@ class LanguageSelectionScreen extends ConsumerWidget {
                     curve: Curves.easeOutCubic,
                   ),
 
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
 
               SizedBox(
-                    height: 56,
+                    height: 48,
                     child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 400),
+                      duration: const Duration(milliseconds: 300),
                       switchInCurve: Curves.easeOutCubic,
                       switchOutCurve: Curves.easeInCubic,
                       layoutBuilder: (currentChild, previousChildren) => Stack(
@@ -86,12 +112,10 @@ class LanguageSelectionScreen extends ConsumerWidget {
                         ],
                       ),
                       child: Text(
-                        currentLocale.languageCode == 'hi'
-                            ? 'आप इसे बाद में सेटिंग्स में बदल सकते हैं'
-                            : 'You can always change this later in settings',
+                        l10n.languageChangeLaterHint,
                         key: ValueKey(currentLocale.languageCode),
                         style: GoogleFonts.inter(
-                          fontSize: 16,
+                          fontSize: 15,
                           color: colorScheme.onSurfaceVariant,
                         ),
                         textAlign: TextAlign.center,
@@ -107,7 +131,7 @@ class LanguageSelectionScreen extends ConsumerWidget {
                     curve: Curves.easeOutCubic,
                   ),
 
-              const SizedBox(height: 48),
+              const SizedBox(height: 36),
 
               _buildLanguageOption(
                 context: context,
@@ -115,50 +139,49 @@ class LanguageSelectionScreen extends ConsumerWidget {
                 selected: currentLocale.languageCode == 'en',
                 languageCode: 'en',
                 title: 'English',
-                subtitle: 'US / Global',
+                subtitle: l10n.englishSubtitle,
                 icon: Icons.language,
-                delay: 300,
+                delay: 250,
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
 
               _buildLanguageOption(
                 context: context,
                 ref: ref,
                 selected: currentLocale.languageCode == 'hi',
                 languageCode: 'hi',
-                title: 'हिंदी',
-                subtitle: 'India',
+                title: 'हिन्दी',
+                subtitle: l10n.hindiSubtitle,
                 icon: Icons.translate,
-                delay: 400,
+                delay: 350,
               ),
 
               const Spacer(flex: 2),
 
               SizedBox(
                     width: double.infinity,
-                    height: 60,
+                    height: 58,
                     child: FilledButton(
                       onPressed: () => context.go('/welcome'),
                       style: FilledButton.styleFrom(
                         backgroundColor: colorScheme.primary,
+                        foregroundColor: colorScheme.onPrimary,
                         shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(16),
                         ),
                         elevation: 0,
                       ),
                       child: AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 300),
+                        duration: const Duration(milliseconds: 250),
                         child: Row(
                           key: ValueKey(currentLocale.languageCode),
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              currentLocale.languageCode == 'hi'
-                                  ? 'जारी रखें'
-                                  : 'Continue',
+                              l10n.continueBtn,
                               style: GoogleFonts.plusJakartaSans(
-                                fontSize: 18,
+                                fontSize: 17,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),

@@ -79,10 +79,13 @@ class _ContextualProfileSheetState
       final repo = ref.read(landlordRepositoryProvider);
       final existing = await repo.getLandlord();
 
+      final trimmedUpi = _upiController.text.trim();
+      final trimmedPhone = _phoneController.text.trim();
+
       await repo.upsertLandlord(
         name: _nameController.text.trim(),
-        upiId: _upiController.text.trim(),
-        phone: _phoneController.text.trim(),
+        upiId: trimmedUpi.isEmpty ? null : trimmedUpi,
+        phone: trimmedPhone.isEmpty ? null : trimmedPhone,
         photoPath: existing?.photoPath,
       );
 
@@ -203,8 +206,8 @@ class _ContextualProfileSheetState
                     fillColor: theme.colorScheme.surfaceContainerHighest
                         .withValues(alpha: 0.3),
                   ),
-                  validator: (v) => v == null || v.isEmpty
-                      ? 'Required to generate bills'
+                  validator: (v) => v == null || v.trim().isEmpty
+                      ? AppLocalizations.of(context)!.requiredToGenerateBills
                       : null,
                   textInputAction: TextInputAction.next,
                 ).animate().fadeIn(delay: 400.ms).slideX(begin: 0.1),
@@ -257,11 +260,11 @@ class _ContextualProfileSheetState
                     filled: true,
                     fillColor: theme.colorScheme.surfaceContainerHighest
                         .withValues(alpha: 0.3),
-                    helperText: AppLocalizations.of(context)!.upiInvoiceHelperText,
+                    helperText: AppLocalizations.of(context)!.upiSafetyShortNote,
                     helperMaxLines: 5,
                     helperStyle: theme.textTheme.bodySmall?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
-                      height: 1.2,
+                      color: theme.colorScheme.onSurfaceVariant,
+                      height: 1.3,
                     ),
                   ),
                   validator: (v) => validateUpiId(v, AppLocalizations.of(context)!),
@@ -289,9 +292,9 @@ class _ContextualProfileSheetState
                             color: Theme.of(context).colorScheme.onPrimary,
                           ),
                         )
-                      : const Text(
-                          'Continue to Bill',
-                          style: TextStyle(
+                      : Text(
+                          AppLocalizations.of(context)!.continueToBillBtn,
+                          style: const TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                           ),
