@@ -5470,7 +5470,7 @@ abstract class AppLocalizations {
   /// No description provided for @dataLossWarning.
   ///
   /// In en, this message translates to:
-  /// **'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first.'**
+  /// **'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger. Export a backup first.'**
   String get dataLossWarning;
 
   /// No description provided for @selectTenantToGenerateBill.
@@ -5620,7 +5620,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourNameOptionalHint.
   ///
   /// In en, this message translates to:
-  /// **'e.g., Rajesh Sharma — printed on bills'**
+  /// **'e.g., Rajesh Sharma (printed on bills)'**
   String get yourNameOptionalHint;
 
   /// No description provided for @requiredToGenerateBills.
@@ -5644,7 +5644,7 @@ abstract class AppLocalizations {
   /// No description provided for @upiTipBannerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Add your UPI ID so tenants can scan & pay right from this bill. It can only receive money — never withdraw.'**
+  /// **'Add your UPI ID so tenants can scan & pay right from this bill. It can only receive money, never withdraw.'**
   String get upiTipBannerSubtitle;
 
   /// No description provided for @upiTipAddBtn.
@@ -5758,13 +5758,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingPreviewTrustOffline.
   ///
   /// In en, this message translates to:
-  /// **'Works 100% offline — no internet needed'**
+  /// **'Works 100% offline, no internet needed'**
   String get onboardingPreviewTrustOffline;
 
   /// No description provided for @onboardingPreviewTrustNoCloud.
   ///
   /// In en, this message translates to:
-  /// **'No login, no cloud — stays on your phone'**
+  /// **'No login, no cloud, stays on your phone'**
   String get onboardingPreviewTrustNoCloud;
 
   /// No description provided for @onboardingPreviewTrustLockBackup.

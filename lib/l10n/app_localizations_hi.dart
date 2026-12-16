@@ -2957,7 +2957,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get dataLossWarning =>
-      'आपका डेटा केवल इसी डिवाइस पर संग्रहीत है। ऐप अनइंस्टॉल करने या उसका डेटा साफ़ करने से आपका हिसाब-किताब हमेशा के लिए डिलीट हो जाता है — पहले बैकअप एक्सपोर्ट करें।';
+      'आपका डेटा केवल इसी डिवाइस पर संग्रहीत है। ऐप अनइंस्टॉल करने या उसका डेटा साफ़ करने से आपका हिसाब-किताब हमेशा के लिए डिलीट हो जाता है। पहले बैकअप एक्सपोर्ट करें।';
 
   @override
   String get selectTenantToGenerateBill =>
@@ -3042,7 +3042,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get yourNameOptionalLabel => 'आपका नाम (वैकल्पिक)';
 
   @override
-  String get yourNameOptionalHint => 'जैसे, राजेश शर्मा — बिल पर छपेगा';
+  String get yourNameOptionalHint => 'जैसे, राजेश शर्मा (बिल पर छपेगा)';
 
   @override
   String get requiredToGenerateBills => 'बिल बनाने के लिए नाम आवश्यक है';
@@ -3118,11 +3118,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get onboardingPreviewTrustOffline =>
-      '100% ऑफ़लाइन चलता है — इंटरनेट की ज़रूरत नहीं';
+      '100% ऑफ़लाइन चलता है, इंटरनेट की ज़रूरत नहीं';
 
   @override
   String get onboardingPreviewTrustNoCloud =>
-      'कोई लॉगिन या क्लाउड नहीं — डेटा सिर्फ फ़ोन में';
+      'कोई लॉगिन या क्लाउड नहीं, डेटा सिर्फ फ़ोन में';
 
   @override
   String get onboardingPreviewTrustLockBackup =>

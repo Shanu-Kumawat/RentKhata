@@ -73,7 +73,6 @@ dependencies:
       path: in_app_review
   confetti: ^0.8.0
   phosphoricons_flutter: ^1.0.0
-  morphnext: ^0.6.0
 
 dev_dependencies:
   flutter_test:

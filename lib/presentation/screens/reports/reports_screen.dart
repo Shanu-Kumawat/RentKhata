@@ -1026,7 +1026,7 @@ class _ReportBillCard extends ConsumerWidget {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${bill.propertyName ?? 'Unit'} • Room ${bill.roomNumber ?? '—'}',
+                            '${bill.propertyName ?? 'Unit'} • Room ${bill.roomNumber ?? '-'}',
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                               fontWeight: FontWeight.w500,

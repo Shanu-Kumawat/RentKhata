@@ -98,7 +98,8 @@ class LocalNotificationService {
     debugPrint('LocalNotificationService initialized (Permissions deferred)');
   }
 
-  /// Request notification permissions explicitly when needed
+  /// Request notification permissions without detouring into Android 14+
+  /// exact-alarm System Settings (rent reminders use inexact alarms).
   Future<bool> requestExactPermissions() async {
     final androidPlugin = _plugin
         .resolvePlatformSpecificImplementation<
@@ -106,7 +107,6 @@ class LocalNotificationService {
         >();
     if (androidPlugin != null) {
       final granted = await androidPlugin.requestNotificationsPermission();
-      await androidPlugin.requestExactAlarmsPermission();
       return granted ?? false;
     }
     return true;
@@ -208,22 +208,13 @@ class LocalNotificationService {
         ? '$payload|debug_time:${scheduledTime.toIso8601String()}'
         : 'debug_time:${scheduledTime.toIso8601String()}';
 
-    final androidPlugin = _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >();
-    final canScheduleExact = androidPlugin == null ||
-        await androidPlugin.canScheduleExactNotifications() == true;
-
     await _plugin.zonedSchedule(
       id: id,
       title: title,
       body: body,
       scheduledDate: tz.TZDateTime.from(scheduledTime, tz.local),
       notificationDetails: details,
-      androidScheduleMode: canScheduleExact
-          ? AndroidScheduleMode.exactAllowWhileIdle
-          : AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
       matchDateTimeComponents: repeatDaily ? DateTimeComponents.time : null,
       payload: enrichedPayload,
     );

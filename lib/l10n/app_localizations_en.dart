@@ -2946,7 +2946,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataLossWarning =>
-      'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger — export a backup first.';
+      'Your data is stored only on this device. Uninstalling the app or clearing its storage permanently deletes your ledger. Export a backup first.';
 
   @override
   String get selectTenantToGenerateBill =>
@@ -3031,7 +3031,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get yourNameOptionalLabel => 'Your Name (Optional)';
 
   @override
-  String get yourNameOptionalHint => 'e.g., Rajesh Sharma — printed on bills';
+  String get yourNameOptionalHint => 'e.g., Rajesh Sharma (printed on bills)';
 
   @override
   String get requiredToGenerateBills => 'Required to generate bills';
@@ -3045,7 +3045,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upiTipBannerSubtitle =>
-      'Add your UPI ID so tenants can scan & pay right from this bill. It can only receive money — never withdraw.';
+      'Add your UPI ID so tenants can scan & pay right from this bill. It can only receive money, never withdraw.';
 
   @override
   String get upiTipAddBtn => 'Add UPI ID';
@@ -3107,11 +3107,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingPreviewTrustOffline =>
-      'Works 100% offline — no internet needed';
+      'Works 100% offline, no internet needed';
 
   @override
   String get onboardingPreviewTrustNoCloud =>
-      'No login, no cloud — stays on your phone';
+      'No login, no cloud, stays on your phone';
 
   @override
   String get onboardingPreviewTrustLockBackup =>
