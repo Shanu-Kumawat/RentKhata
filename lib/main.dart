@@ -8,7 +8,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'firebase_options.dart';
 
 import 'app.dart';
 import 'services/local_notification_service.dart';
@@ -19,9 +18,9 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   final firebaseReady = await _runStartupStep(() async {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
+    // On Android, reads android/app/google-services.json natively via the
+    // google-services Gradle plugin (keeps Firebase config untracked in git).
+    await Firebase.initializeApp();
   });
 
   // Apply the stored analytics/opt-out preference (default: enabled).

@@ -100,14 +100,39 @@ class LocalNotificationService {
 
   /// Request notification permissions without detouring into Android 14+
   /// exact-alarm System Settings (rent reminders use inexact alarms).
+  ///
+  /// Checks existing OS state first and gracefully falls back to
+  /// `areNotificationsEnabled()` if the plugin reports an in-flight request or
+  /// platform quirk, so callers never hang or crash on an unhandled exception.
   Future<bool> requestExactPermissions() async {
+    try {
+      await initialize();
+    } catch (e) {
+      debugPrint('LocalNotificationService initialize failed before request: $e');
+    }
+
     final androidPlugin = _plugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
         >();
     if (androidPlugin != null) {
-      final granted = await androidPlugin.requestNotificationsPermission();
-      return granted ?? false;
+      try {
+        final alreadyGranted =
+            await androidPlugin.areNotificationsEnabled() ?? false;
+        if (alreadyGranted) return true;
+
+        final granted = await androidPlugin.requestNotificationsPermission();
+        return granted ??
+            await androidPlugin.areNotificationsEnabled() ??
+            false;
+      } catch (e) {
+        debugPrint('LocalNotificationService permission request error: $e');
+        try {
+          return await androidPlugin.areNotificationsEnabled() ?? false;
+        } catch (_) {
+          return false;
+        }
+      }
     }
     return true;
   }

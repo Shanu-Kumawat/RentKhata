@@ -46,8 +46,15 @@ app.*.map.json
 
 # Firebase config is local-only (see google-services.json.example)
 android/app/google-services.json
+lib/firebase_options.dart
+firebase.json
 
 # Signing material
 *.jks
 *.keystore
 android/build/
+
+# Play Store marketing assets & local generated artifacts (kept local-only)
+playstore/
+untranslated.json
+flutter_analyze.log

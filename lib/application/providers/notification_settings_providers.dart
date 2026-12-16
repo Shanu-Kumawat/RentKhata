@@ -73,6 +73,7 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
 
   @override
   NotificationSettingsState build() {
+    ref.keepAlive();
     _db = ref.watch(appDatabaseProvider);
     _loadSettings();
     return const NotificationSettingsState();
@@ -84,6 +85,7 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
 
     try {
       final settings = await db.select(db.notificationSettings).get();
+      if (!ref.mounted) return;
 
       final enabledMap = <NotificationType, bool>{};
       final daysMap = <NotificationType, int>{};
@@ -102,6 +104,7 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
         isLoading: false,
       );
     } catch (e) {
+      if (!ref.mounted) return;
       state = state.copyWith(isLoading: false);
     }
   }
@@ -123,18 +126,21 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
 
   Future<void> setEnabled(NotificationType type, bool enabled) async {
     final db = _db;
-    if (db == null) return;
+    if (db == null || !ref.mounted) return;
 
     // Update local state optimistically
     final newEnabled = Map<NotificationType, bool>.from(state.enabledSettings);
     newEnabled[type] = enabled;
+    final daysBefore = state.getDaysBefore(type);
+    final hour = state.notificationHour;
     state = state.copyWith(enabledSettings: newEnabled);
 
     // Persist to database
-    await _upsertSetting(
+    await _upsertSettingWithHour(
       type,
       enabled: enabled,
-      daysBefore: state.getDaysBefore(type),
+      daysBefore: daysBefore,
+      notificationHour: hour,
     );
   }
 

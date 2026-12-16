@@ -38,7 +38,7 @@ class InactivityService {
     _resetTimer();
 
     if (kDebugMode) {
-      print('InactivityService: Started with ${timeoutMinutes}min timeout');
+      debugPrint('InactivityService: Started with ${timeoutMinutes}min timeout');
     }
   }
 
@@ -48,7 +48,7 @@ class InactivityService {
     _inactivityTimer = null;
 
     if (kDebugMode) {
-      print('InactivityService: Stopped');
+      debugPrint('InactivityService: Stopped');
     }
   }
 
@@ -84,7 +84,7 @@ class InactivityService {
     if (!enabled) return;
 
     if (kDebugMode) {
-      print('InactivityService: Timeout reached, triggering lock');
+      debugPrint('InactivityService: Timeout reached, triggering lock');
     }
 
     onInactivityTimeout();

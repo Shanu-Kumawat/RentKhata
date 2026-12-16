@@ -22,6 +22,7 @@ class _AboutScreenState extends ConsumerState<AboutScreen> {
 
   Future<void> _loadVersion() async {
     final packageInfo = await PackageInfo.fromPlatform();
+    if (!mounted) return;
     setState(() {
       _version = packageInfo.version;
     });

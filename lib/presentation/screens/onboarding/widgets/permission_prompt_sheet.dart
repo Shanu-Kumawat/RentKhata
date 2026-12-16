@@ -14,10 +14,23 @@ import '../../../router/app_router.dart';
 
 enum PermissionVariant { biometrics, notifications }
 
-class PermissionPromptSheet extends ConsumerWidget {
+class PermissionPromptSheet extends ConsumerStatefulWidget {
   final PermissionVariant variant;
 
-  const PermissionPromptSheet({super.key, required this.variant});
+  /// Optional test hook overriding the OS notification permission request.
+  @visibleForTesting
+  final Future<bool> Function()? requestNotificationPermissionOverride;
+
+  /// Optional test hook overriding post-grant notification scheduling.
+  @visibleForTesting
+  final Future<void> Function()? rescheduleOverride;
+
+  const PermissionPromptSheet({
+    super.key,
+    required this.variant,
+    this.requestNotificationPermissionOverride,
+    this.rescheduleOverride,
+  });
 
   /// Check and show biometrics prompt bottom sheet if never shown before.
   static Future<void> showBiometrics(BuildContext context, WidgetRef ref) async {
@@ -46,7 +59,7 @@ class PermissionPromptSheet extends ConsumerWidget {
     // Small delay to ensure the previous bottom sheet (MoveInSheet) has completely closed
     // and its animation has finished, preventing Navigator conflicts.
     await Future.delayed(const Duration(milliseconds: 400));
-    
+
     // Use the root navigator context to ensure it shows even if the original screen unmounted
     final safeContext = rootNavigatorKey.currentContext;
     if (safeContext == null) return;
@@ -57,8 +70,8 @@ class PermissionPromptSheet extends ConsumerWidget {
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       barrierColor: Colors.black.withValues(alpha: 0.6),
-      isDismissible: false,
-      enableDrag: false,
+      isDismissible: true,
+      enableDrag: true,
       builder: (context) => const PermissionPromptSheet(
         variant: PermissionVariant.biometrics,
       ),
@@ -80,8 +93,8 @@ class PermissionPromptSheet extends ConsumerWidget {
         isScrollControlled: true,
         backgroundColor: Colors.transparent,
         barrierColor: Colors.black.withValues(alpha: 0.6),
-        isDismissible: false,
-        enableDrag: false,
+        isDismissible: true,
+        enableDrag: true,
         builder: (context) => const PermissionPromptSheet(
           variant: PermissionVariant.notifications,
         ),
@@ -89,106 +102,164 @@ class PermissionPromptSheet extends ConsumerWidget {
     }
   }
 
-  Future<void> _handleAccept(BuildContext context, WidgetRef ref) async {
+  @override
+  ConsumerState<PermissionPromptSheet> createState() =>
+      _PermissionPromptSheetState();
+}
+
+class _PermissionPromptSheetState extends ConsumerState<PermissionPromptSheet> {
+  bool _isProcessing = false;
+
+  Future<void> _handleAccept() async {
+    if (_isProcessing) return;
+    setState(() => _isProcessing = true);
+
     final theme = Theme.of(context);
     final scaffoldMessenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    if (variant == PermissionVariant.notifications) {
-      final notifService = LocalNotificationService();
-      final granted = await notifService.requestExactPermissions();
-      
-      if (context.mounted) {
+    try {
+      if (widget.variant == PermissionVariant.notifications) {
+        bool granted = false;
+        try {
+          if (widget.requestNotificationPermissionOverride != null) {
+            granted = await widget.requestNotificationPermissionOverride!();
+          } else {
+            final notifService = LocalNotificationService();
+            granted = await notifService.requestExactPermissions();
+          }
+        } catch (e) {
+          debugPrint('Notification permission request failed: $e');
+          granted = false;
+        }
+
+        if (!mounted) return;
+        final notifier = ref.read(notificationSettingsProvider.notifier);
+
         if (granted) {
-          // Enable all notification settings in the database
-          final notifier = ref.read(notificationSettingsProvider.notifier);
           for (final type in NotificationType.values) {
             await notifier.setEnabled(type, true);
           }
-          await ref.read(notificationStartupSchedulerProvider.notifier).reschedule();
-          scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Text(l10n.notificationsEnabledSuccess),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
+          try {
+            if (widget.rescheduleOverride != null) {
+              await widget.rescheduleOverride!();
+            } else {
+              await ref
+                  .read(notificationStartupSchedulerProvider.notifier)
+                  .reschedule();
+            }
+          } catch (e) {
+            debugPrint('Notification reschedule failed after grant: $e');
+          }
+          if (mounted) {
+            scaffoldMessenger.showSnackBar(
+              SnackBar(
+                content: Text(l10n.notificationsEnabledSuccess),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          }
         } else {
-          // System permission was denied
-          final notifier = ref.read(notificationSettingsProvider.notifier);
           for (final type in NotificationType.values) {
             await notifier.setEnabled(type, false);
           }
-          scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Text(l10n.notificationsDeniedError),
-              behavior: SnackBarBehavior.floating,
-              backgroundColor: theme.colorScheme.error,
-            ),
-          );
+          if (mounted) {
+            scaffoldMessenger.showSnackBar(
+              SnackBar(
+                content: Text(l10n.notificationsDeniedError),
+                behavior: SnackBarBehavior.floating,
+                backgroundColor: theme.colorScheme.error,
+              ),
+            );
+          }
         }
-      }
-    } else if (variant == PermissionVariant.biometrics) {
-      final biometricService = ref.read(biometricServiceProvider);
-      final result = await biometricService.authenticate(
-        reason: l10n.biometricPermissionBody,
-      );
+      } else if (widget.variant == PermissionVariant.biometrics) {
+        BiometricResult result = BiometricResult.failed;
+        try {
+          final biometricService = ref.read(biometricServiceProvider);
+          result = await biometricService.authenticate(
+            reason: l10n.biometricPermissionBody,
+          );
+        } catch (e) {
+          debugPrint('Biometric authentication failed: $e');
+          result = BiometricResult.failed;
+        }
 
-      if (context.mounted) {
+        if (!mounted) return;
         if (result == BiometricResult.success) {
-          // Save in the biometric settings table
-          await ref.read(biometricSettingsNotifierProvider.notifier).setEnabled(true);
-          scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Text(l10n.appLockEnabledSuccess),
-              behavior: SnackBarBehavior.floating,
-            ),
-          );
+          await ref
+              .read(biometricSettingsNotifierProvider.notifier)
+              .setEnabled(true);
+          if (mounted) {
+            scaffoldMessenger.showSnackBar(
+              SnackBar(
+                content: Text(l10n.appLockEnabledSuccess),
+                behavior: SnackBarBehavior.floating,
+              ),
+            );
+          }
         } else {
-          // Failed or cancelled
-          await ref.read(biometricSettingsNotifierProvider.notifier).setEnabled(false);
-          scaffoldMessenger.showSnackBar(
-            SnackBar(
-              content: Text(l10n.appLockNotConfiguredError),
-              behavior: SnackBarBehavior.floating,
-              backgroundColor: theme.colorScheme.error,
-            ),
-          );
+          await ref
+              .read(biometricSettingsNotifierProvider.notifier)
+              .setEnabled(false);
+          if (mounted) {
+            scaffoldMessenger.showSnackBar(
+              SnackBar(
+                content: Text(l10n.appLockNotConfiguredError),
+                behavior: SnackBarBehavior.floating,
+                backgroundColor: theme.colorScheme.error,
+              ),
+            );
+          }
         }
       }
-    }
-
-    if (context.mounted) {
-      Navigator.of(context).pop();
+    } catch (e) {
+      debugPrint('PermissionPromptSheet._handleAccept error: $e');
+    } finally {
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
     }
   }
 
-  Future<void> _handleDecline(BuildContext context, WidgetRef ref) async {
-    if (variant == PermissionVariant.notifications) {
-      // Disable all notification settings
-      final notifier = ref.read(notificationSettingsProvider.notifier);
-      for (final type in NotificationType.values) {
-        await notifier.setEnabled(type, false);
-      }
-    } else if (variant == PermissionVariant.biometrics) {
-      // Disable biometric settings
-      await ref.read(biometricSettingsNotifierProvider.notifier).setEnabled(false);
-    }
+  Future<void> _handleDecline() async {
+    if (_isProcessing) return;
+    setState(() => _isProcessing = true);
 
-    if (context.mounted) {
-      Navigator.of(context).pop();
+    try {
+      if (widget.variant == PermissionVariant.notifications) {
+        final notifier = ref.read(notificationSettingsProvider.notifier);
+        for (final type in NotificationType.values) {
+          await notifier.setEnabled(type, false);
+        }
+      } else if (widget.variant == PermissionVariant.biometrics) {
+        await ref
+            .read(biometricSettingsNotifierProvider.notifier)
+            .setEnabled(false);
+      }
+    } catch (e) {
+      debugPrint('PermissionPromptSheet._handleDecline error: $e');
+    } finally {
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
     }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final bottomInset = MediaQuery.of(context).viewInsets.bottom;
     final l10n = AppLocalizations.of(context)!;
 
-    final isBio = variant == PermissionVariant.biometrics;
+    final isBio = widget.variant == PermissionVariant.biometrics;
 
-    final titleText = isBio ? l10n.biometricPermissionTitle : l10n.notificationPermissionTitle;
-    final bodyText = isBio ? l10n.biometricPermissionBody : l10n.notificationPermissionBody;
+    final titleText = isBio
+        ? l10n.biometricPermissionTitle
+        : l10n.notificationPermissionTitle;
+    final bodyText = isBio
+        ? l10n.biometricPermissionBody
+        : l10n.notificationPermissionBody;
 
     return Container(
       decoration: BoxDecoration(
@@ -234,7 +305,9 @@ class PermissionPromptSheet extends ConsumerWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  isBio ? Icons.fingerprint_rounded : Icons.notifications_active_rounded,
+                  isBio
+                      ? Icons.fingerprint_rounded
+                      : Icons.notifications_active_rounded,
                   size: 40,
                   color: theme.colorScheme.primary,
                 ),
@@ -247,79 +320,88 @@ class PermissionPromptSheet extends ConsumerWidget {
               const SizedBox(height: 16),
 
               Text(
-                titleText,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  letterSpacing: -0.5,
-                ),
-              )
-              .animate()
-              .fadeIn(delay: 200.ms)
-              .slideY(begin: 0.2),
+                    titleText,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.5,
+                    ),
+                  )
+                  .animate()
+                  .fadeIn(delay: 200.ms)
+                  .slideY(begin: 0.2),
 
               const SizedBox(height: 8),
 
               Text(
-                bodyText,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                  height: 1.5,
-                ),
-              )
-              .animate()
-              .fadeIn(delay: 300.ms)
-              .slideY(begin: 0.2),
+                    bodyText,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                      height: 1.5,
+                    ),
+                  )
+                  .animate()
+                  .fadeIn(delay: 300.ms)
+                  .slideY(begin: 0.2),
 
               const SizedBox(height: 32),
 
               // Actions Layout
               FilledButton(
-                onPressed: () => _handleAccept(context, ref),
-                style: FilledButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 18),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: Text(
-                  l10n.yesBtn,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              )
-              .animate()
-              .fadeIn(delay: 400.ms)
-              .slideY(begin: 0.2),
+                    onPressed: _isProcessing ? null : _handleAccept,
+                    style: FilledButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 18),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: _isProcessing
+                        ? SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: theme.colorScheme.onPrimary,
+                            ),
+                          )
+                        : Text(
+                            l10n.yesBtn,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                  )
+                  .animate()
+                  .fadeIn(delay: 400.ms)
+                  .slideY(begin: 0.2),
 
               const SizedBox(height: 12),
 
               OutlinedButton(
-                onPressed: () => _handleDecline(context, ref),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  side: BorderSide(
-                    color: theme.colorScheme.outline.withValues(alpha: 0.3),
-                    width: 1.5,
-                  ),
-                ),
-                child: Text(
-                  isBio ? l10n.noBtn : l10n.notNowBtn,
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w600,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              )
-              .animate()
-              .fadeIn(delay: 500.ms),
+                    onPressed: _isProcessing ? null : _handleDecline,
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      side: BorderSide(
+                        color: theme.colorScheme.outline.withValues(alpha: 0.3),
+                        width: 1.5,
+                      ),
+                    ),
+                    child: Text(
+                      isBio ? l10n.noBtn : l10n.notNowBtn,
+                      style: TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  )
+                  .animate()
+                  .fadeIn(delay: 500.ms),
             ],
           ),
         ),

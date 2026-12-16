@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import '../../widgets/bouncing_scale_wrapper.dart';
 import 'about_screen.dart';
@@ -25,6 +26,12 @@ import 'billing_cycle_settings_screen.dart';
 import 'notification_settings_screen.dart';
 import 'biometric_settings_screen.dart';
 import 'widgets/animated_review_dialog.dart';
+
+/// Cached app version string for Settings screen.
+final _appVersionProvider = FutureProvider<String>((ref) async {
+  final info = await PackageInfo.fromPlatform();
+  return info.version;
+});
 
 /// Settings screen.
 class SettingsScreen extends ConsumerWidget {
@@ -252,7 +259,9 @@ class SettingsScreen extends ConsumerWidget {
               _SettingsTile(
                 icon: Icons.info_outline,
                 title: l10n.aboutRentKhata,
-                subtitle: l10n.versionLabel('1.0.0'),
+                subtitle: l10n.versionLabel(
+                  ref.watch(_appVersionProvider).value ?? '1.0.1',
+                ),
                 onTap: () => Navigator.push(
                   context,
                   _createRoute(const AboutScreen()),

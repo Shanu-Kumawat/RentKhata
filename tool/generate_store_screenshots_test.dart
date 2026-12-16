@@ -44,11 +44,15 @@ Future<void> _loadFontFile(FontLoader loader, String path) async {
 Future<void> _loadAllRealFonts() async {
   GoogleFonts.config.allowRuntimeFetching = false;
 
-  // Material Icons from Flutter SDK cache
-  final flutterBin = File(Platform.resolvedExecutable);
-  // Find Flutter root from engine or known path
-  const materialCandidates = [
-    '/home/shanu/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+  // Material Icons from Flutter SDK cache (derived dynamically, no hardcoded user paths)
+  final homeDir = Platform.environment['HOME'] ?? '';
+  final pubCache = Platform.environment['PUB_CACHE'] ?? '$homeDir/.pub-cache';
+  final flutterRoot =
+      Platform.environment['FLUTTER_ROOT'] ??
+      File(Platform.resolvedExecutable).parent.parent.parent.parent.parent.path;
+  final materialCandidates = [
+    '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    '$homeDir/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
   ];
   for (final p in materialCandidates) {
     if (await File(p).exists()) {
@@ -58,12 +62,10 @@ Future<void> _loadAllRealFonts() async {
       break;
     }
   }
-  // Suppress unused variable
-  assert(flutterBin.path.isNotEmpty);
 
   // Phosphor Icons
-  const phosphorBase =
-      '/home/shanu/.pub-cache/hosted/pub.dev/phosphoricons_flutter-1.0.0/lib/fonts';
+  final phosphorBase =
+      '$pubCache/hosted/pub.dev/phosphoricons_flutter-1.0.0/lib/fonts';
   const phosphorMap = {
     'packages/phosphoricons_flutter/PhosphorRegular': 'Phosphor.ttf',
     'packages/phosphoricons_flutter/PhosphorThin': 'Phosphor-Thin.ttf',
