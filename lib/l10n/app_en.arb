@@ -1636,5 +1636,17 @@
   "upiTipSafetyBadge": "100% offline · Only receives money · Never asks for PIN or OTP",
   "upiTipLivePreviewLabel": "Live QR Preview",
   "upiTipSaveAndUpdateBtn": "Save & Add QR to Bill",
-  "upiTipAddedSuccess": "UPI QR added to your invoice!"
+  "upiTipAddedSuccess": "UPI QR added to your invoice!",
+  "onboardingPreviewCollectedLabel": "COLLECTED THIS MONTH",
+  "onboardingPreviewRoom1": "Room 101 · Rahul",
+  "onboardingPreviewRoom2": "Room 102 · Priya",
+  "onboardingPreviewRoom3": "Room 103",
+  "onboardingPreviewDueBadge": "₹9,200 DUE",
+  "onboardingPreviewVacantBadge": "VACANT",
+  "onboardingPreviewRentElectricity": "Rent + Electricity",
+  "onboardingPreviewMeterUnits": "Meter 410 → 485 (75 units)",
+  "onboardingPreviewWhatsappReady": "PDF Invoice + UPI QR · WhatsApp Ready",
+  "onboardingPreviewTrustOffline": "Works 100% offline — no internet needed",
+  "onboardingPreviewTrustNoCloud": "No login, no cloud — stays on your phone",
+  "onboardingPreviewTrustLockBackup": "Biometric lock & 1-tap local ZIP backup"
 }

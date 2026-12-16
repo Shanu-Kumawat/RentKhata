@@ -5700,6 +5700,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'UPI QR added to your invoice!'**
   String get upiTipAddedSuccess;
+
+  /// No description provided for @onboardingPreviewCollectedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'COLLECTED THIS MONTH'**
+  String get onboardingPreviewCollectedLabel;
+
+  /// No description provided for @onboardingPreviewRoom1.
+  ///
+  /// In en, this message translates to:
+  /// **'Room 101 · Rahul'**
+  String get onboardingPreviewRoom1;
+
+  /// No description provided for @onboardingPreviewRoom2.
+  ///
+  /// In en, this message translates to:
+  /// **'Room 102 · Priya'**
+  String get onboardingPreviewRoom2;
+
+  /// No description provided for @onboardingPreviewRoom3.
+  ///
+  /// In en, this message translates to:
+  /// **'Room 103'**
+  String get onboardingPreviewRoom3;
+
+  /// No description provided for @onboardingPreviewDueBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'₹9,200 DUE'**
+  String get onboardingPreviewDueBadge;
+
+  /// No description provided for @onboardingPreviewVacantBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'VACANT'**
+  String get onboardingPreviewVacantBadge;
+
+  /// No description provided for @onboardingPreviewRentElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent + Electricity'**
+  String get onboardingPreviewRentElectricity;
+
+  /// No description provided for @onboardingPreviewMeterUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter 410 → 485 (75 units)'**
+  String get onboardingPreviewMeterUnits;
+
+  /// No description provided for @onboardingPreviewWhatsappReady.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF Invoice + UPI QR · WhatsApp Ready'**
+  String get onboardingPreviewWhatsappReady;
+
+  /// No description provided for @onboardingPreviewTrustOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Works 100% offline — no internet needed'**
+  String get onboardingPreviewTrustOffline;
+
+  /// No description provided for @onboardingPreviewTrustNoCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'No login, no cloud — stays on your phone'**
+  String get onboardingPreviewTrustNoCloud;
+
+  /// No description provided for @onboardingPreviewTrustLockBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Biometric lock & 1-tap local ZIP backup'**
+  String get onboardingPreviewTrustLockBackup;
 }
 
 class _AppLocalizationsDelegate

@@ -3087,4 +3087,44 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get upiTipAddedSuccess => 'आपके बिल में UPI QR जोड़ दिया गया!';
+
+  @override
+  String get onboardingPreviewCollectedLabel => 'इस महीने की वसूली';
+
+  @override
+  String get onboardingPreviewRoom1 => 'रूम 101 · राहुल';
+
+  @override
+  String get onboardingPreviewRoom2 => 'रूम 102 · प्रिया';
+
+  @override
+  String get onboardingPreviewRoom3 => 'रूम 103';
+
+  @override
+  String get onboardingPreviewDueBadge => '₹9,200 बाकी';
+
+  @override
+  String get onboardingPreviewVacantBadge => 'खाली';
+
+  @override
+  String get onboardingPreviewRentElectricity => 'किराया + बिजली';
+
+  @override
+  String get onboardingPreviewMeterUnits => 'मीटर 410 → 485 (75 यूनिट)';
+
+  @override
+  String get onboardingPreviewWhatsappReady =>
+      'PDF बिल + UPI QR · व्हाट्सएप के लिए तैयार';
+
+  @override
+  String get onboardingPreviewTrustOffline =>
+      '100% ऑफ़लाइन चलता है — इंटरनेट की ज़रूरत नहीं';
+
+  @override
+  String get onboardingPreviewTrustNoCloud =>
+      'कोई लॉगिन या क्लाउड नहीं — डेटा सिर्फ फ़ोन में';
+
+  @override
+  String get onboardingPreviewTrustLockBackup =>
+      'फिंगरप्रिंट लॉक और 1-टैप लोकल ZIP बैकअप';
 }

@@ -3076,4 +3076,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get upiTipAddedSuccess => 'UPI QR added to your invoice!';
+
+  @override
+  String get onboardingPreviewCollectedLabel => 'COLLECTED THIS MONTH';
+
+  @override
+  String get onboardingPreviewRoom1 => 'Room 101 · Rahul';
+
+  @override
+  String get onboardingPreviewRoom2 => 'Room 102 · Priya';
+
+  @override
+  String get onboardingPreviewRoom3 => 'Room 103';
+
+  @override
+  String get onboardingPreviewDueBadge => '₹9,200 DUE';
+
+  @override
+  String get onboardingPreviewVacantBadge => 'VACANT';
+
+  @override
+  String get onboardingPreviewRentElectricity => 'Rent + Electricity';
+
+  @override
+  String get onboardingPreviewMeterUnits => 'Meter 410 → 485 (75 units)';
+
+  @override
+  String get onboardingPreviewWhatsappReady =>
+      'PDF Invoice + UPI QR · WhatsApp Ready';
+
+  @override
+  String get onboardingPreviewTrustOffline =>
+      'Works 100% offline — no internet needed';
+
+  @override
+  String get onboardingPreviewTrustNoCloud =>
+      'No login, no cloud — stays on your phone';
+
+  @override
+  String get onboardingPreviewTrustLockBackup =>
+      'Biometric lock & 1-tap local ZIP backup';
 }

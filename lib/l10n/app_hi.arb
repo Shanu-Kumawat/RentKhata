@@ -1225,5 +1225,17 @@
   "upiTipSafetyBadge": "100% ऑफ़लाइन · केवल पैसे आते हैं · कभी PIN या OTP नहीं मांगता",
   "upiTipLivePreviewLabel": "लाइव QR प्रीव्यू",
   "upiTipSaveAndUpdateBtn": "सेव करें और बिल में QR जोड़ें",
-  "upiTipAddedSuccess": "आपके बिल में UPI QR जोड़ दिया गया!"
+  "upiTipAddedSuccess": "आपके बिल में UPI QR जोड़ दिया गया!",
+  "onboardingPreviewCollectedLabel": "इस महीने की वसूली",
+  "onboardingPreviewRoom1": "रूम 101 · राहुल",
+  "onboardingPreviewRoom2": "रूम 102 · प्रिया",
+  "onboardingPreviewRoom3": "रूम 103",
+  "onboardingPreviewDueBadge": "₹9,200 बाकी",
+  "onboardingPreviewVacantBadge": "खाली",
+  "onboardingPreviewRentElectricity": "किराया + बिजली",
+  "onboardingPreviewMeterUnits": "मीटर 410 → 485 (75 यूनिट)",
+  "onboardingPreviewWhatsappReady": "PDF बिल + UPI QR · व्हाट्सएप के लिए तैयार",
+  "onboardingPreviewTrustOffline": "100% ऑफ़लाइन चलता है — इंटरनेट की ज़रूरत नहीं",
+  "onboardingPreviewTrustNoCloud": "कोई लॉगिन या क्लाउड नहीं — डेटा सिर्फ फ़ोन में",
+  "onboardingPreviewTrustLockBackup": "फिंगरप्रिंट लॉक और 1-टैप लोकल ZIP बैकअप"
 }

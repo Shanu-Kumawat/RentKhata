@@ -275,6 +275,7 @@ class _SlideRoomsVisual extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
@@ -293,7 +294,7 @@ class _SlideRoomsVisual extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'COLLECTED THIS MONTH',
+                    l10n.onboardingPreviewCollectedLabel,
                     style: GoogleFonts.inter(
                       fontSize: 10,
                       fontWeight: FontWeight.w700,
@@ -331,22 +332,22 @@ class _SlideRoomsVisual extends StatelessWidget {
           Divider(height: 1, color: cs.outline),
           const SizedBox(height: 12),
           _MiniRoomRow(
-            room: 'Room 101 · Rahul',
-            badge: 'PAID',
+            room: l10n.onboardingPreviewRoom1,
+            badge: l10n.paidCaps,
             badgeColor: context.successColor,
             badgeBg: context.successContainer,
           ),
           const SizedBox(height: 8),
           _MiniRoomRow(
-            room: 'Room 102 · Priya',
-            badge: '₹9,200 DUE',
+            room: l10n.onboardingPreviewRoom2,
+            badge: l10n.onboardingPreviewDueBadge,
             badgeColor: context.errorColor,
             badgeBg: context.errorContainer,
           ),
           const SizedBox(height: 8),
           _MiniRoomRow(
-            room: 'Room 103',
-            badge: 'VACANT',
+            room: l10n.onboardingPreviewRoom3,
+            badge: l10n.onboardingPreviewVacantBadge,
             badgeColor: cs.onSurfaceVariant,
             badgeBg: cs.secondary,
           ),
@@ -410,6 +411,7 @@ class _SlideBillingVisual extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(18),
@@ -451,7 +453,7 @@ class _SlideBillingVisual extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        'Rent + Electricity',
+                        l10n.onboardingPreviewRentElectricity,
                         style: GoogleFonts.inter(
                           fontSize: 12,
                           color: cs.onSurfaceVariant,
@@ -481,24 +483,31 @@ class _SlideBillingVisual extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Row(
-                  children: [
-                    Icon(
-                      PhosphorIcons.lightning,
-                      size: 16,
-                      color: context.warningColor,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Meter 410 → 485 (75 units)',
-                      style: GoogleFonts.inter(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
+                Flexible(
+                  child: Row(
+                    children: [
+                      Icon(
+                        PhosphorIcons.lightning,
+                        size: 16,
                         color: context.warningColor,
                       ),
-                    ),
-                  ],
+                      const SizedBox(width: 6),
+                      Flexible(
+                        child: Text(
+                          l10n.onboardingPreviewMeterUnits,
+                          style: GoogleFonts.inter(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: context.warningColor,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
+                const SizedBox(width: 8),
                 Text(
                   '₹600',
                   style: GoogleFonts.inter(
@@ -513,7 +522,7 @@ class _SlideBillingVisual extends StatelessWidget {
           const SizedBox(height: 12),
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.symmetric(vertical: 10),
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
             decoration: BoxDecoration(
               color: cs.secondary,
               borderRadius: BorderRadius.circular(10),
@@ -523,12 +532,16 @@ class _SlideBillingVisual extends StatelessWidget {
               children: [
                 Icon(PhosphorIcons.qrCode, size: 16, color: cs.primary),
                 const SizedBox(width: 8),
-                Text(
-                  'PDF Invoice + UPI QR · WhatsApp Ready',
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: cs.primary,
+                Flexible(
+                  child: Text(
+                    l10n.onboardingPreviewWhatsappReady,
+                    style: GoogleFonts.inter(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: cs.primary,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
               ],
@@ -547,6 +560,7 @@ class _SlideOfflineVisual extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -568,19 +582,19 @@ class _SlideOfflineVisual extends StatelessWidget {
           const SizedBox(height: 16),
           _TrustRow(
             icon: PhosphorIcons.wifiSlash,
-            text: 'Works 100% offline — no internet needed',
+            text: l10n.onboardingPreviewTrustOffline,
             color: context.successColor,
           ),
           const SizedBox(height: 10),
           _TrustRow(
             icon: PhosphorIcons.shieldCheck,
-            text: 'No login, no cloud — stays on your phone',
+            text: l10n.onboardingPreviewTrustNoCloud,
             color: cs.primary,
           ),
           const SizedBox(height: 10),
           _TrustRow(
             icon: PhosphorIcons.lockKey,
-            text: 'Biometric lock & 1-tap local ZIP backup',
+            text: l10n.onboardingPreviewTrustLockBackup,
             color: context.infoColor,
           ),
         ],
