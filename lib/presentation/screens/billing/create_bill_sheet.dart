@@ -16,6 +16,7 @@ import '../../../application/providers/analytics_provider.dart';
 import '../../../application/providers/review_provider.dart';
 import '../../../application/providers/notification_settings_providers.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/validators.dart';
 import '../../../data/database/tables/bill_table.dart' as db;
@@ -363,13 +364,13 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.amber.shade600.withValues(alpha: 0.1),
+                    color: context.warningContainer,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     AppLocalizations.of(context)!.statusDueSoonCaps,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: Colors.amber.shade800,
+                      color: context.warningColor,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -382,13 +383,13 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.grey.shade600.withValues(alpha: 0.1),
+                    color: theme.colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
                     AppLocalizations.of(context)!.statusPendingCaps,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: Colors.grey.shade700,
+                      color: context.textMuted,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -1083,7 +1084,7 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                           children: [
                             Row(
                               children: [
-                                Icon(Icons.speed, color: Colors.amber.shade600),
+                                Icon(Icons.speed, color: context.warningColor),
                                 const SizedBox(width: 8),
                                 Text(
                                   AppLocalizations.of(context)!.meterReadings,
@@ -1119,7 +1120,7 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                                   ),
                                   child: Icon(
                                     Icons.arrow_forward,
-                                    color: Colors.grey.shade400,
+                                    color: context.textMuted,
                                   ),
                                 ),
                                 Expanded(
@@ -1142,9 +1143,9 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                             // Electricity rate (editable)
                             Row(
                               children: [
-                                const Icon(
+                                Icon(
                                   Icons.bolt,
-                                  color: Colors.orange,
+                                  color: context.warningColor,
                                   size: 20,
                                 ),
                                 const SizedBox(width: 8),
@@ -1280,12 +1281,14 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                                 decoration: BoxDecoration(
                                   color: _meterPhoto != null
                                       ? null
-                                      : Colors.grey.shade100,
+                                      : Theme.of(context)
+                                          .colorScheme
+                                          .surfaceContainerHighest,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
                                     color: _meterPhoto != null
                                         ? Theme.of(context).colorScheme.tertiary
-                                        : Colors.grey.shade300,
+                                        : context.outlineBorder,
                                     width: _meterPhoto != null ? 2 : 1,
                                   ),
                                   image: _meterPhoto != null
@@ -1304,7 +1307,7 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                                 child: _meterPhoto == null
                                     ? Icon(
                                         Icons.add_a_photo_outlined,
-                                        color: Colors.grey.shade400,
+                                        color: context.textMuted,
                                         size: 28,
                                       )
                                     : null,
@@ -1384,15 +1387,15 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                                     setState(() => _meterPhoto = null);
                                   },
                                   icon: const Icon(Icons.close),
-                                  color: Colors.grey,
+                                  color: context.textMuted,
                                   tooltip: AppLocalizations.of(
                                     context,
                                   )!.removePhoto,
                                 )
                               else
-                                const Icon(
+                                Icon(
                                   Icons.chevron_right,
-                                  color: Colors.grey,
+                                  color: context.textMuted,
                                 ),
                             ],
                           ),
@@ -1434,12 +1437,12 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                     child: ElevatedButton(
                       onPressed: _isLoading ? null : _saveBill,
                       child: _isLoading
-                          ? const SizedBox(
+                          ? SizedBox(
                               height: 20,
                               width: 20,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2,
-                                color: Colors.white,
+                                color: context.onPrimaryColor,
                               ),
                             )
                           : Text(AppLocalizations.of(context)!.createBill),
@@ -1476,7 +1479,7 @@ class _MeterReadingInput extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.grey.shade300),
+        border: Border.all(color: context.outlineBorder),
       ),
       child: Column(
         children: [

@@ -417,12 +417,12 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
               Container(
                 padding: const EdgeInsets.all(16),
                 decoration: BoxDecoration(
-                  color: AppColors.warning.withValues(alpha: 0.1),
+                  color: context.warningContainer,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.warning_amber_rounded,
-                  color: AppColors.warning,
+                  color: context.warningColor,
                   size: 48,
                 ),
               ),
@@ -439,7 +439,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                 '${missingFields.length} fields are not filled',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.onSurfaceVariant,
+                  color: context.textMuted,
                 ),
               ),
               const SizedBox(height: 20),
@@ -487,14 +487,14 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.info.withValues(alpha: 0.1),
+                  color: context.infoContainer,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.lightbulb_outline,
-                      color: AppColors.info,
+                      color: context.infoColor,
                       size: 20,
                     ),
                     const SizedBox(width: 12),
@@ -503,7 +503,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                         AppLocalizations.of(context)!.completeLaterMsg,
                         style: Theme.of(
                           context,
-                        ).textTheme.bodySmall?.copyWith(color: AppColors.info),
+                        ).textTheme.bodySmall?.copyWith(color: context.infoColor),
                       ),
                     ),
                   ],
@@ -528,7 +528,10 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                       onPressed: () => Navigator.pop(context, true),
                       style: FilledButton.styleFrom(
                         padding: const EdgeInsets.symmetric(vertical: 14),
-                        backgroundColor: AppColors.warning,
+                        backgroundColor: context.warningColor,
+                        foregroundColor: Theme.of(context).brightness == Brightness.dark
+                            ? const Color(0xFF1C1404)
+                            : Colors.white,
                       ),
                       child: Text(AppLocalizations.of(context)!.saveAnyway),
                     ),
@@ -821,7 +824,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
             Text(
               'Room ${widget.room.roomNumber}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: AppColors.onSurfaceVariant,
+                color: context.textMuted,
               ),
             ),
           ],
@@ -1038,7 +1041,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                     Text(
                       AppLocalizations.of(context)!.frontLabel,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textMuted,
                       ),
                     ),
                   ],
@@ -1056,7 +1059,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                     Text(
                       AppLocalizations.of(context)!.backLabel,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textMuted,
                       ),
                     ),
                   ],
@@ -1239,9 +1242,9 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
               children: [
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.family_restroom_outlined,
-                      color: AppColors.primary,
+                      color: context.primaryColor,
                       size: 20,
                     ),
                     const SizedBox(width: 8),
@@ -1266,7 +1269,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                 child: Text(
                   AppLocalizations.of(context)!.noFamilyMembersYet,
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.onSurfaceVariant,
+                    color: context.textMuted,
                   ),
                 ),
               )
@@ -1279,11 +1282,11 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                   contentPadding: EdgeInsets.zero,
                   leading: CircleAvatar(
                     radius: 18,
-                    backgroundColor: AppColors.secondary.withValues(alpha: 0.1),
+                    backgroundColor: context.primaryColor.withValues(alpha: 0.1),
                     child: Text(
                       member.name[0].toUpperCase(),
-                      style: const TextStyle(
-                        color: AppColors.secondary,
+                      style: TextStyle(
+                        color: context.primaryColor,
                         fontSize: 14,
                       ),
                     ),
@@ -1293,9 +1296,9 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                     '${member.relationship.name}${member.age != null ? ' • ${member.age} yrs' : ''}',
                   ),
                   trailing: IconButton(
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.remove_circle_outline,
-                      color: AppColors.error,
+                      color: context.errorColor,
                       size: 20,
                     ),
                     onPressed: () =>
@@ -1318,7 +1321,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
           children: [
             Row(
               children: [
-                Icon(icon, color: AppColors.primary, size: 20),
+                Icon(icon, color: context.primaryColor, size: 20),
                 const SizedBox(width: 8),
                 Text(
                   title,
@@ -1374,12 +1377,12 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: AppColors.warning.withValues(alpha: 0.1),
+        color: context.warningContainer,
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
         children: [
-          const Icon(Icons.info_outline, color: AppColors.warning),
+          Icon(Icons.info_outline, color: context.warningColor),
           const SizedBox(width: 12),
           Expanded(
             child: Text(
@@ -1418,14 +1421,14 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.info.withValues(alpha: 0.1),
+                        color: context.infoContainer,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.futureLabel,
                         style: Theme.of(
                           context,
-                        ).textTheme.labelSmall?.copyWith(color: AppColors.info),
+                        ).textTheme.labelSmall?.copyWith(color: context.infoColor),
                       ),
                     )
                   : null,
@@ -1454,14 +1457,14 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: AppColors.info.withValues(alpha: 0.1),
+                        color: context.infoContainer,
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
                         AppLocalizations.of(context)!.autoLabel,
                         style: Theme.of(
                           context,
-                        ).textTheme.labelSmall?.copyWith(color: AppColors.info),
+                        ).textTheme.labelSmall?.copyWith(color: context.infoColor),
                       ),
                     )
                   : null,
@@ -1477,7 +1480,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: AppColors.info.withValues(alpha: 0.08),
+                color: context.infoContainer,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -1485,7 +1488,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                   Icon(
                     Icons.lightbulb_outline,
                     size: 18,
-                    color: AppColors.info,
+                    color: context.infoColor,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
@@ -1493,7 +1496,7 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
                       'Older move-in detected. Billing starts from this month.',
                       style: Theme.of(
                         context,
-                      ).textTheme.bodySmall?.copyWith(color: AppColors.info),
+                      ).textTheme.bodySmall?.copyWith(color: context.infoColor),
                     ),
                   ),
                 ],
@@ -1563,12 +1566,12 @@ class _MoveInSheetState extends ConsumerState<MoveInSheet> {
       child: ElevatedButton(
         onPressed: _isLoading ? null : _saveOccupancy,
         child: _isLoading
-            ? const SizedBox(
+            ? SizedBox(
                 height: 20,
                 width: 20,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: Colors.white,
+                  color: context.onPrimaryColor,
                 ),
               )
             : Text(
@@ -1639,9 +1642,9 @@ class _FamilyMemberSelection extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    const Icon(
+                    Icon(
                       Icons.family_restroom_outlined,
-                      color: AppColors.primary,
+                      color: context.primaryColor,
                       size: 20,
                     ),
                     const SizedBox(width: 8),
@@ -1669,7 +1672,7 @@ class _FamilyMemberSelection extends ConsumerWidget {
                     child: Text(
                       'No family members. Tap "Add New" to add.',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textMuted,
                       ),
                     ),
                   );
@@ -1681,7 +1684,7 @@ class _FamilyMemberSelection extends ConsumerWidget {
                       Text(
                         'Existing members:',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.onSurfaceVariant,
+                          color: context.textMuted,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -1711,13 +1714,13 @@ class _FamilyMemberSelection extends ConsumerWidget {
                           ),
                           secondary: CircleAvatar(
                             radius: 18,
-                            backgroundColor: AppColors.secondary.withValues(
+                            backgroundColor: context.primaryColor.withValues(
                               alpha: 0.1,
                             ),
                             child: Text(
                               m.name[0].toUpperCase(),
-                              style: const TextStyle(
-                                color: AppColors.secondary,
+                              style: TextStyle(
+                                color: context.primaryColor,
                                 fontSize: 14,
                               ),
                             ),
@@ -1730,7 +1733,7 @@ class _FamilyMemberSelection extends ConsumerWidget {
                       Text(
                         'New members to add:',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppColors.success,
+                          color: context.successColor,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -1742,13 +1745,11 @@ class _FamilyMemberSelection extends ConsumerWidget {
                           contentPadding: EdgeInsets.zero,
                           leading: CircleAvatar(
                             radius: 18,
-                            backgroundColor: AppColors.success.withValues(
-                              alpha: 0.1,
-                            ),
+                            backgroundColor: context.successContainer,
                             child: Text(
                               m.name[0].toUpperCase(),
-                              style: const TextStyle(
-                                color: AppColors.success,
+                              style: TextStyle(
+                                color: context.successColor,
                                 fontSize: 14,
                               ),
                             ),
@@ -1758,9 +1759,9 @@ class _FamilyMemberSelection extends ConsumerWidget {
                             '${m.relationship.name}${m.age != null ? ' • ${m.age} yrs' : ''}',
                           ),
                           trailing: IconButton(
-                            icon: const Icon(
+                            icon: Icon(
                               Icons.remove_circle_outline,
-                              color: AppColors.error,
+                              color: context.errorColor,
                               size: 20,
                             ),
                             onPressed: () => onRemoveNew(idx),
@@ -1841,17 +1842,17 @@ class _TenantRadioTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
-      color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : null,
+      color: isSelected ? context.primaryColor.withValues(alpha: 0.08) : null,
       child: ListTile(
         onTap: onTap,
         leading: Stack(
           children: [
             CircleAvatar(
-              backgroundColor: AppColors.secondary.withValues(alpha: 0.1),
+              backgroundColor: context.primaryColor.withValues(alpha: 0.1),
               child: Text(
                 tenant.name[0].toUpperCase(),
-                style: const TextStyle(
-                  color: AppColors.secondary,
+                style: TextStyle(
+                  color: context.primaryColor,
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -1863,9 +1864,9 @@ class _TenantRadioTile extends StatelessWidget {
                 width: 12,
                 height: 12,
                 decoration: BoxDecoration(
-                  color: AppColors.onSurfaceVariant,
+                  color: context.textMuted,
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white, width: 2),
+                  border: Border.all(color: context.surfaceColor, width: 2),
                 ),
               ),
             ),
@@ -1879,7 +1880,7 @@ class _TenantRadioTile extends StatelessWidget {
           isSelected
               ? Icons.radio_button_checked
               : Icons.radio_button_unchecked,
-          color: isSelected ? AppColors.primary : AppColors.onSurfaceVariant,
+          color: isSelected ? context.primaryColor : context.textMuted,
         ),
       ),
     );

@@ -7,6 +7,7 @@ import '../../../application/providers/repository_providers.dart';
 import '../../../application/providers/billing_providers.dart';
 import '../../../application/providers/dashboard_providers.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/currency_formatter.dart';
 import '../../../core/utils/validators.dart';
 import '../../../domain/entities/bill.dart';
@@ -287,15 +288,17 @@ class _EditBillSheetState extends ConsumerState<EditBillSheet> {
                   Container(
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
-                      color: Colors.orange.shade100,
+                      color: context.warningContainer,
                       borderRadius: BorderRadius.circular(8),
-                      border: Border.all(color: Colors.orange.shade300),
+                      border: Border.all(
+                        color: context.warningColor.withValues(alpha: 0.35),
+                      ),
                     ),
                     child: Row(
                       children: [
                         Icon(
                           Icons.warning_amber_rounded,
-                          color: Colors.orange.shade700,
+                          color: context.warningColor,
                         ),
                         const SizedBox(width: 12),
                         Expanded(
@@ -304,7 +307,7 @@ class _EditBillSheetState extends ConsumerState<EditBillSheet> {
                               context,
                             )!.partiallyPaidBillWarning,
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: Colors.orange.shade900,
+                              color: context.warningColor,
                             ),
                           ),
                         ),
@@ -382,11 +385,11 @@ class _EditBillSheetState extends ConsumerState<EditBillSheet> {
                                   fit: BoxFit.cover,
                                   errorBuilder: (c, e, s) => Container(
                                     height: 150,
-                                    color: Colors.grey.shade200,
-                                    child: const Center(
+                                    color: theme.colorScheme.surfaceContainerHighest,
+                                    child: Center(
                                       child: Icon(
                                         Icons.broken_image,
-                                        color: Colors.grey,
+                                        color: context.textMuted,
                                       ),
                                     ),
                                   ),
@@ -547,12 +550,12 @@ class _EditBillSheetState extends ConsumerState<EditBillSheet> {
                   child: ElevatedButton(
                     onPressed: _isLoading ? null : _saveBill,
                     child: _isLoading
-                        ? const SizedBox(
+                        ? SizedBox(
                             height: 20,
                             width: 20,
                             child: CircularProgressIndicator(
                               strokeWidth: 2,
-                              color: Colors.white,
+                              color: context.onPrimaryColor,
                             ),
                           )
                         : Text(AppLocalizations.of(context)!.saveChanges),

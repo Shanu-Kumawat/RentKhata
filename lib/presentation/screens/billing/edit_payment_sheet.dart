@@ -163,7 +163,7 @@ class _EditPaymentSheetState extends ConsumerState<EditPaymentSheet> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceVariant,
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -181,7 +181,7 @@ class _EditPaymentSheetState extends ConsumerState<EditPaymentSheet> {
                             formatCurrency(widget.payment.amount),
                           ),
                           style: Theme.of(context).textTheme.bodySmall
-                              ?.copyWith(color: AppColors.onSurfaceVariant),
+                              ?.copyWith(color: context.textMuted),
                         ),
                       ],
                     ),
@@ -270,12 +270,12 @@ class _EditPaymentSheetState extends ConsumerState<EditPaymentSheet> {
                 child: ElevatedButton(
                   onPressed: _isLoading ? null : _updatePayment,
                   child: _isLoading
-                      ? const SizedBox(
+                      ? SizedBox(
                           height: 20,
                           width: 20,
                           child: CircularProgressIndicator(
                             strokeWidth: 2,
-                            color: Colors.white,
+                            color: context.onPrimaryColor,
                           ),
                         )
                       : Text(AppLocalizations.of(context)!.updatePayment),

@@ -551,7 +551,7 @@ class _RoomDetailContentState extends ConsumerState<_RoomDetailContent> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
-            backgroundColor: AppColors.error,
+            backgroundColor: context.errorColor,
           ),
         );
       }
@@ -578,7 +578,7 @@ class _RoomInfoCard extends StatelessWidget {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: room.isOccupied
-                        ? AppColors.success.withValues(alpha: 0.1)
+                        ? context.successContainer
                         : Theme.of(context).colorScheme.surfaceContainerHighest,
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -587,7 +587,7 @@ class _RoomInfoCard extends StatelessWidget {
                         ? Icons.person_rounded
                         : Icons.meeting_room_outlined,
                     color: room.isOccupied
-                        ? AppColors.success
+                        ? context.successColor
                         : Theme.of(context).colorScheme.onSurfaceVariant,
                     size: 28,
                   ),
@@ -612,7 +612,7 @@ class _RoomInfoCard extends StatelessWidget {
                             ?.copyWith(
                               fontWeight: FontWeight.bold,
                               color: room.isOccupied
-                                  ? AppColors.success
+                                  ? context.successColor
                                   : Theme.of(
                                       context,
                                     ).colorScheme.onSurfaceVariant,
@@ -633,7 +633,7 @@ class _RoomInfoCard extends StatelessWidget {
                     Text(
                       AppLocalizations.of(context)!.perMonth,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textMuted,
                       ),
                     ),
                   ],
@@ -843,9 +843,9 @@ class _OccupancyCard extends ConsumerWidget {
                   icon: const Icon(Icons.exit_to_app, size: 18),
                   label: Text(AppLocalizations.of(context)!.moveOutBtn),
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: AppColors.error,
+                    foregroundColor: context.errorColor,
                     side: BorderSide(
-                      color: AppColors.error.withValues(alpha: 0.5),
+                      color: context.errorColor.withValues(alpha: 0.5),
                     ),
                   ),
                 ),
@@ -894,7 +894,7 @@ class _OccupancyCard extends ConsumerWidget {
               AppLocalizations.of(context)!.failedToUpdateBillingStart,
             ),
             behavior: SnackBarBehavior.floating,
-            backgroundColor: AppColors.error,
+            backgroundColor: context.errorColor,
           ),
         );
       }
@@ -1102,26 +1102,26 @@ class _BillTile extends ConsumerWidget {
 
     // Status colors
     final statusColor = bill.status == BillStatus.voided
-        ? Colors.grey
+        ? context.textMuted
         : isPaid
-        ? AppColors.success
+        ? context.successColor
         : isPartial
-        ? Colors.orange
+        ? context.warningColor
         : isOverdue
-        ? AppColors.error
+        ? context.errorColor
         : bill.isDueSoon
-        ? Colors.amber.shade600
+        ? context.warningColor
         : bill.isAdvance
         ? theme.colorScheme.primary
-        : Colors.grey.shade600;
+        : context.textMuted;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
-      elevation: 2,
+      elevation: 0,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: Colors.grey.withValues(alpha: 0.2)),
+        side: BorderSide(color: context.outlineBorder),
       ),
       child: InkWell(
         onTap: () => _viewBillDetails(context),
@@ -1193,7 +1193,7 @@ class _BillTile extends ConsumerWidget {
                                 context,
                               )!.overdueByDays(_getDaysOverdue(bill.dueDate!)),
                               style: theme.textTheme.labelSmall?.copyWith(
-                                color: AppColors.error,
+                                color: context.errorColor,
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
@@ -1235,7 +1235,7 @@ class _BillTile extends ConsumerWidget {
                             formatCurrency(bill.pendingAmount),
                           ),
                           style: theme.textTheme.labelMedium?.copyWith(
-                            color: Colors.orange.shade800,
+                            color: context.warningColor,
                             fontWeight: FontWeight.w600,
                           ),
                         )

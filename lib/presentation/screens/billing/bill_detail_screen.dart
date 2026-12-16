@@ -92,14 +92,14 @@ class _BillDetailContent extends ConsumerWidget {
                     leading: Icon(
                       Icons.edit_outlined,
                       color: (!bill.canEdit && !bill.canEditLimited)
-                          ? Colors.grey
+                          ? context.textMuted
                           : null,
                     ),
                     title: Text(
                       AppLocalizations.of(context)!.editBill,
                       style: TextStyle(
                         color: (!bill.canEdit && !bill.canEditLimited)
-                            ? Colors.grey
+                            ? context.textMuted
                             : null,
                       ),
                     ),
@@ -111,12 +111,16 @@ class _BillDetailContent extends ConsumerWidget {
                   child: ListTile(
                     leading: Icon(
                       Icons.delete_outline,
-                      color: !bill.canDelete ? Colors.grey : Colors.red,
+                      color: !bill.canDelete
+                          ? context.textMuted
+                          : context.errorColor,
                     ),
                     title: Text(
                       AppLocalizations.of(context)!.deleteBill,
                       style: TextStyle(
-                        color: !bill.canDelete ? Colors.grey : Colors.red,
+                        color: !bill.canDelete
+                            ? context.textMuted
+                            : context.errorColor,
                       ),
                     ),
                     contentPadding: EdgeInsets.zero,
@@ -126,10 +130,10 @@ class _BillDetailContent extends ConsumerWidget {
                   PopupMenuItem(
                     value: 'void',
                     child: ListTile(
-                      leading: const Icon(Icons.block, color: AppColors.error),
+                      leading: Icon(Icons.block, color: context.errorColor),
                       title: Text(
                         AppLocalizations.of(context)!.voidBill,
-                        style: const TextStyle(color: AppColors.error),
+                        style: TextStyle(color: context.errorColor),
                       ),
                       contentPadding: EdgeInsets.zero,
                     ),
@@ -207,7 +211,7 @@ class _BillDetailContent extends ConsumerWidget {
                               Icon(
                                 Icons.payment_outlined,
                                 size: 48,
-                                color: Colors.grey.shade400,
+                                color: context.textMuted.withValues(alpha: 0.5),
                               ),
                               const SizedBox(height: 8),
                               Text(
@@ -537,7 +541,10 @@ class _BillDetailContent extends ConsumerWidget {
             onPressed: () {
               Navigator.pop(context, true);
             },
-            style: FilledButton.styleFrom(backgroundColor: AppColors.error),
+            style: FilledButton.styleFrom(
+              backgroundColor: context.errorColor,
+              foregroundColor: Theme.of(context).colorScheme.onError,
+            ),
             child: Text(AppLocalizations.of(context)!.voidBill),
           ),
         ],
@@ -619,7 +626,7 @@ class _BillDetailContent extends ConsumerWidget {
                 }
               }
             },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: context.errorColor),
             child: Text(AppLocalizations.of(context)!.delete),
           ),
         ],
@@ -675,7 +682,7 @@ class _StatusCard extends StatelessWidget {
                     child: Text(
                       AppLocalizations.of(context)!.overdueU,
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: Colors.white,
+                        color: theme.colorScheme.onError,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -694,29 +701,29 @@ class _StatusCard extends StatelessWidget {
                     _AmountColumn(
                       label: AppLocalizations.of(context)!.total,
                       amount: bill.amount,
-                      color: Theme.of(context).colorScheme.primary,
+                      color: context.primaryColor,
                     ),
                     Container(
                       height: 40,
                       width: 1,
-                      color: Colors.grey.shade300,
+                      color: context.outlineBorder,
                     ),
                     _AmountColumn(
                       label: AppLocalizations.of(context)!.paid,
                       amount: bill.paidAmount,
-                      color: AppColors.success,
+                      color: context.successColor,
                     ),
                     Container(
                       height: 40,
                       width: 1,
-                      color: Colors.grey.shade300,
+                      color: context.outlineBorder,
                     ),
                     _AmountColumn(
                       label: AppLocalizations.of(context)!.pendingTitle,
                       amount: bill.pendingAmount,
                       color: bill.pendingAmount > 0
-                          ? Theme.of(context).colorScheme.error
-                          : AppColors.success,
+                          ? context.errorColor
+                          : context.successColor,
                     ),
                   ],
                 ),
@@ -726,9 +733,9 @@ class _StatusCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(4),
                     child: LinearProgressIndicator(
                       value: bill.paidAmount / bill.amount,
-                      backgroundColor: Colors.grey.shade200,
-                      valueColor: const AlwaysStoppedAnimation(
-                        AppColors.success,
+                      backgroundColor: context.outlineBorder,
+                      valueColor: AlwaysStoppedAnimation(
+                        context.successColor,
                       ),
                       minHeight: 8,
                     ),
@@ -748,32 +755,32 @@ class _StatusCard extends StatelessWidget {
   ) {
     return switch (status) {
       BillStatus.draft => (
-        Colors.grey,
+        context.textMuted,
         AppLocalizations.of(context)!.draft,
         Icons.edit_note,
       ),
       BillStatus.sent => (
-        Colors.blue,
+        context.infoColor,
         AppLocalizations.of(context)!.sent,
         Icons.send,
       ),
       BillStatus.partial => (
-        Colors.orange,
+        context.warningColor,
         AppLocalizations.of(context)!.partiallyPaid,
         Icons.timelapse,
       ),
       BillStatus.paid => (
-        AppColors.success,
+        context.successColor,
         AppLocalizations.of(context)!.paid,
         Icons.check_circle,
       ),
       BillStatus.overdue => (
-        Theme.of(context).colorScheme.error,
+        context.errorColor,
         AppLocalizations.of(context)!.overdueBill,
         Icons.warning,
       ),
       BillStatus.voided => (
-        Colors.grey.shade600,
+        context.textMuted,
         AppLocalizations.of(context)!.voided,
         Icons.cancel,
       ),
@@ -963,7 +970,7 @@ class _ElectricityDetailsCard extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.bolt, color: Colors.amber.shade600),
+                Icon(Icons.bolt, color: context.warningColor),
                 const SizedBox(width: 8),
                 Text(
                   AppLocalizations.of(context)!.electricityDetails,
@@ -998,7 +1005,7 @@ class _ElectricityDetailsCard extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.amber.shade100,
+                color: context.warningContainer,
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Row(
@@ -1010,14 +1017,14 @@ class _ElectricityDetailsCard extends ConsumerWidget {
                       formatRate(bill.electricityRateAtBilling ?? 0),
                     ),
                     style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.amber.shade900,
+                      color: context.warningColor,
                     ),
                   ),
                   Text(
                     formatCurrency(bill.electricityCharges ?? 0),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: Colors.amber.shade900,
+                      color: context.warningColor,
                     ),
                   ),
                 ],
@@ -1069,7 +1076,7 @@ class _ElectricityDetailsCard extends ConsumerWidget {
                   height: 100,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: Colors.grey.shade300),
+                    border: Border.all(color: context.outlineBorder),
                   ),
                   child: Row(
                     children: [
@@ -1328,10 +1335,10 @@ class _PaymentTile extends ConsumerWidget {
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         leading: CircleAvatar(
-          backgroundColor: AppColors.success.withValues(alpha: 0.1),
+          backgroundColor: context.successContainer,
           child: Icon(
             _getPaymentModeIcon(payment.paymentMode),
-            color: AppColors.success,
+            color: context.successColor,
             size: 20,
           ),
         ),
@@ -1339,7 +1346,7 @@ class _PaymentTile extends ConsumerWidget {
           formatCurrency(payment.amount),
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.bold,
-            color: AppColors.success,
+            color: context.successColor,
           ),
         ),
         subtitle: Text(
@@ -1369,12 +1376,12 @@ class _PaymentTile extends ConsumerWidget {
               child: InkWell(
                 onTap: () => _handleAction(context, ref, 'delete'),
                 borderRadius: BorderRadius.circular(20),
-                child: const Padding(
-                  padding: EdgeInsets.all(6),
+                child: Padding(
+                  padding: const EdgeInsets.all(6),
                   child: Icon(
                     Icons.delete_outline,
                     size: 20,
-                    color: Colors.red,
+                    color: context.errorColor,
                   ),
                 ),
               ),
@@ -1461,7 +1468,7 @@ class _PaymentTile extends ConsumerWidget {
                 }
               }
             },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: TextButton.styleFrom(foregroundColor: context.errorColor),
             child: Text(AppLocalizations.of(context)!.delete),
           ),
         ],
@@ -1560,7 +1567,7 @@ class _AuditLogTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final (icon, color) = _getActionDetails(log.action);
+    final (icon, color) = _getActionDetails(context, log.action);
     final dateFormat = DateFormat('dd MMM yyyy, HH:mm');
 
     return ListTile(
@@ -1600,12 +1607,12 @@ class _AuditLogTile extends StatelessWidget {
     );
   }
 
-  (IconData, Color) _getActionDetails(AuditAction action) {
+  (IconData, Color) _getActionDetails(BuildContext context, AuditAction action) {
     return switch (action) {
-      AuditAction.create => (Icons.add_circle_outline, Colors.green),
-      AuditAction.update => (Icons.edit_outlined, Colors.blue),
-      AuditAction.delete => (Icons.delete_outline, Colors.red),
-      AuditAction.void_ => (Icons.cancel_outlined, Colors.grey),
+      AuditAction.create => (Icons.add_circle_outline, context.successColor),
+      AuditAction.update => (Icons.edit_outlined, context.infoColor),
+      AuditAction.delete => (Icons.delete_outline, context.errorColor),
+      AuditAction.void_ => (Icons.cancel_outlined, context.textMuted),
     };
   }
 

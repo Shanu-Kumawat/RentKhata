@@ -450,10 +450,10 @@ class _BillCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final paidOn = lastPaymentDate;
     final statusColor = bill.isFullyPaid
-        ? AppColors.success
+        ? context.successColor
         : bill.isOverdue
-        ? AppColors.error
-        : AppColors.warning;
+        ? context.errorColor
+        : context.warningColor;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
@@ -478,13 +478,13 @@ class _BillCard extends StatelessWidget {
                     Icon(
                       Icons.home_work_outlined,
                       size: 14,
-                      color: AppColors.onSurfaceVariant,
+                      color: context.textMuted,
                     ),
                     const SizedBox(width: 4),
                     Text(
                       '${propertyName ?? ''} ${roomNumber != null ? '(Room $roomNumber)' : ''}',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AppColors.onSurfaceVariant,
+                        color: context.textMuted,
                       ),
                     ),
                   ],
@@ -522,7 +522,7 @@ class _BillCard extends StatelessWidget {
                           Text(
                             'Usage: ${(bill.electricityCurrReading! - bill.electricityPrevReading!).toStringAsFixed(2)} units',
                             style: Theme.of(context).textTheme.bodySmall
-                                ?.copyWith(color: AppColors.onSurfaceVariant),
+                                ?.copyWith(color: context.textMuted),
                           ),
                         ],
                       ],
@@ -541,7 +541,7 @@ class _BillCard extends StatelessWidget {
                           'Paid: ${formatCurrency(bill.paidAmount)}',
                           style: Theme.of(context).textTheme.bodySmall
                               ?.copyWith(
-                                color: AppColors.success,
+                                color: context.successColor,
                                 fontWeight: FontWeight.w600,
                               ),
                         ),
@@ -556,7 +556,7 @@ class _BillCard extends StatelessWidget {
                   vertical: 8,
                 ),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceVariant.withValues(alpha: 0.3),
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Row(
@@ -570,8 +570,8 @@ class _BillCard extends StatelessWidget {
                           : 'Due ${bill.dueDate != null ? DateFormat('dd MMM').format(bill.dueDate!) : 'N/A'}',
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: bill.isOverdue && !bill.isFullyPaid
-                            ? AppColors.error
-                            : Colors.white,
+                            ? context.errorColor
+                            : context.headingColor,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -579,7 +579,7 @@ class _BillCard extends StatelessWidget {
                       Text(
                         'Pay Now',
                         style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AppColors.primary,
+                          color: context.primaryColor,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
@@ -627,11 +627,11 @@ class _FamilyMemberTile extends StatelessWidget {
     return ListTile(
       leading: CircleAvatar(
         radius: 16,
-        backgroundColor: AppColors.secondary.withValues(alpha: 0.1),
+        backgroundColor: context.primaryColor.withValues(alpha: 0.1),
         child: Text(
           name.isNotEmpty ? name[0].toUpperCase() : '?',
-          style: const TextStyle(
-            color: AppColors.secondary,
+          style: TextStyle(
+            color: context.primaryColor,
             fontSize: 14,
             fontWeight: FontWeight.bold,
           ),
@@ -646,7 +646,7 @@ class _FamilyMemberTile extends StatelessWidget {
         ].where((e) => e != null).join(' • '),
         style: Theme.of(
           context,
-        ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceVariant),
+        ).textTheme.bodySmall?.copyWith(color: context.textMuted),
       ),
       dense: true,
       visualDensity: VisualDensity.compact,
@@ -663,7 +663,7 @@ class _DepositSettlementCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final statusColor = _getStatusColor(occupancy.depositStatus);
+    final statusColor = _getStatusColor(context, occupancy.depositStatus);
     
     // Read the structured columns only — depositReturnedAmount is SIGNED:
     // negative means the tenant still owes (historic rows were backfilled
@@ -717,7 +717,7 @@ class _DepositSettlementCard extends StatelessWidget {
               _RowItem(
                 l10n.billDeductions,
                 '- ${formatCurrency(billDeductions)}',
-                valueColor: AppColors.error,
+                valueColor: context.errorColor,
               ),
               const SizedBox(height: 8),
             ],
@@ -725,7 +725,7 @@ class _DepositSettlementCard extends StatelessWidget {
               _RowItem(
                 l10n.manualDeductions,
                 '- ${formatCurrency(manualDeductions)}',
-                valueColor: AppColors.error,
+                valueColor: context.errorColor,
               ),
               const SizedBox(height: 16),
             ],
@@ -733,14 +733,14 @@ class _DepositSettlementCard extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: exactRefundAmount >= 0 
-                    ? AppColors.success.withValues(alpha: 0.1) 
-                    : AppColors.error.withValues(alpha: 0.1),
+                color: exactRefundAmount >= 0
+                    ? context.successContainer
+                    : context.errorContainer,
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: exactRefundAmount >= 0 
-                      ? AppColors.success.withValues(alpha: 0.3) 
-                      : AppColors.error.withValues(alpha: 0.3),
+                  color: exactRefundAmount >= 0
+                      ? context.successColor.withValues(alpha: 0.3)
+                      : context.errorColor.withValues(alpha: 0.3),
                 ),
               ),
               child: Row(
@@ -750,14 +750,18 @@ class _DepositSettlementCard extends StatelessWidget {
                     exactRefundAmount >= 0 ? l10n.finalRefund : l10n.amountOwed,
                     style: Theme.of(context).textTheme.titleSmall?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: exactRefundAmount >= 0 ? AppColors.success : AppColors.error,
+                      color: exactRefundAmount >= 0
+                          ? context.successColor
+                          : context.errorColor,
                     ),
                   ),
                   Text(
                     formatCurrency(exactRefundAmount.abs()),
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: exactRefundAmount >= 0 ? AppColors.success : AppColors.error,
+                      color: exactRefundAmount >= 0
+                          ? context.successColor
+                          : context.errorColor,
                     ),
                   ),
                 ],
@@ -878,18 +882,18 @@ class _DepositSettlementCard extends StatelessWidget {
     }
   }
 
-  Color _getStatusColor(DepositStatus status) {
+  Color _getStatusColor(BuildContext context, DepositStatus status) {
     switch (status) {
       case DepositStatus.received:
-        return AppColors.success;
+        return context.successColor;
       case DepositStatus.pending:
-        return AppColors.warning;
+        return context.warningColor;
       case DepositStatus.returned:
-        return AppColors.onSurfaceVariant;
+        return context.textMuted;
       case DepositStatus.owes:
-        return AppColors.error;
+        return context.errorColor;
       default:
-        return AppColors.info;
+        return context.infoColor;
     }
   }
 }
@@ -910,7 +914,7 @@ class _RowItem extends StatelessWidget {
           label,
           style: Theme.of(
             context,
-          ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceVariant),
+          ).textTheme.bodySmall?.copyWith(color: context.textMuted),
         ),
         Text(
           value,
@@ -936,7 +940,7 @@ class _DetailRow extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 16, color: AppColors.onSurfaceVariant),
+        Icon(icon, size: 16, color: context.textMuted),
         const SizedBox(width: 8),
         Expanded(
           child: Column(
@@ -945,7 +949,7 @@ class _DetailRow extends StatelessWidget {
               Text(
                 label,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.onSurfaceVariant,
+                  color: context.textMuted,
                 ),
               ),
               const SizedBox(height: 2),
@@ -969,7 +973,7 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(icon, size: 18, color: AppColors.primary),
+        Icon(icon, size: 18, color: context.primaryColor),
         const SizedBox(width: 8),
         Text(
           title,
@@ -983,7 +987,7 @@ class _SectionHeader extends StatelessWidget {
             action!,
             style: Theme.of(
               context,
-            ).textTheme.labelSmall?.copyWith(color: AppColors.onSurfaceVariant),
+            ).textTheme.labelSmall?.copyWith(color: context.textMuted),
           ),
       ],
     );
@@ -1002,25 +1006,23 @@ class _EmptyState extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: AppColors.surfaceVariant.withValues(alpha: 0.3),
+        color: Theme.of(context).colorScheme.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: AppColors.surfaceVariant.withValues(alpha: 0.5),
-        ),
+        border: Border.all(color: context.outlineBorder),
       ),
       child: Column(
         children: [
           Icon(
             icon,
             size: 32,
-            color: AppColors.onSurfaceVariant.withValues(alpha: 0.5),
+            color: context.textMuted.withValues(alpha: 0.5),
           ),
           const SizedBox(height: 8),
           Text(
             message,
             style: Theme.of(
               context,
-            ).textTheme.bodySmall?.copyWith(color: AppColors.onSurfaceVariant),
+            ).textTheme.bodySmall?.copyWith(color: context.textMuted),
           ),
         ],
       ),
@@ -1126,7 +1128,7 @@ Future<void> _generateAndShareKhataStatement(
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
-          backgroundColor: AppColors.error,
+          backgroundColor: context.errorColor,
         ),
       );
     }

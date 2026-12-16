@@ -61,62 +61,67 @@ class ReceiptDialog extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             // Success header
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: isFullyPaid
-                      ? [AppColors.success, const Color(0xFF059669)]
-                      : [AppColors.primary, AppColors.primaryDark],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(20),
-                ),
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(
-                      isFullyPaid ? Icons.check_circle : Icons.receipt_long,
-                      color: Colors.white,
-                      size: 48,
+            Builder(
+              builder: (context) {
+                final headerBg = isFullyPaid
+                    ? context.successColor
+                    : context.primaryColor;
+                final headerFg = isFullyPaid
+                    ? theme.colorScheme.onTertiary
+                    : context.onPrimaryColor;
+
+                return Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: headerBg,
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(20),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  Text(
-                    isFullyPaid
-                        ? AppLocalizations.of(context)!.paymentComplete
-                        : AppLocalizations.of(context)!.paymentRecorded,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: headerFg.withValues(alpha: 0.16),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Icon(
+                          isFullyPaid ? Icons.check_circle : Icons.receipt_long,
+                          color: headerFg,
+                          size: 48,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        isFullyPaid
+                            ? AppLocalizations.of(context)!.paymentComplete
+                            : AppLocalizations.of(context)!.paymentRecorded,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          color: headerFg,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        isFullyPaid
+                            ? AppLocalizations.of(context)!.billFullyPaidLabel
+                            : AppLocalizations.of(
+                                context,
+                              )!.partialPaymentRecorded,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: headerFg.withValues(alpha: 0.78),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    isFullyPaid
-                        ? AppLocalizations.of(context)!.billFullyPaidLabel
-                        : AppLocalizations.of(
-                            context,
-                          )!.partialPaymentRecorded,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: Colors.white70,
-                    ),
-                  ),
-                ],
-              ),
+                );
+              },
             ),
 
             // Receipt details
@@ -178,13 +183,13 @@ class ReceiptDialog extends StatelessWidget {
                   _ReceiptRow(
                     label: AppLocalizations.of(context)!.paidLabel,
                     value: formatCurrency(bill.paidAmount),
-                    valueColor: AppColors.success,
+                    valueColor: context.successColor,
                   ),
                   if (bill.pendingAmount > 0)
                     _ReceiptRow(
                       label: AppLocalizations.of(context)!.balanceLabel,
                       value: formatCurrency(bill.pendingAmount),
-                      valueColor: AppColors.moneyPending,
+                      valueColor: context.warningColor,
                       isHighlighted: true,
                     ),
 
@@ -337,7 +342,7 @@ class _ReceiptRow extends StatelessWidget {
           Text(
             label,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: AppColors.onSurfaceVariant,
+              color: context.textMuted,
             ),
           ),
           const SizedBox(width: 16),

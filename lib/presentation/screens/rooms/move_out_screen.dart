@@ -90,7 +90,7 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.grey.shade300,
+                color: context.outlineBorder,
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -113,7 +113,7 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                           widget.occupancy.tenantName ??
                               AppLocalizations.of(context)!.tenant,
                           style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(color: AppColors.onSurfaceVariant),
+                              ?.copyWith(color: context.textMuted),
                         ),
                       ],
                     ),
@@ -158,14 +158,12 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                       // Deposit Summary
                       Card(
                         elevation: 0,
-                        color: AppColors.surfaceVariant.withValues(alpha: 0.3),
+                        color: Theme.of(context)
+                            .colorScheme
+                            .surfaceContainerHighest,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(12),
-                          side: BorderSide(
-                            color: AppColors.onSurfaceVariant.withValues(
-                              alpha: 0.2,
-                            ),
-                          ),
+                          side: BorderSide(color: context.outlineBorder),
                         ),
                         child: Padding(
                           padding: const EdgeInsets.all(16),
@@ -240,9 +238,9 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                                   isDeducting
                                       ? Icons.remove_circle
                                       : Icons.circle_outlined,
-                                  color: isDeducting ? AppColors.error : null,
+                                  color: isDeducting ? context.errorColor : null,
                                 ),
-                                activeColor: AppColors.error,
+                                activeColor: context.errorColor,
                                 contentPadding: EdgeInsets.zero,
                               ),
                               if (!isDeducting)
@@ -314,13 +312,13 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
                           color: isNegative
-                              ? AppColors.error.withValues(alpha: 0.1)
-                              : AppColors.success.withValues(alpha: 0.1),
+                              ? context.errorContainer
+                              : context.successContainer,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isNegative
-                                ? AppColors.error
-                                : AppColors.success,
+                                ? context.errorColor
+                                : context.successColor,
                           ),
                         ),
                         child: Column(
@@ -369,8 +367,8 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                                       ?.copyWith(
                                         fontWeight: FontWeight.bold,
                                         color: isNegative
-                                            ? AppColors.error
-                                            : AppColors.success,
+                                            ? context.errorColor
+                                            : context.successColor,
                                       ),
                                 ),
                               ],
@@ -391,16 +389,21 @@ class _MoveOutScreenState extends ConsumerState<MoveOutScreen> {
                               ),
                         style: FilledButton.styleFrom(
                           backgroundColor: isNegative
-                              ? AppColors.error
-                              : AppColors.primary,
+                              ? context.errorColor
+                              : context.primaryColor,
+                          foregroundColor: isNegative
+                              ? Theme.of(context).colorScheme.onError
+                              : context.onPrimaryColor,
                           padding: const EdgeInsets.all(16),
                         ),
                         child: _isLoading
-                            ? const SizedBox(
+                            ? SizedBox(
                                 height: 20,
                                 width: 20,
                                 child: CircularProgressIndicator(
-                                  color: Colors.white,
+                                  color: isNegative
+                                      ? Theme.of(context).colorScheme.onError
+                                      : context.onPrimaryColor,
                                   strokeWidth: 2,
                                 ),
                               )
@@ -588,12 +591,12 @@ class _SettlementRow extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(label, style: const TextStyle(color: Colors.grey)),
+        Text(label, style: TextStyle(color: context.textMuted)),
         Text(
           value,
           style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: isDeduction ? AppColors.error : null,
+            color: isDeduction ? context.errorColor : null,
           ),
         ),
       ],
@@ -611,7 +614,7 @@ class _DateSelectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: ListTile(
-        leading: const Icon(Icons.calendar_today, color: AppColors.primary),
+        leading: Icon(Icons.calendar_today, color: context.primaryColor),
         title: Text(AppLocalizations.of(context)!.moveOutDate),
         subtitle: Text('${date.day}/${date.month}/${date.year}'),
         trailing: const Icon(Icons.chevron_right),
