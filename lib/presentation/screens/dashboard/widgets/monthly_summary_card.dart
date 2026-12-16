@@ -286,7 +286,10 @@ class MonthlySummaryCard extends ConsumerWidget {
                             width: 1,
                           ),
                         ),
-                        child: Row(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             if (isAllCollected && financials.pending == 0) ...[
@@ -342,6 +345,7 @@ class MonthlySummaryCard extends ConsumerWidget {
                               ],
                             ],
                           ],
+                        ),
                         ),
                       ),
                     ],
