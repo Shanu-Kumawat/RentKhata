@@ -147,7 +147,7 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
     if (!_billSaved && _meterPhoto != null) {
       ImageService().deleteImage(_meterPhoto!);
     }
-    
+
     _amountController.dispose();
     _prevReadingController.dispose();
     _currReadingController.dispose();
@@ -280,15 +280,24 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final isFutureCycle = start.isAfter(today);
-    
+
     final effectiveDueDate = end.add(Duration(days: dueDateOffsetDays));
     final isCycleOverdue = !isFutureCycle && today.isAfter(effectiveDueDate);
-    
+
     final config = BillingAttentionConfig.defaultConfig;
     final differenceToDue = effectiveDueDate.difference(today).inDays;
-    final isCycleDueSoon = !isFutureCycle && !isCycleOverdue && differenceToDue >= 0 && differenceToDue <= config.dueSoonThresholdDays && end.isBefore(today);
-    final isCyclePending = !isFutureCycle && !isCycleOverdue && !isCycleDueSoon && end.isBefore(today);
-    
+    final isCycleDueSoon =
+        !isFutureCycle &&
+        !isCycleOverdue &&
+        differenceToDue >= 0 &&
+        differenceToDue <= config.dueSoonThresholdDays &&
+        end.isBefore(today);
+    final isCyclePending =
+        !isFutureCycle &&
+        !isCycleOverdue &&
+        !isCycleDueSoon &&
+        end.isBefore(today);
+
     final canNavigate = widget.billingStartDate != null;
 
     final bool exceedsAgreement =
@@ -446,7 +455,9 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
             children: [
               if (canNavigate)
                 IconButton(
-                  onPressed: _currentCycleNumber > 0 ? _goToPreviousCycle : null,
+                  onPressed: _currentCycleNumber > 0
+                      ? _goToPreviousCycle
+                      : null,
                   icon: const Icon(Icons.chevron_left),
                   tooltip: AppLocalizations.of(context)!.previousCycle,
                 )
@@ -585,14 +596,18 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
             items: () {
               final currentYear = DateTime.now().year;
               // Generate a range of years, ensuring _billingYear is included
-              final minYear = _billingYear < currentYear - 2 ? _billingYear : currentYear - 2;
-              final maxYear = _billingYear > currentYear + 2 ? _billingYear : currentYear + 2;
-              
+              final minYear = _billingYear < currentYear - 2
+                  ? _billingYear
+                  : currentYear - 2;
+              final maxYear = _billingYear > currentYear + 2
+                  ? _billingYear
+                  : currentYear + 2;
+
               final years = <int>[];
               for (int y = minYear; y <= maxYear; y++) {
                 years.add(y);
               }
-              
+
               return years.map((year) {
                 return DropdownMenuItem(
                   value: year,
@@ -633,7 +648,8 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
       _amountController.text = _electricityCharges.toStringAsFixed(0);
       // amount is stored rounded (toStringAsFixed(0)); keep the charges
       // column identical so the detail card can never contradict the total.
-      _electricityCharges = double.tryParse(_amountController.text) ?? _electricityCharges;
+      _electricityCharges =
+          double.tryParse(_amountController.text) ?? _electricityCharges;
     } else {
       _electricityCharges = 0;
     }
@@ -713,7 +729,10 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
         final proceed = await showDialog<bool>(
           context: context,
           builder: (context) => AlertDialog(
-            insetPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+            insetPadding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 24.0,
+            ),
             title: Text(AppLocalizations.of(context)!.billAlreadyExists),
             content: Text(
               AppLocalizations.of(context)!.duplicateBillMessage(
@@ -744,20 +763,22 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
 
       // Get configurable due date offset and date-to-date settings
       final settings = await ref.read(billSettingsProvider.future);
-      
-      final isDateToDate = widget.billingStartDate != null && switch (_selectedBillType) {
-        BillType.rent => settings.rentUsesDateToDate,
-        BillType.electricity => settings.electricityUsesDateToDate,
-        BillType.water => settings.waterUsesDateToDate,
-        BillType.maintenance => settings.maintenanceUsesDateToDate,
-        BillType.other => settings.otherUsesDateToDate,
-      };
+
+      final isDateToDate =
+          widget.billingStartDate != null &&
+          switch (_selectedBillType) {
+            BillType.rent => settings.rentUsesDateToDate,
+            BillType.electricity => settings.electricityUsesDateToDate,
+            BillType.water => settings.waterUsesDateToDate,
+            BillType.maintenance => settings.maintenanceUsesDateToDate,
+            BillType.other => settings.otherUsesDateToDate,
+          };
 
       // Calculate period dates
       final periodStart = isDateToDate && _currentPeriodStart != null
           ? _currentPeriodStart!
           : DateTime(_billingYear, _billingMonth, 1);
-          
+
       final periodEnd = isDateToDate && _currentPeriodEnd != null
           ? _currentPeriodEnd!
           : DateTime(_billingYear, _billingMonth + 1, 0);
@@ -813,14 +834,15 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
         ref.invalidate(unpaidBillsProvider);
         ref.invalidate(dashboardSummaryProvider);
         ref.invalidate(billingAttentionListProvider); // Refresh attention list!
-        
+
         // Show celebratory confetti!
         CelebrationOverlay.show(context);
-        
+
         // Cache parent context before popping
         final parentContext = Navigator.of(context).context;
-        
-        _billSaved = true; // Mark as saved so dispose() doesn't delete the photo
+
+        _billSaved =
+            true; // Mark as saved so dispose() doesn't delete the photo
         Navigator.pop(context, true);
 
         if (!parentContext.mounted) return;
@@ -839,118 +861,132 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
           );
         } else {
           ScaffoldMessenger.of(parentContext).showSnackBar(
-            SnackBar(content: Text(AppLocalizations.of(parentContext)!.billCreated)),
+            SnackBar(
+              content: Text(AppLocalizations.of(parentContext)!.billCreated),
+            ),
           );
         }
 
-        // Trigger notifications
-        final notificationService = LocalNotificationService();
-        final notificationSettings = ref.read(
-          notificationSettingsProvider,
-        );
+        // Trigger notifications (best effort: the bill is already saved and
+        // the sheet has closed, so notification errors must not surface as a
+        // false "bill creation failed" snackbar).
+        try {
+          final notificationService = LocalNotificationService();
+          final notificationSettings = ref.read(notificationSettingsProvider);
 
-        // Get the created bill to schedule notifications
-        final createdBills = await repo.getBillsForOccupancy(
-          widget.occupancyId,
-        );
-        if (createdBills.isNotEmpty) {
-          createdBills.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-          final createdBill = createdBills.first;
-
-          // Show confirmation notification
-          await notificationService.showBillCreatedConfirmation(
-            roomNumber: widget.roomNumber,
-            tenantName: createdBill.tenantName ?? 'Tenant',
-            amount: createdBill.amount,
-            period: createdBill.billingPeriod,
+          // Get the created bill to schedule notifications
+          final createdBills = await repo.getBillsForOccupancy(
+            widget.occupancyId,
           );
+          if (createdBills.isNotEmpty) {
+            createdBills.sort((a, b) => b.createdAt.compareTo(a.createdAt));
+            final createdBill = createdBills.first;
 
-          if (notificationSettings.isEnabled(NotificationType.billDueSoon)) {
-            await notificationService.scheduleDueBillReminder(
-              bill: createdBill,
-              daysBefore: notificationSettings.getDaysBefore(
-                NotificationType.billDueSoon,
-              ),
-              notificationHour: notificationSettings.notificationHour,
+            // Show confirmation notification
+            await notificationService.showBillCreatedConfirmation(
+              roomNumber: widget.roomNumber,
+              tenantName: createdBill.tenantName ?? 'Tenant',
+              amount: createdBill.amount,
+              period: createdBill.billingPeriod,
             );
-          }
 
-          final overdueDays = <int>{
-            if (notificationSettings.isEnabled(NotificationType.overdue1Day)) 1,
-            if (notificationSettings.isEnabled(NotificationType.overdue3Days))
-              3,
-            if (notificationSettings.isEnabled(NotificationType.overdue7Days))
-              7,
-            if (notificationSettings.isEnabled(NotificationType.overdue14Days))
-              14,
-          };
+            if (notificationSettings.isEnabled(NotificationType.billDueSoon)) {
+              await notificationService.scheduleDueBillReminder(
+                bill: createdBill,
+                daysBefore: notificationSettings.getDaysBefore(
+                  NotificationType.billDueSoon,
+                ),
+                notificationHour: notificationSettings.notificationHour,
+              );
+            }
 
-          if (overdueDays.isNotEmpty) {
-            await notificationService.scheduleOverdueEscalation(
-              bill: createdBill,
-              escalationDays: overdueDays,
-              notificationHour: notificationSettings.notificationHour,
-              pauseOnPartialPayment: notificationSettings.isEnabled(
-                NotificationType.partialPaymentPause,
-              ),
-              partialPaymentThresholdRatio: 0.5,
-            );
-          }
+            final overdueDays = <int>{
+              if (notificationSettings.isEnabled(NotificationType.overdue1Day))
+                1,
+              if (notificationSettings.isEnabled(NotificationType.overdue3Days))
+                3,
+              if (notificationSettings.isEnabled(NotificationType.overdue7Days))
+                7,
+              if (notificationSettings.isEnabled(
+                NotificationType.overdue14Days,
+              ))
+                14,
+            };
 
-          if (notificationSettings.isEnabled(
-                NotificationType.utilityUsageAnomaly,
-              ) &&
-              createdBill.billType == BillType.electricity) {
-            final electricityBills = createdBills
-                .where(
-                  (b) =>
-                      b.billType == BillType.electricity &&
-                      b.electricityPrevReading != null &&
-                      b.electricityCurrReading != null &&
-                      b.electricityCurrReading! >= b.electricityPrevReading!,
-                )
-                .toList();
+            if (overdueDays.isNotEmpty) {
+              await notificationService.scheduleOverdueEscalation(
+                bill: createdBill,
+                escalationDays: overdueDays,
+                notificationHour: notificationSettings.notificationHour,
+                pauseOnPartialPayment: notificationSettings.isEnabled(
+                  NotificationType.partialPaymentPause,
+                ),
+                partialPaymentThresholdRatio: 0.5,
+              );
+            }
 
-            if (electricityBills.length >= 2) {
-              electricityBills.sort((a, b) {
-                final aDate = a.periodEndDate ?? a.createdAt;
-                final bDate = b.periodEndDate ?? b.createdAt;
-                return aDate.compareTo(bDate);
-              });
+            if (notificationSettings.isEnabled(
+                  NotificationType.utilityUsageAnomaly,
+                ) &&
+                createdBill.billType == BillType.electricity) {
+              final electricityBills = createdBills
+                  .where(
+                    (b) =>
+                        b.billType == BillType.electricity &&
+                        b.electricityPrevReading != null &&
+                        b.electricityCurrReading != null &&
+                        b.electricityCurrReading! >= b.electricityPrevReading!,
+                  )
+                  .toList();
 
-              final latest = electricityBills[electricityBills.length - 1];
-              final previous = electricityBills[electricityBills.length - 2];
+              if (electricityBills.length >= 2) {
+                electricityBills.sort((a, b) {
+                  final aDate = a.periodEndDate ?? a.createdAt;
+                  final bDate = b.periodEndDate ?? b.createdAt;
+                  return aDate.compareTo(bDate);
+                });
 
-              final latestUnits =
-                  (latest.electricityCurrReading! -
-                          latest.electricityPrevReading!)
-                      .round();
-              final previousUnits =
-                  (previous.electricityCurrReading! -
-                          previous.electricityPrevReading!)
-                      .round();
+                final latest = electricityBills[electricityBills.length - 1];
+                final previous = electricityBills[electricityBills.length - 2];
 
-              if (latestUnits > 0 && previousUnits > 0) {
-                final increasePercent =
-                    ((latestUnits - previousUnits) / previousUnits) * 100;
-                final hasSpike =
-                    increasePercent >= 35 &&
-                    (latestUnits - previousUnits) >= 25;
+                final latestUnits =
+                    (latest.electricityCurrReading! -
+                            latest.electricityPrevReading!)
+                        .round();
+                final previousUnits =
+                    (previous.electricityCurrReading! -
+                            previous.electricityPrevReading!)
+                        .round();
 
-                if (hasSpike) {
-                  await notificationService.scheduleUtilityUsageAnomalyReminder(
-                    occupancyId: widget.occupancyId,
-                    tenantName: createdBill.tenantName ?? 'Tenant',
-                    roomNumber: widget.roomNumber,
-                    currentUnits: latestUnits,
-                    previousUnits: previousUnits,
-                    increasePercent: increasePercent,
-                    notificationHour: notificationSettings.notificationHour,
-                  );
+                if (latestUnits > 0 && previousUnits > 0) {
+                  final increasePercent =
+                      ((latestUnits - previousUnits) / previousUnits) * 100;
+                  final hasSpike =
+                      increasePercent >= 35 &&
+                      (latestUnits - previousUnits) >= 25;
+
+                  if (hasSpike) {
+                    await notificationService
+                        .scheduleUtilityUsageAnomalyReminder(
+                          occupancyId: widget.occupancyId,
+                          tenantName: createdBill.tenantName ?? 'Tenant',
+                          roomNumber: widget.roomNumber,
+                          currentUnits: latestUnits,
+                          previousUnits: previousUnits,
+                          increasePercent: increasePercent,
+                          notificationHour:
+                              notificationSettings.notificationHour,
+                        );
+                  }
                 }
               }
             }
           }
+        } catch (error) {
+          debugPrint(
+            'CreateBillSheet notification side effect failed after '
+            'bill was saved: $error',
+          );
         }
       }
     } catch (e) {
@@ -1095,10 +1131,15 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              AppLocalizations.of(context)!.meterTrackingExplanation,
-                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: Theme.of(context).colorScheme.onSurfaceVariant,
-                              ),
+                              AppLocalizations.of(
+                                context,
+                              )!.meterTrackingExplanation,
+                              style: Theme.of(context).textTheme.bodySmall
+                                  ?.copyWith(
+                                    color: Theme.of(
+                                      context,
+                                    ).colorScheme.onSurfaceVariant,
+                                  ),
                             ),
                             const SizedBox(height: 16),
                             // Meter reading inputs
@@ -1281,9 +1322,9 @@ class _CreateBillSheetState extends ConsumerState<CreateBillSheet> {
                                 decoration: BoxDecoration(
                                   color: _meterPhoto != null
                                       ? null
-                                      : Theme.of(context)
-                                          .colorScheme
-                                          .surfaceContainerHighest,
+                                      : Theme.of(
+                                          context,
+                                        ).colorScheme.surfaceContainerHighest,
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
                                     color: _meterPhoto != null

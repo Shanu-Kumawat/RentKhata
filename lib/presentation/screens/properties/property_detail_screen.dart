@@ -23,7 +23,8 @@ class PropertyDetailScreen extends ConsumerStatefulWidget {
   const PropertyDetailScreen({super.key, required this.propertyId});
 
   @override
-  ConsumerState<PropertyDetailScreen> createState() => _PropertyDetailScreenState();
+  ConsumerState<PropertyDetailScreen> createState() =>
+      _PropertyDetailScreenState();
 }
 
 class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
@@ -32,7 +33,12 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
   @override
   Widget build(BuildContext context) {
     final propertyAsync = ref.watch(propertyProvider(widget.propertyId));
-    final roomsAsync = ref.watch(roomsForPropertyStreamProvider(widget.propertyId, includeArchived: _showArchived));
+    final roomsAsync = ref.watch(
+      roomsForPropertyStreamProvider(
+        widget.propertyId,
+        includeArchived: _showArchived,
+      ),
+    );
 
     return propertyAsync.when(
       data: (property) {
@@ -54,7 +60,10 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                 if (property.isArchived)
                   Container(
                     margin: const EdgeInsets.only(left: 8),
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.errorContainer,
                       borderRadius: BorderRadius.circular(12),
@@ -91,9 +100,17 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                     value: 'toggle_archived_rooms',
                     child: Row(
                       children: [
-                        Icon(_showArchived ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                        Icon(
+                          _showArchived
+                              ? Icons.visibility_off_outlined
+                              : Icons.visibility_outlined,
+                        ),
                         const SizedBox(width: 8),
-                        Text(_showArchived ? AppLocalizations.of(context)!.hideArchived : AppLocalizations.of(context)!.showArchived),
+                        Text(
+                          _showArchived
+                              ? AppLocalizations.of(context)!.hideArchived
+                              : AppLocalizations.of(context)!.showArchived,
+                        ),
                       ],
                     ),
                   ),
@@ -101,9 +118,17 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                     value: 'archive',
                     child: Row(
                       children: [
-                        Icon(property.isArchived ? Icons.unarchive_outlined : Icons.archive_outlined),
+                        Icon(
+                          property.isArchived
+                              ? Icons.unarchive_outlined
+                              : Icons.archive_outlined,
+                        ),
                         const SizedBox(width: 8),
-                        Text(property.isArchived ? AppLocalizations.of(context)!.unarchiveProperty : AppLocalizations.of(context)!.archiveProperty),
+                        Text(
+                          property.isArchived
+                              ? AppLocalizations.of(context)!.unarchiveProperty
+                              : AppLocalizations.of(context)!.archiveProperty,
+                        ),
                       ],
                     ),
                   ),
@@ -137,14 +162,18 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
                       : _buildRoomsList(context, rooms),
                   loading: () =>
                       const Center(child: CircularProgressIndicator()),
-                  error: (e, s) => Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+                  error: (e, s) => Center(
+                    child: Text(
+                      '${AppLocalizations.of(context)!.errorPrefix}$e',
+                    ),
+                  ),
                 ),
               ),
             ],
           ),
           floatingActionButton: (roomsAsync.value?.isNotEmpty == true)
               ? FloatingActionButton.extended(
-                  heroTag: 'fab_property_detail_${property.id}',
+                  heroTag: null,
                   onPressed: () => _showAddRoom(context, property),
                   icon: const Icon(Icons.add),
                   label: Text(AppLocalizations.of(context)!.addRoom),
@@ -180,9 +209,9 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
               const SizedBox(height: 24),
               Text(
                     AppLocalizations.of(context)!.noRoomsYet,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   )
                   .animate()
                   .fadeIn(delay: 200.ms)
@@ -246,7 +275,10 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 24.0,
+        ),
         title: Text(AppLocalizations.of(context)!.deletePropertyTitle),
         content: Text(
           AppLocalizations.of(context)!.confirmDeleteProperty(property.name),
@@ -295,7 +327,11 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
     );
   }
 
-  Future<void> _toggleArchive(BuildContext context, WidgetRef ref, Property property) async {
+  Future<void> _toggleArchive(
+    BuildContext context,
+    WidgetRef ref,
+    Property property,
+  ) async {
     final repo = ref.read(propertyRepositoryProvider);
     final newState = !property.isArchived;
     try {
@@ -303,7 +339,11 @@ class _PropertyDetailScreenState extends ConsumerState<PropertyDetailScreen> {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(newState ? AppLocalizations.of(context)!.archiveProperty : AppLocalizations.of(context)!.unarchiveProperty),
+            content: Text(
+              newState
+                  ? AppLocalizations.of(context)!.archiveProperty
+                  : AppLocalizations.of(context)!.unarchiveProperty,
+            ),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -503,23 +543,33 @@ class _RoomCard extends StatelessWidget {
                         children: [
                           Text(
                             AppLocalizations.of(context)!.vacant,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: Theme.of(context).colorScheme.onSurfaceVariant,
-                            ),
+                            style: Theme.of(context).textTheme.bodySmall
+                                ?.copyWith(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onSurfaceVariant,
+                                ),
                           ),
                           if (room.isArchived) ...[
                             const SizedBox(width: 8),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
                               decoration: BoxDecoration(
-                                color: Theme.of(context).colorScheme.errorContainer,
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.errorContainer,
                                 borderRadius: BorderRadius.circular(4),
                               ),
                               child: Text(
                                 AppLocalizations.of(context)!.archivedBadge,
                                 style: TextStyle(
                                   fontSize: 10,
-                                  color: Theme.of(context).colorScheme.onErrorContainer,
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.onErrorContainer,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),

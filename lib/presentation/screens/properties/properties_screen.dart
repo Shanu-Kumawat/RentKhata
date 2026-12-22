@@ -24,7 +24,9 @@ class _PropertiesScreenState extends ConsumerState<PropertiesScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final propertiesAsync = ref.watch(propertiesStreamProvider(includeArchived: _showArchived));
+    final propertiesAsync = ref.watch(
+      propertiesStreamProvider(includeArchived: _showArchived),
+    );
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -44,7 +46,11 @@ class _PropertiesScreenState extends ConsumerState<PropertiesScreen> {
                 value: 'toggle_archived',
                 child: Row(
                   children: [
-                    Icon(_showArchived ? Icons.visibility_off_outlined : Icons.visibility_outlined),
+                    Icon(
+                      _showArchived
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
+                    ),
                     const SizedBox(width: 8),
                     Text(_showArchived ? l10n.hideArchived : l10n.showArchived),
                   ],
@@ -77,7 +83,7 @@ class _PropertiesScreenState extends ConsumerState<PropertiesScreen> {
       ),
       floatingActionButton: (propertiesAsync.value?.isNotEmpty == true)
           ? FloatingActionButton.extended(
-              heroTag: 'fab_properties',
+              heroTag: null,
               onPressed: () => context.push('/properties/add'),
               icon: const Icon(Icons.add),
               label: Text(AppLocalizations.of(context)!.addProperty),
@@ -232,10 +238,7 @@ class _PropertyCard extends StatelessWidget {
                   ],
                 ),
               ),
-              Icon(
-                Icons.chevron_right,
-                color: context.textMuted,
-              ),
+              Icon(Icons.chevron_right, color: context.textMuted),
             ],
           ),
         ),

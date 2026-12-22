@@ -62,8 +62,10 @@ class NotificationSettingsState {
     NotificationType.depositSettlementDue: 3,
   };
 
-  bool isEnabled(NotificationType type) => enabledSettings[type] ?? _defaultEnabled[type] ?? true;
-  int getDaysBefore(NotificationType type) => daysBeforeSettings[type] ?? _defaultDaysBefore[type] ?? 3;
+  bool isEnabled(NotificationType type) =>
+      enabledSettings[type] ?? _defaultEnabled[type] ?? true;
+  int getDaysBefore(NotificationType type) =>
+      daysBeforeSettings[type] ?? _defaultDaysBefore[type] ?? 3;
 }
 
 /// Provider for managing notification settings
@@ -146,24 +148,27 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
 
   Future<void> setDaysBefore(NotificationType type, int days) async {
     final db = _db;
-    if (db == null) return;
+    if (db == null || !ref.mounted) return;
 
     // Update local state optimistically
     final newDays = Map<NotificationType, int>.from(state.daysBeforeSettings);
     newDays[type] = days;
+    final enabled = state.isEnabled(type);
+    final hour = state.notificationHour;
     state = state.copyWith(daysBeforeSettings: newDays);
 
     // Persist to database
-    await _upsertSetting(
+    await _upsertSettingWithHour(
       type,
-      enabled: state.isEnabled(type),
+      enabled: enabled,
       daysBefore: _normalizeDaysForType(type, days),
+      notificationHour: hour,
     );
   }
 
   Future<void> setNotificationHour(int hour) async {
     final db = _db;
-    if (db == null) return;
+    if (db == null || !ref.mounted) return;
 
     state = state.copyWith(notificationHour: hour);
 
@@ -171,19 +176,6 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
     await db
         .update(db.notificationSettings)
         .write(NotificationSettingsCompanion(notificationHour: Value(hour)));
-  }
-
-  Future<void> _upsertSetting(
-    NotificationType type, {
-    required bool enabled,
-    required int daysBefore,
-  }) async {
-    await _upsertSettingWithHour(
-      type,
-      enabled: enabled,
-      daysBefore: daysBefore,
-      notificationHour: state.notificationHour,
-    );
   }
 
   Future<void> _upsertSettingWithHour(
@@ -229,7 +221,7 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
     required int notificationHour,
   }) async {
     final db = _db;
-    if (db == null) return;
+    if (db == null || !ref.mounted) return;
 
     state = state.copyWith(
       enabledSettings: enabledSettings,
@@ -239,10 +231,19 @@ class NotificationSettingsNotifier extends _$NotificationSettingsNotifier {
 
     // Persist all settings
     for (final type in NotificationType.values) {
-      await _upsertSetting(
+      await _upsertSettingWithHour(
         type,
-        enabled: enabledSettings[type] ?? NotificationSettingsState._defaultEnabled[type] ?? true,
-        daysBefore: _normalizeDaysForType(type, daysBeforeSettings[type] ?? NotificationSettingsState._defaultDaysBefore[type] ?? 3),
+        enabled:
+            enabledSettings[type] ??
+            NotificationSettingsState._defaultEnabled[type] ??
+            true,
+        daysBefore: _normalizeDaysForType(
+          type,
+          daysBeforeSettings[type] ??
+              NotificationSettingsState._defaultDaysBefore[type] ??
+              3,
+        ),
+        notificationHour: notificationHour,
       );
     }
   }

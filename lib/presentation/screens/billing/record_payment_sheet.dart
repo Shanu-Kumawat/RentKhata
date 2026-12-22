@@ -70,6 +70,76 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
     }
   }
 
+  /// Updates local notifications after a payment is committed.
+  ///
+  /// Notification scheduling is a best-effort side effect: a platform
+  /// notification failure (e.g. invalid icon or revoked permission) must never
+  /// leave the sheet open or hide the receipt after the DB write succeeded.
+  Future<void> _syncPaymentNotificationSideEffects({
+    required Bill updatedBill,
+    required double amount,
+  }) async {
+    try {
+      final notificationService = LocalNotificationService();
+      final notificationSettings = ref.read(notificationSettingsProvider);
+
+      await notificationService.showPaymentRecordedConfirmation(
+        roomNumber: updatedBill.roomNumber ?? widget.bill.roomNumber ?? 'Room',
+        tenantName:
+            updatedBill.tenantName ?? widget.bill.tenantName ?? 'Tenant',
+        amount: amount,
+        isFullyPaid: updatedBill.isFullyPaid,
+      );
+
+      if (updatedBill.isFullyPaid) {
+        await notificationService.cancelBillNotifications(updatedBill.id);
+        await notificationService.cancelOverdueEscalation(updatedBill.id);
+        return;
+      }
+
+      final pauseEnabled = notificationSettings.isEnabled(
+        NotificationType.partialPaymentPause,
+      );
+      final paidRatio = updatedBill.amount > 0
+          ? updatedBill.paidAmount / updatedBill.amount
+          : 0.0;
+
+      if (pauseEnabled && paidRatio >= 0.5) {
+        await notificationService.cancelOverdueEscalation(updatedBill.id);
+        await notificationService.showPartialPaymentPauseNotice(
+          roomNumber:
+              updatedBill.roomNumber ?? widget.bill.roomNumber ?? 'Room',
+          tenantName:
+              updatedBill.tenantName ?? widget.bill.tenantName ?? 'Tenant',
+          paidRatio: paidRatio,
+        );
+        return;
+      }
+
+      final overdueDays = <int>{
+        if (notificationSettings.isEnabled(NotificationType.overdue1Day)) 1,
+        if (notificationSettings.isEnabled(NotificationType.overdue3Days)) 3,
+        if (notificationSettings.isEnabled(NotificationType.overdue7Days)) 7,
+        if (notificationSettings.isEnabled(NotificationType.overdue14Days)) 14,
+      };
+
+      if (overdueDays.isNotEmpty) {
+        await notificationService.scheduleOverdueEscalation(
+          bill: updatedBill,
+          escalationDays: overdueDays,
+          notificationHour: notificationSettings.notificationHour,
+          pauseOnPartialPayment: pauseEnabled,
+          partialPaymentThresholdRatio: 0.5,
+        );
+      }
+    } catch (error) {
+      debugPrint(
+        'RecordPaymentSheet notification side effect failed after '
+        'payment was saved: $error',
+      );
+    }
+  }
+
   Future<void> _recordPayment() async {
     if (!_formKey.currentState!.validate()) return;
 
@@ -103,10 +173,19 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
         // Log custom analytics event
         ref.read(analyticsServiceProvider).logPaymentRecorded();
 
-        // Update Review Service Action Count
-        final reviewService = ref.read(reviewServiceProvider);
-        await reviewService.recordAction();
-        final shouldShowReview = await reviewService.shouldShowReviewPrompt();
+        // Update Review Service Action Count. Review prompts are optional side
+        // effects and must not block closing the sheet after the DB write.
+        var shouldShowReview = false;
+        try {
+          final reviewService = ref.read(reviewServiceProvider);
+          await reviewService.recordAction();
+          shouldShowReview = await reviewService.shouldShowReviewPrompt();
+        } catch (error) {
+          debugPrint(
+            'RecordPaymentSheet review side effect failed after '
+            'payment was saved: $error',
+          );
+        }
 
         // Invalidate providers to refresh UI
         ref.invalidate(billsForOccupancyProvider(widget.bill.occupancyId));
@@ -126,13 +205,15 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
         // may have set overdue/sent etc.) — refetch instead of guessing
         // client-side from the sheet-open snapshot.
         final savedBill = await repo.getBillById(widget.bill.id);
-        final updatedBill = savedBill ?? widget.bill.copyWith(
-          paidAmount: widget.bill.paidAmount + amount,
-          pendingAmount: widget.bill.pendingAmount - amount,
-          status: (widget.bill.pendingAmount - amount) <= 0
-              ? BillStatus.paid
-              : BillStatus.partial,
-        );
+        final updatedBill =
+            savedBill ??
+            widget.bill.copyWith(
+              paidAmount: widget.bill.paidAmount + amount,
+              pendingAmount: widget.bill.pendingAmount - amount,
+              status: (widget.bill.pendingAmount - amount) <= 0
+                  ? BillStatus.paid
+                  : BillStatus.partial,
+            );
 
         // Create a payment object for the receipt
         final payment = Payment(
@@ -144,72 +225,17 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
           paymentDate: _paymentDate,
         );
 
-        final notificationService = LocalNotificationService();
-        final notificationSettings = ref.read(
-          notificationSettingsProvider,
-        );
-
-        await notificationService.showPaymentRecordedConfirmation(
-          roomNumber:
-              updatedBill.roomNumber ?? widget.bill.roomNumber ?? 'Room',
-          tenantName:
-              updatedBill.tenantName ?? widget.bill.tenantName ?? 'Tenant',
+        await _syncPaymentNotificationSideEffects(
+          updatedBill: updatedBill,
           amount: amount,
-          isFullyPaid: updatedBill.isFullyPaid,
         );
-
-        if (updatedBill.isFullyPaid) {
-          await notificationService.cancelBillNotifications(updatedBill.id);
-          await notificationService.cancelOverdueEscalation(updatedBill.id);
-        } else {
-          final pauseEnabled = notificationSettings.isEnabled(
-            NotificationType.partialPaymentPause,
-          );
-          final paidRatio = updatedBill.amount > 0
-              ? updatedBill.paidAmount / updatedBill.amount
-              : 0.0;
-
-          if (pauseEnabled && paidRatio >= 0.5) {
-            await notificationService.cancelOverdueEscalation(updatedBill.id);
-            await notificationService.showPartialPaymentPauseNotice(
-              roomNumber:
-                  updatedBill.roomNumber ?? widget.bill.roomNumber ?? 'Room',
-              tenantName:
-                  updatedBill.tenantName ?? widget.bill.tenantName ?? 'Tenant',
-              paidRatio: paidRatio,
-            );
-          } else {
-            final overdueDays = <int>{
-              if (notificationSettings.isEnabled(NotificationType.overdue1Day))
-                1,
-              if (notificationSettings.isEnabled(NotificationType.overdue3Days))
-                3,
-              if (notificationSettings.isEnabled(NotificationType.overdue7Days))
-                7,
-              if (notificationSettings.isEnabled(
-                NotificationType.overdue14Days,
-              ))
-                14,
-            };
-
-            if (overdueDays.isNotEmpty) {
-              await notificationService.scheduleOverdueEscalation(
-                bill: updatedBill,
-                escalationDays: overdueDays,
-                notificationHour: notificationSettings.notificationHour,
-                pauseOnPartialPayment: pauseEnabled,
-                partialPaymentThresholdRatio: 0.5,
-              );
-            }
-          }
-        }
 
         if (!mounted) return;
         final parentContext = Navigator.of(context).context;
-        
+
         // Show celebratory confetti!
         CelebrationOverlay.show(context);
-        
+
         Navigator.pop(context);
 
         if (!parentContext.mounted) return;
@@ -382,7 +408,10 @@ class _RecordPaymentSheetState extends ConsumerState<RecordPaymentSheet> {
                             ),
                           ),
                         ),
-                        validator: (v) => validatePositiveNumber(v, AppLocalizations.of(context)!),
+                        validator: (v) => validatePositiveNumber(
+                          v,
+                          AppLocalizations.of(context)!,
+                        ),
                       ),
                     ),
                     // "Full Amount" Chip

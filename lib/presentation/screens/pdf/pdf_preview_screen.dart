@@ -1,11 +1,13 @@
 library;
 
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path/path.dart' as p;
+import 'package:pdf/pdf.dart';
 import 'package:phosphoricons_flutter/phosphoricons_flutter.dart';
 import 'package:printing/printing.dart';
 import 'package:rent_khata/l10n/app_localizations.dart';
@@ -17,6 +19,23 @@ import '../../../core/theme/app_colors.dart';
 import '../../widgets/share_bottom_sheet.dart';
 import '../billing/widgets/upi_setup_tip_sheet.dart';
 import '../../../services/share_service.dart';
+
+/// Rasterized page payload displayed inside [PdfPreviewScreen].
+class PdfPreviewRenderedPage {
+  final Uint8List pngBytes;
+  final int width;
+  final int height;
+
+  const PdfPreviewRenderedPage({
+    required this.pngBytes,
+    required this.width,
+    required this.height,
+  });
+}
+
+/// Callback signature for rasterizing PDF bytes into PNG pages.
+typedef PdfRasterLoader =
+    Stream<PdfPreviewRenderedPage> Function(Uint8List pdfBytes, double dpi);
 
 /// Unified in-app PDF preview with share, save, and optional first-time UPI QR tip.
 class PdfPreviewScreen extends ConsumerStatefulWidget {
@@ -32,6 +51,15 @@ class PdfPreviewScreen extends ConsumerStatefulWidget {
   /// first-time invoice tip banner; regenerates the PDF in place with QR.
   final Future<File> Function(String newUpiId)? onRegenerateWithUpi;
 
+  /// Optional test hook overriding reading bytes from [pdfFile] so widget tests
+  /// under FakeAsync don't block on real async file I/O.
+  @visibleForTesting
+  final Future<Uint8List> Function()? bytesLoaderOverride;
+
+  /// Optional test hook overriding native `Printing.raster` page rendering.
+  @visibleForTesting
+  final PdfRasterLoader? rasterLoaderOverride;
+
   const PdfPreviewScreen({
     super.key,
     required this.pdfFile,
@@ -42,6 +70,8 @@ class PdfPreviewScreen extends ConsumerStatefulWidget {
     this.shareContentType,
     this.onShareAsMessage,
     this.onRegenerateWithUpi,
+    this.bytesLoaderOverride,
+    this.rasterLoaderOverride,
   });
 
   @override
@@ -62,7 +92,8 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
   void initState() {
     super.initState();
     _currentPdfFile = widget.pdfFile;
-    _bytesFuture = _currentPdfFile.readAsBytes();
+    _bytesFuture =
+        widget.bytesLoaderOverride?.call() ?? _currentPdfFile.readAsBytes();
     _checkUpiTipEligibility();
   }
 
@@ -77,7 +108,8 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
     if (hasSeen || !mounted) return;
 
     final landlord = await ref.read(landlordProvider.future);
-    final hasUpi = landlord?.upiId != null && landlord!.upiId!.trim().isNotEmpty;
+    final hasUpi =
+        landlord?.upiId != null && landlord!.upiId!.trim().isNotEmpty;
     if (!hasUpi && mounted) {
       setState(() => _showUpiTip = true);
     }
@@ -149,9 +181,7 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
     showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (context) => const Center(
-        child: CircularProgressIndicator(),
-      ),
+      builder: (context) => const Center(child: CircularProgressIndicator()),
     );
 
     try {
@@ -233,7 +263,7 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
     await _withLoading(() async {
       try {
         final bytes = await _currentPdfFile.readAsBytes();
-        
+
         // Let user choose directory & filename via native picker (SAF on Android, Files app on iOS)
         final outputUri = await FilePicker.saveFile(
           dialogTitle: l10n.save,
@@ -257,13 +287,19 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
 
             final dirPath = p.dirname(displayPath);
             if (dirPath != '.') {
-              folderName = _folderLabelFromName(p.basename(dirPath), l10n.downloadsFolder);
+              folderName = _folderLabelFromName(
+                p.basename(dirPath),
+                l10n.downloadsFolder,
+              );
             } else {
               folderName = 'Storage';
             }
           } else {
             final targetFile = File(outputUri.toFilePath());
-            folderName = _folderLabelFromName(p.basename(targetFile.parent.path), l10n.downloadsFolder);
+            folderName = _folderLabelFromName(
+              p.basename(targetFile.parent.path),
+              l10n.downloadsFolder,
+            );
             displayPath = _getDisplayPath(targetFile.path);
           }
 
@@ -307,16 +343,10 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
 
           final bytes = snapshot.data!;
 
-          return PdfPreview(
+          return _SafePdfDocumentViewer(
             key: ValueKey(_pdfRevision),
-            build: (format) async => bytes,
-            canChangePageFormat: false,
-            canChangeOrientation: false,
-            canDebug: false,
-            pdfFileName: widget.suggestedFileName,
-            allowPrinting: false,
-            allowSharing: false,
-            useActions: false, // Disable default FAB to prevent Hero tag collisions
+            bytes: bytes,
+            rasterLoaderOverride: widget.rasterLoaderOverride,
           );
         },
       ),
@@ -401,11 +431,7 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
                 borderRadius: BorderRadius.circular(12),
                 child: Padding(
                   padding: const EdgeInsets.all(4),
-                  child: Icon(
-                    Icons.close,
-                    size: 16,
-                    color: context.textMuted,
-                  ),
+                  child: Icon(Icons.close, size: 16, color: context.textMuted),
                 ),
               ),
             ],
@@ -464,19 +490,240 @@ class _PdfPreviewScreenState extends ConsumerState<PdfPreviewScreen> {
       ),
     );
   }
+
   String _getDisplayPath(String path) {
     var display = path;
     const prefix = '/storage/emulated/0/';
     if (display.startsWith(prefix)) {
       display = display.substring(prefix.length);
     }
-    
+
     // Strip Android/data/com.example/files/ prefix
     final appDataRegex = RegExp(r'^Android/data/[^/]+/files/');
     display = display.replaceFirst(appDataRegex, '');
-    
+
     return display;
   }
+}
+
+/// Crash-safe PDF page raster viewer that replaces `printing`'s `PdfPreview`.
+///
+/// `printing` 5.15.0's `PdfPreviewRaster._raster()` throws a fatal `RangeError`
+/// (`pages[pageNum] = ...` on a cleared list) when the widget is disposed or
+/// rebuilt while `await page.toPng()` is in flight, and restarts rasterization
+/// on every unrelated parent rebuild. This viewer rasters once per document
+/// revision and re-checks `mounted` + a generation token after every `await`.
+class _SafePdfDocumentViewer extends StatefulWidget {
+  final Uint8List bytes;
+  final PdfRasterLoader? rasterLoaderOverride;
+
+  const _SafePdfDocumentViewer({
+    super.key,
+    required this.bytes,
+    this.rasterLoaderOverride,
+  });
+
+  @override
+  State<_SafePdfDocumentViewer> createState() => _SafePdfDocumentViewerState();
+}
+
+class _SafePdfDocumentViewerState extends State<_SafePdfDocumentViewer> {
+  final List<_RenderedPdfPage> _pages = [];
+  StreamSubscription<PdfPreviewRenderedPage>? _rasterSub;
+  bool _hasStartedRaster = false;
+  bool _isLoading = true;
+  Object? _error;
+  int _generation = 0;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_hasStartedRaster) {
+      _hasStartedRaster = true;
+      _startRaster(_computeTargetDpi(context));
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant _SafePdfDocumentViewer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.bytes, widget.bytes)) {
+      _startRaster(_computeTargetDpi(context));
+    }
+  }
+
+  @override
+  void dispose() {
+    // Invalidate and cancel any in-flight raster stream before evicting images.
+    _generation++;
+    unawaited(_rasterSub?.cancel());
+    _rasterSub = null;
+    _evictAndClearPages();
+    super.dispose();
+  }
+
+  double _computeTargetDpi(BuildContext context) {
+    final mq = MediaQuery.of(context);
+    final availableWidth = (mq.size.width - 32).clamp(240.0, 900.0);
+    final dpr = mq.devicePixelRatio.clamp(1.0, 3.0);
+    final rawDpi =
+        (availableWidth * dpr) / PdfPageFormat.a4.width * PdfPageFormat.inch;
+    return rawDpi.clamp(96.0, 220.0);
+  }
+
+  void _evictAndClearPages() {
+    for (final page in _pages) {
+      page.image.evict();
+    }
+    _pages.clear();
+  }
+
+  Stream<PdfPreviewRenderedPage> _defaultRasterStream(
+    Uint8List pdfBytes,
+    double dpi,
+  ) async* {
+    await for (final raster in Printing.raster(pdfBytes, dpi: dpi)) {
+      final pngBytes = await raster.toPng();
+      yield PdfPreviewRenderedPage(
+        pngBytes: pngBytes,
+        width: raster.width,
+        height: raster.height,
+      );
+    }
+  }
+
+  void _startRaster(double dpi) {
+    final token = ++_generation;
+    unawaited(_rasterSub?.cancel());
+    _rasterSub = null;
+    _evictAndClearPages();
+    if (mounted) {
+      setState(() {
+        _isLoading = true;
+        _error = null;
+      });
+    }
+
+    final loader = widget.rasterLoaderOverride ?? _defaultRasterStream;
+    _rasterSub = loader(widget.bytes, dpi).listen(
+      (page) {
+        if (!mounted || token != _generation) return;
+        setState(() {
+          _pages.add(
+            _RenderedPdfPage(
+              image: MemoryImage(page.pngBytes),
+              width: page.width,
+              height: page.height,
+            ),
+          );
+          _isLoading = false;
+        });
+      },
+      onError: (Object error, StackTrace stack) {
+        debugPrint('PdfPreviewScreen raster failed: $error');
+        if (!mounted || token != _generation) return;
+        setState(() {
+          _error = error;
+          _isLoading = false;
+        });
+      },
+      onDone: () {
+        if (!mounted || token != _generation) return;
+        setState(() => _isLoading = false);
+      },
+      cancelOnError: true,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
+    if (_error != null) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(
+            AppLocalizations.of(context)!.unableToLoadPdfPreview,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (_isLoading && _pages.isEmpty) {
+      return const Center(child: CircularProgressIndicator());
+    }
+
+    if (_pages.isEmpty) {
+      return Center(
+        child: Text(AppLocalizations.of(context)!.unableToLoadPdfPreview),
+      );
+    }
+
+    return Container(
+      color: theme.colorScheme.surfaceContainerLow,
+      child: InteractiveViewer(
+        minScale: 1.0,
+        maxScale: 4.0,
+        child: ListView.separated(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          itemCount: _pages.length,
+          separatorBuilder: (_, __) => const SizedBox(height: 16),
+          itemBuilder: (context, index) {
+            final page = _pages[index];
+            final aspectRatio = page.height > 0
+                ? page.width / page.height
+                : PdfPageFormat.a4.width / PdfPageFormat.a4.height;
+            return Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.12),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: AspectRatio(
+                      aspectRatio: aspectRatio,
+                      child: Image(
+                        image: page.image,
+                        fit: BoxFit.contain,
+                        gaplessPlayback: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class _RenderedPdfPage {
+  final MemoryImage image;
+  final int width;
+  final int height;
+
+  const _RenderedPdfPage({
+    required this.image,
+    required this.width,
+    required this.height,
+  });
 }
 
 void _showSuccessToast(
@@ -601,7 +848,9 @@ class _AnimatedToastState extends State<_AnimatedToast>
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          AppLocalizations.of(context)!.savedToFolder(widget.folderName),
+                          AppLocalizations.of(
+                            context,
+                          )!.savedToFolder(widget.folderName),
                           style: const TextStyle(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,

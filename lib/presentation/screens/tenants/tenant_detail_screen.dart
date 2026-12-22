@@ -119,9 +119,17 @@ class _TenantDetailContent extends ConsumerWidget {
                 value: 'archive',
                 child: Row(
                   children: [
-                    Icon(tenant.isArchived ? Icons.unarchive_outlined : Icons.archive_outlined),
+                    Icon(
+                      tenant.isArchived
+                          ? Icons.unarchive_outlined
+                          : Icons.archive_outlined,
+                    ),
                     const SizedBox(width: 8),
-                    Text(tenant.isArchived ? AppLocalizations.of(context)!.unarchiveTenant : AppLocalizations.of(context)!.archiveTenant),
+                    Text(
+                      tenant.isArchived
+                          ? AppLocalizations.of(context)!.unarchiveTenant
+                          : AppLocalizations.of(context)!.archiveTenant,
+                    ),
                   ],
                 ),
               ),
@@ -407,7 +415,7 @@ class _TenantDetailContent extends ConsumerWidget {
       // Move In Again FAB for past tenants
       floatingActionButton: !tenant.isCurrentlyOccupying
           ? FloatingActionButton.extended(
-              heroTag: 'fab_tenant_detail_${tenant.id}',
+              heroTag: null,
               onPressed: () => _showMoveInAgainSheet(context),
               icon: const Icon(Icons.home_outlined),
               label: Text(AppLocalizations.of(context)!.moveInAgainBtn),
@@ -493,7 +501,9 @@ class _TenantDetailContent extends ConsumerWidget {
   void _showMoveInAgainSheet(BuildContext context) {
     // Navigate to room selection for move-in
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(AppLocalizations.of(context)!.selectRoomToMoveInHint)),
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.selectRoomToMoveInHint),
+      ),
     );
     context.push('/rooms');
   }
@@ -502,7 +512,10 @@ class _TenantDetailContent extends ConsumerWidget {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 24.0,
+        ),
         title: Text(AppLocalizations.of(context)!.deleteTenantTitle),
         content: Text(
           'Are you sure you want to delete ${tenant.name}? This action cannot be undone.',
@@ -516,12 +529,18 @@ class _TenantDetailContent extends ConsumerWidget {
             onPressed: () async {
               Navigator.pop(ctx);
               try {
-                await ref.read(tenantRepositoryProvider).deleteTenant(tenant.id);
+                await ref
+                    .read(tenantRepositoryProvider)
+                    .deleteTenant(tenant.id);
                 if (context.mounted) {
                   context.pop();
-                  ScaffoldMessenger.of(
-                    context,
-                  ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.tenantDeletedSuccess)));
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        AppLocalizations.of(context)!.tenantDeletedSuccess,
+                      ),
+                    ),
+                  );
                 }
               } catch (e) {
                 if (context.mounted) {
@@ -553,7 +572,11 @@ class _TenantDetailContent extends ConsumerWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(newState ? AppLocalizations.of(context)!.archiveTenant : AppLocalizations.of(context)!.unarchiveTenant),
+            content: Text(
+              newState
+                  ? AppLocalizations.of(context)!.archiveTenant
+                  : AppLocalizations.of(context)!.unarchiveTenant,
+            ),
             behavior: SnackBarBehavior.floating,
           ),
         );
@@ -938,16 +961,20 @@ class _FullscreenImageViewer extends StatelessWidget {
         );
       } else {
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.imageFileNotFound)));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.imageFileNotFound),
+            ),
+          );
         }
       }
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('${AppLocalizations.of(context)!.errorPrefix}$e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+          ),
+        );
       }
     }
   }
@@ -1102,7 +1129,9 @@ class _OccupancyHistorySection extends StatelessWidget {
           error: (e, _) => Card(
             child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+              child: Center(
+                child: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+              ),
             ),
           ),
         ),
@@ -1343,7 +1372,9 @@ class _FamilyMembersSection extends ConsumerWidget {
                     OutlinedButton.icon(
                       onPressed: () => _showAddFamilyMember(context, ref),
                       icon: const Icon(Icons.add),
-                      label: Text(AppLocalizations.of(context)!.addFamilyMemberTitle),
+                      label: Text(
+                        AppLocalizations.of(context)!.addFamilyMemberTitle,
+                      ),
                     )
                   else
                     Text(
@@ -1356,7 +1387,9 @@ class _FamilyMembersSection extends ConsumerWidget {
                 ],
               ),
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+              error: (e, _) => Center(
+                child: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+              ),
             ),
           ),
         ],
@@ -1372,7 +1405,10 @@ class _FamilyMembersSection extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 24.0,
+        ),
         title: Text(AppLocalizations.of(context)!.deleteFamilyMemberTitle),
         content: Text(AppLocalizations.of(context)!.actionCannotBeUndone),
         actions: [
@@ -1392,9 +1428,13 @@ class _FamilyMembersSection extends ConsumerWidget {
       final db = ref.read(appDatabaseProvider);
       await db.tenantDao.deleteFamilyMember(memberId);
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.familyMemberDeletedSuccess)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.familyMemberDeletedSuccess,
+            ),
+          ),
+        );
       }
     }
   }
@@ -1446,24 +1486,38 @@ class _FamilyMembersSection extends ConsumerWidget {
                     child: DropdownButtonFormField<String>(
                       isExpanded: true,
                       decoration: InputDecoration(
-                        labelText: AppLocalizations.of(context)!.relationshipRequiredLabel,
+                        labelText: AppLocalizations.of(
+                          context,
+                        )!.relationshipRequiredLabel,
                       ),
                       initialValue: selectedRelationship,
                       items: [
                         DropdownMenuItem(
                           value: 'spouse',
-                          child: Text(AppLocalizations.of(context)!.spouseLabel),
+                          child: Text(
+                            AppLocalizations.of(context)!.spouseLabel,
+                          ),
                         ),
-                        DropdownMenuItem(value: 'child', child: Text(AppLocalizations.of(context)!.childLabel)),
+                        DropdownMenuItem(
+                          value: 'child',
+                          child: Text(AppLocalizations.of(context)!.childLabel),
+                        ),
                         DropdownMenuItem(
                           value: 'parent',
-                          child: Text(AppLocalizations.of(context)!.parentLabel),
+                          child: Text(
+                            AppLocalizations.of(context)!.parentLabel,
+                          ),
                         ),
                         DropdownMenuItem(
                           value: 'sibling',
-                          child: Text(AppLocalizations.of(context)!.siblingLabel),
+                          child: Text(
+                            AppLocalizations.of(context)!.siblingLabel,
+                          ),
                         ),
-                        DropdownMenuItem(value: 'other', child: Text(AppLocalizations.of(context)!.otherLabel)),
+                        DropdownMenuItem(
+                          value: 'other',
+                          child: Text(AppLocalizations.of(context)!.otherLabel),
+                        ),
                       ],
                       onChanged: (value) =>
                           setState(() => selectedRelationship = value),
@@ -1478,7 +1532,8 @@ class _FamilyMembersSection extends ConsumerWidget {
                     child: TextFormField(
                       controller: ageController,
                       decoration: InputDecoration(
-labelText: AppLocalizations.of(context)!.ageLabel),
+                        labelText: AppLocalizations.of(context)!.ageLabel,
+                      ),
                       keyboardType: TextInputType.number,
                     ),
                   ),
@@ -1487,15 +1542,24 @@ labelText: AppLocalizations.of(context)!.ageLabel),
                     child: DropdownButtonFormField<String>(
                       isExpanded: true,
                       decoration: InputDecoration(
-labelText: AppLocalizations.of(context)!.genderLabel),
+                        labelText: AppLocalizations.of(context)!.genderLabel,
+                      ),
                       initialValue: selectedGender,
                       items: [
-                        DropdownMenuItem(value: 'male', child: Text(AppLocalizations.of(context)!.maleLabel)),
+                        DropdownMenuItem(
+                          value: 'male',
+                          child: Text(AppLocalizations.of(context)!.maleLabel),
+                        ),
                         DropdownMenuItem(
                           value: 'female',
-                          child: Text(AppLocalizations.of(context)!.femaleLabel),
+                          child: Text(
+                            AppLocalizations.of(context)!.femaleLabel,
+                          ),
                         ),
-                        DropdownMenuItem(value: 'other', child: Text(AppLocalizations.of(context)!.otherLabel)),
+                        DropdownMenuItem(
+                          value: 'other',
+                          child: Text(AppLocalizations.of(context)!.otherLabel),
+                        ),
                       ],
                       onChanged: (value) =>
                           setState(() => selectedGender = value),
@@ -1530,7 +1594,9 @@ labelText: AppLocalizations.of(context)!.genderLabel),
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
-                                AppLocalizations.of(context)!.nameAndRelationshipRequired,
+                                AppLocalizations.of(
+                                  context,
+                                )!.nameAndRelationshipRequired,
                               ),
                             ),
                           );
@@ -1559,7 +1625,11 @@ labelText: AppLocalizations.of(context)!.genderLabel),
                           Navigator.pop(context);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
-                              content: Text(AppLocalizations.of(context)!.familyMemberAddedSuccess),
+                              content: Text(
+                                AppLocalizations.of(
+                                  context,
+                                )!.familyMemberAddedSuccess,
+                              ),
                             ),
                           );
                         }
@@ -1684,7 +1754,9 @@ class _CustomFieldsSectionState extends ConsumerState<_CustomFieldsSection> {
                     child: TextField(
                       controller: _fieldValueController,
                       decoration: InputDecoration(
-                        labelText: AppLocalizations.of(context)!.fieldValueLabel,
+                        labelText: AppLocalizations.of(
+                          context,
+                        )!.fieldValueLabel,
                         isDense: true,
                       ),
                     ),
@@ -1725,7 +1797,8 @@ class _CustomFieldsSectionState extends ConsumerState<_CustomFieldsSection> {
                           .toList(),
                     ),
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, s) => Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+              error: (e, s) =>
+                  Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
             ),
           ],
         ),
@@ -1864,7 +1937,8 @@ class _DocumentsSection extends ConsumerWidget {
                 );
               },
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+              error: (e, _) =>
+                  Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
             ),
           ],
         ),
@@ -1897,9 +1971,14 @@ class _DocumentsSection extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 24.0,
+        ),
         title: Text(AppLocalizations.of(context)!.deleteDocumentTitle),
-        content: Text('${AppLocalizations.of(context)!.confirmDeleteDocumentPrefix}"${doc.title}"?'),
+        content: Text(
+          '${AppLocalizations.of(context)!.confirmDeleteDocumentPrefix}"${doc.title}"?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -1917,9 +1996,11 @@ class _DocumentsSection extends ConsumerWidget {
       await ref.read(tenantRepositoryProvider).deleteDocument(doc.id);
       ref.invalidate(tenantDocumentsProvider(tenantId));
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.documentDeletedSuccess)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.documentDeletedSuccess),
+          ),
+        );
       }
     }
   }

@@ -96,7 +96,9 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen>
                     final y = DateTime.now().year - 2 + index;
                     return DropdownMenuItem(
                       value: y,
-                      child: Text('${AppLocalizations.of(context)!.financialYearPrefix}$y-${(y + 1).toString().substring(2)}'),
+                      child: Text(
+                        '${AppLocalizations.of(context)!.financialYearPrefix}$y-${(y + 1).toString().substring(2)}',
+                      ),
                     );
                   }),
                 ),
@@ -135,7 +137,7 @@ class _ReportsScreenState extends ConsumerState<ReportsScreen>
       floatingActionButton:
           (_tabController.index == 0 || _tabController.index == 3)
           ? FloatingActionButton.extended(
-              heroTag: 'fab_reports',
+              heroTag: null,
               onPressed: () {
                 HapticFeedback.mediumImpact();
                 showModalBottomSheet(
@@ -212,7 +214,8 @@ class _OverviewTab extends ConsumerWidget {
                     final endDate = DateTime(year + 1, 3, 31, 23, 59, 59);
                     final unpaidInYear = unpaidBills.where((b) {
                       final bStart = b.periodStartDate ?? b.createdAt;
-                      return !bStart.isBefore(startDate) && !bStart.isAfter(endDate);
+                      return !bStart.isBefore(startDate) &&
+                          !bStart.isAfter(endDate);
                     }).toList();
 
                     final overdueAmount = unpaidInYear
@@ -223,7 +226,8 @@ class _OverviewTab extends ConsumerWidget {
                         .length;
 
                     final expensesInYear = allExpenses.where((e) {
-                      return !e.date.isBefore(startDate) && !e.date.isAfter(endDate);
+                      return !e.date.isBefore(startDate) &&
+                          !e.date.isAfter(endDate);
                     }).toList();
                     final totalExpenses = expensesInYear.fold(
                       0.0,
@@ -283,7 +287,8 @@ class _OverviewTab extends ConsumerWidget {
                                 amount: data.collected,
                                 icon: Icons.arrow_downward_rounded,
                                 accentColor: context.successColor,
-                                subtitle: '${AppLocalizations.of(context)!.financialYearPrefix}$yearStr',
+                                subtitle:
+                                    '${AppLocalizations.of(context)!.financialYearPrefix}$yearStr',
                               ),
                             ),
                             const SizedBox(width: 12),
@@ -513,7 +518,9 @@ class _NetProfitCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isProfitable ? AppLocalizations.of(context)!.netProfit : AppLocalizations.of(context)!.netLoss,
+                      isProfitable
+                          ? AppLocalizations.of(context)!.netProfit
+                          : AppLocalizations.of(context)!.netLoss,
                       style: TextStyle(
                         color: mutedFg,
                         fontSize: 12,
@@ -547,10 +554,7 @@ class _NetProfitCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       '${AppLocalizations.of(context)!.financialYearPrefix}$yearStr',
-                      style: TextStyle(
-                        color: mutedFg,
-                        fontSize: 13,
-                      ),
+                      style: TextStyle(color: mutedFg, fontSize: 13),
                     ),
                   ],
                 ),
@@ -813,7 +817,8 @@ class _PendingBillsTab extends ConsumerWidget {
             )
           : _buildBillsList(context, bills),
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, s) => Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+      error: (e, s) =>
+          Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
     );
   }
 
@@ -888,7 +893,8 @@ class _HistoryTab extends ConsumerWidget {
         return _buildBillsList(context, paidBills);
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, s) => Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+      error: (e, s) =>
+          Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
     );
   }
 
@@ -1168,7 +1174,9 @@ class _ReportBillCard extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            bill.isFullyPaid ? AppLocalizations.of(context)!.amountSettled : AppLocalizations.of(context)!.amountDue,
+                            bill.isFullyPaid
+                                ? AppLocalizations.of(context)!.amountSettled
+                                : AppLocalizations.of(context)!.amountDue,
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.colorScheme.onSurfaceVariant,
                               fontWeight: FontWeight.w600,
@@ -1407,14 +1415,18 @@ class _ReportBillCard extends ConsumerWidget {
       if (context.mounted) {
         Clipboard.setData(ClipboardData(text: message));
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context)!.messageCopiedSuccess)),
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.messageCopiedSuccess),
+          ),
         );
       }
     } else if (action == 'pdf') {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.generatingPdfMsg)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.generatingPdfMsg),
+          ),
+        );
       }
 
       try {
@@ -1439,9 +1451,11 @@ class _ReportBillCard extends ConsumerWidget {
         }
       } catch (e) {
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text('${AppLocalizations.of(context)!.errorPrefix}$e')));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+            ),
+          );
         }
       }
     }
@@ -1455,13 +1469,14 @@ class _ReportBillCard extends ConsumerWidget {
     BillType.other => Icons.receipt_long_outlined,
   };
 
-  Color _getBillTypeColor(BuildContext context, BillType type) => switch (type) {
-    BillType.rent => context.primaryColor,
-    BillType.electricity => context.warningColor,
-    BillType.water => context.infoColor,
-    BillType.maintenance => context.warningColor,
-    BillType.other => context.textMuted,
-  };
+  Color _getBillTypeColor(BuildContext context, BillType type) =>
+      switch (type) {
+        BillType.rent => context.primaryColor,
+        BillType.electricity => context.warningColor,
+        BillType.water => context.infoColor,
+        BillType.maintenance => context.warningColor,
+        BillType.other => context.textMuted,
+      };
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1539,7 +1554,10 @@ class _BillDetailsSheet extends ConsumerWidget {
                                 ?.copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 12),
-                          _InfoRow('Bill #', currentBill.billNumber ?? '${currentBill.id}'),
+                          _InfoRow(
+                            'Bill #',
+                            currentBill.billNumber ?? '${currentBill.id}',
+                          ),
                           _InfoRow('Period', currentBill.billingPeriod),
                           if (currentBill.roomNumber != null)
                             _InfoRow('Room', currentBill.roomNumber!),
@@ -1548,10 +1566,15 @@ class _BillDetailsSheet extends ConsumerWidget {
                           if (currentBill.dueDate != null)
                             _InfoRow(
                               'Due Date',
-                              DateFormat('dd MMM yyyy').format(currentBill.dueDate!),
+                              DateFormat(
+                                'dd MMM yyyy',
+                              ).format(currentBill.dueDate!),
                             ),
                           const Divider(),
-                          _InfoRow('Total Amount', formatCurrency(currentBill.amount)),
+                          _InfoRow(
+                            'Total Amount',
+                            formatCurrency(currentBill.amount),
+                          ),
                           _InfoRow(
                             'Paid',
                             formatCurrency(currentBill.paidAmount),
@@ -1568,11 +1591,13 @@ class _BillDetailsSheet extends ConsumerWidget {
                             const Divider(),
                             _InfoRow(
                               'Previous Reading',
-                              currentBill.electricityPrevReading!.toStringAsFixed(0),
+                              currentBill.electricityPrevReading!
+                                  .toStringAsFixed(0),
                             ),
                             _InfoRow(
                               'Current Reading',
-                              currentBill.electricityCurrReading?.toStringAsFixed(0) ??
+                              currentBill.electricityCurrReading
+                                      ?.toStringAsFixed(0) ??
                                   'N/A',
                             ),
                             _InfoRow(
@@ -1611,7 +1636,11 @@ class _BillDetailsSheet extends ConsumerWidget {
                                     ).colorScheme.onSurfaceVariant,
                                   ),
                                   const SizedBox(height: 8),
-                                  Text(AppLocalizations.of(context)!.noPaymentsRecordedMsg),
+                                  Text(
+                                    AppLocalizations.of(
+                                      context,
+                                    )!.noPaymentsRecordedMsg,
+                                  ),
                                 ],
                               ),
                             ),
@@ -1650,7 +1679,11 @@ class _BillDetailsSheet extends ConsumerWidget {
                                           children: [
                                             Icon(Icons.edit_outlined, size: 20),
                                             SizedBox(width: 8),
-                                            Text(AppLocalizations.of(context)!.editBtn),
+                                            Text(
+                                              AppLocalizations.of(
+                                                context,
+                                              )!.editBtn,
+                                            ),
                                           ],
                                         ),
                                       ),
@@ -1683,7 +1716,11 @@ class _BillDetailsSheet extends ConsumerWidget {
                     },
                     loading: () =>
                         const Center(child: CircularProgressIndicator()),
-                    error: (e, _) => Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+                    error: (e, _) => Center(
+                      child: Text(
+                        '${AppLocalizations.of(context)!.errorPrefix}$e',
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -1711,9 +1748,17 @@ class _BillDetailsSheet extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24.0),
+        insetPadding: const EdgeInsets.symmetric(
+          horizontal: 16.0,
+          vertical: 24.0,
+        ),
         title: Text(AppLocalizations.of(context)!.deletePaymentTitle),
-        content: Text(AppLocalizations.of(context)!.confirmDeletePayment(formatCurrency(payment.amount), DateFormat.yMMMd().format(payment.paymentDate))),
+        content: Text(
+          AppLocalizations.of(context)!.confirmDeletePayment(
+            formatCurrency(payment.amount),
+            DateFormat.yMMMd().format(payment.paymentDate),
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -1741,14 +1786,20 @@ class _BillDetailsSheet extends ConsumerWidget {
         ref.invalidate(unpaidBillsProvider);
         ref.invalidate(dashboardSummaryProvider);
         if (context.mounted) {
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.paymentDeletedSuccess)));
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                AppLocalizations.of(context)!.paymentDeletedSuccess,
+              ),
+            ),
+          );
         }
       } catch (e) {
         if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+            SnackBar(
+              content: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+            ),
           );
         }
       }
@@ -1909,9 +1960,11 @@ class _EditPaymentSheetState extends ConsumerState<_EditPaymentSheet> {
   Future<void> _save() async {
     final amount = double.tryParse(_amountController.text);
     if (amount == null || amount <= 0) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.enterValidAmountMsg)));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(AppLocalizations.of(context)!.enterValidAmountMsg),
+        ),
+      );
       return;
     }
 
@@ -1931,15 +1984,19 @@ class _EditPaymentSheetState extends ConsumerState<_EditPaymentSheet> {
 
       if (mounted) {
         Navigator.pop(context);
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.paymentUpdatedSuccess)));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(AppLocalizations.of(context)!.paymentUpdatedSuccess),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('${AppLocalizations.of(context)!.errorPrefix}$e')));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('${AppLocalizations.of(context)!.errorPrefix}$e'),
+          ),
+        );
       }
     } finally {
       if (mounted) setState(() => _isLoading = false);
@@ -2048,7 +2105,8 @@ class _ExpensesTab extends ConsumerWidget {
         );
       },
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, _) => Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
+      error: (e, _) =>
+          Center(child: Text('${AppLocalizations.of(context)!.errorPrefix}$e')),
     );
   }
 }

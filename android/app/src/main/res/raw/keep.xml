@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  flutter_local_notifications resolves the notification icon dynamically from
+  Dart strings (e.g. '@drawable/ic_notification'), so release-mode resource
+  shrinking cannot see a static Android reference and would strip the icon.
+  Keeping it here prevents PlatformException(invalid_icon) in release builds.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_notification" />
